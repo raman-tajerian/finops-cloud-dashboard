@@ -79,6 +79,7 @@ export const PAGE_TABS = {
     { id: "notifications", label: "Notifications" },
     { id: "keys", label: "API keys" },
     { id: "appearance", label: "Appearance" },
+    { id: "audit", label: "Audit log" },
   ] },
 } satisfies Record<string, { label: string; tabs: PageTab[] }>;
 

@@ -12,6 +12,9 @@ import { buildIntegrations } from "@/data/integrations";
 import { buildSettings } from "@/data/settings";
 import { buildFernScore, buildInsights } from "@/data/insights";
 import { buildCommitments, buildTeams, buildNotifications } from "@/data/workspaces";
+import { buildAnomalies } from "@/data/anomalies";
+import { buildAuditLog } from "@/data/audit";
+import type { AnomaliesDto, AuditLogDto } from "@/types/workflow";
 import type { CommitmentsDto, TeamsDto, NotificationsDto } from "@/types/finops";
 import type { FernScoreDto, InsightsDto } from "@/types/finops";
 import type { IntegrationsDto, ReportDto, ReportTemplateId, SettingsDto } from "@/types/finops";
@@ -31,6 +34,8 @@ async function call<T>(path: string, mock: () => T): Promise<T> {
 }
 
 export const api = {
+  getAnomalies: (f: Filters) => call<AnomaliesDto>(`/anomalies?${qs(f)}`, () => buildAnomalies(masterResources, f)),
+  getAuditLog: () => call<AuditLogDto>(`/audit-log`, () => buildAuditLog()),
   getMlAnomalies: (f: Filters, version: ModelVersion = DEFAULT_MODEL_VERSION) => call<MlAnomaliesDto>(`/ml/anomalies?${qs(f, { modelVersion: version })}`, () => buildMlAnomalies(masterResources, f, version)),
   getMlForecast: (f: Filters, version: ModelVersion = DEFAULT_MODEL_VERSION) => call<MlForecastDto>(`/ml/forecast?${qs(f, { modelVersion: version })}`, () => buildMlForecast(masterResources, f, version)),
   getMlModels: (f: Filters, version: ModelVersion = DEFAULT_MODEL_VERSION) => call<MlModelsDto>(`/ml/models?${qs(f, { modelVersion: version })}`, () => buildMlModels(version)),

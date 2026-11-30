@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { Download, FileText, Loader2, Trash2 } from "lucide-react";
 import { toast } from "sonner";
-import { api } from "@/lib/api";
+import { fetchReport } from "@/lib/queries";
 import { useGlobalFilters } from "@/lib/filters";
 import { setSession, useSession, type ScheduleRow } from "@/lib/session-store";
+import { recordReportGenerated } from "@/lib/workflow";
+import { can, deniedMessage } from "@/lib/permissions";
 import { REPORT_TEMPLATES, reportToCsv, reportToJson } from "@/data/reports";
 import { fmtDemoDate, DEMO_TODAY } from "@/data/resources";
 import { isEmail, parseEmails } from "@/lib/validators";
@@ -55,9 +57,10 @@ export function ReportsWorkspace({ tab = "generate", onTab }: { tab?: string; on
     if (!gen) return;
     setBusy(true); setErr(null);
     try {
-      const r = await api.getReport({ ...filters, range: range as typeof filters.range }, gen);
+      const r = await fetchReport({ ...filters, range: range as typeof filters.range }, gen);
       const content = format === "CSV" ? reportToCsv(r) : reportToJson(r);
       setSession((s) => ({ ...s, reports: [{ id: `rep-${s.reports.length + 1}-${Date.now()}`, template: gen, title: r.title, format, range: r.range, created: r.generatedAt, content }, ...s.reports] }));
+      recordReportGenerated(r.title, format, r.range);
       deliver(r, format, content);
       toast.success(`${r.title} generated (${format})`);
       onTab?.("history");
@@ -118,7 +121,7 @@ export function ReportsWorkspace({ tab = "generate", onTab }: { tab?: string; on
             <thead className="text-left text-xs text-muted-foreground"><tr><th className="px-4 py-3 font-medium">Template</th><th className="px-4 py-3 font-medium">Cadence</th><th className="px-4 py-3 font-medium">Recipients</th><th className="px-4 py-3 font-medium">Format</th><th className="px-4 py-3 font-medium">On</th><th className="px-4 py-3" /></tr></thead>
             <tbody>{schedules.map((s) => (
               <tr key={s.id} className="border-t border-border"><td className="px-4 py-3 font-medium">{tplName(s.template)}</td><td className="px-4 py-3 capitalize">{s.cadence}</td><td className="max-w-[220px] truncate px-4 py-3">{s.recipients.join(", ")}</td><td className="px-4 py-3">{s.format}</td>
-                <td className="px-4 py-3"><Switch checked={s.enabled} aria-label="Toggle schedule" onCheckedChange={(v) => setSession((st) => ({ ...st, schedules: st.schedules.map((x) => x.id === s.id ? { ...x, enabled: v } : x) }))} /></td>
+                <td className="px-4 py-3"><Switch checked={s.enabled} aria-label="Toggle schedule" onCheckedChange={(v) => { if (!can("report.schedule")) { toast.error(`${deniedMessage("report.schedule")} · Demo role`); return; } setSession((st) => ({ ...st, schedules: st.schedules.map((x) => x.id === s.id ? { ...x, enabled: v } : x) })); }} /></td>
                 <td className="px-4 py-3 text-right"><Button size="sm" variant="ghost" aria-label="Delete schedule" onClick={() => setDel({ kind: "schedule", id: s.id })}><Trash2 className="size-4" /></Button></td></tr>
             ))}</tbody></table></div>
         )}
@@ -130,7 +133,7 @@ export function ReportsWorkspace({ tab = "generate", onTab }: { tab?: string; on
       <AlertDialog open={!!del} onOpenChange={(o) => !o && setDel(null)}>
         <AlertDialogContent>
           <AlertDialogHeader><AlertDialogTitle>Delete this {del?.kind}?</AlertDialogTitle><AlertDialogDescription>This removes it from this demo session.</AlertDialogDescription></AlertDialogHeader>
-          <AlertDialogFooter><AlertDialogCancel>Cancel</AlertDialogCancel><AlertDialogAction onClick={() => { if (!del) return; setSession((s) => del.kind === "report" ? { ...s, reports: s.reports.filter((x) => x.id !== del.id) } : { ...s, schedules: s.schedules.filter((x) => x.id !== del.id) }); toast.success("Deleted"); setDel(null); }}>Delete</AlertDialogAction></AlertDialogFooter>
+          <AlertDialogFooter><AlertDialogCancel>Cancel</AlertDialogCancel><AlertDialogAction onClick={() => { if (!del) return; if (del.kind !== "report" && !can("report.schedule")) { toast.error(`${deniedMessage("report.schedule")} · Demo role`); return; } setSession((s) => del.kind === "report" ? { ...s, reports: s.reports.filter((x) => x.id !== del.id) } : { ...s, schedules: s.schedules.filter((x) => x.id !== del.id) }); toast.success("Deleted"); setDel(null); }}>Delete</AlertDialogAction></AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
     </div>
@@ -148,6 +151,7 @@ function ScheduleDialog({ open, onClose }: { open: boolean; onClose: () => void 
     const bad = list.filter((e) => !isEmail(e));
     if (!list.length) return setError("Add at least one recipient.");
     if (bad.length) return setError(`Invalid email: ${bad.join(", ")}`);
+    if (!can("report.schedule")) return setError(`${deniedMessage("report.schedule")} (demo role).`);
     setSession((s) => ({ ...s, schedules: [...s.schedules, { id: `sch-${DEMO_TODAY.getTime()}-${s.schedules.length + 1}`, template, cadence, recipients: list, format, enabled: true }] }));
     toast.success("Schedule created (demo, nothing is sent)");
     setRecipients(""); setError(null); onClose();

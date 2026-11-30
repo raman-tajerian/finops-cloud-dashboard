@@ -1,10 +1,38 @@
-import type { ReactNode } from "react";
+import { useCallback, useMemo, type ReactNode } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import { useSession } from '@/lib/session-store';
 import { useGlobalFilters } from "@/lib/filters";
 import { CardBoundary, CardSkeleton, ErrorState } from "@/components/finops/States";
-import type { DashboardDto, GroupBy } from "@/types/finops";
+import type { DashboardDto, FernScoreDto, GroupBy, NotificationsDto, ReportTemplateId } from "@/types/finops";
+import type { Filters } from "@/lib/filters";
+import { getSession } from "@/lib/session-store";
+import { isActiveAnomaly, projectDashboard, projectFernScore, projectNotifications, projectReport } from "@/data/anomalies";
+import { statusMap } from "@/lib/workflow";
+
+/** Report for the given filters with the Active anomalies total following the session workflow. */
+export async function fetchReport(f: Filters, template: ReportTemplateId) {
+  const report = await api.getReport(f, template);
+  if (report.totals["activeAnomalies"] === undefined) return report;
+  const statuses = statusMap(getSession().anomalies);
+  if (Object.values(statuses).every(isActiveAnomaly)) return report;
+  const list = await api.getAnomalies(f);
+  return projectReport(report, list.items.filter((a) => !isActiveAnomaly(statuses[a.id])).length);
+}
+
+/** Session anomaly statuses as a stable map; every anomaly-aware hook projects through it. */
+function useAnomalyStatuses() {
+  const anomalies = useSession((s) => s.anomalies);
+  return useMemo(() => statusMap(anomalies), [anomalies]);
+}
+/** Anomaly investigation list (workflow fields in their default state; session state is merged by the view). */
+export function useAnomalies() {
+  const { filters } = useGlobalFilters();
+  return useQuery({ queryKey: ["anomalies", filters], queryFn: () => api.getAnomalies(filters), staleTime: 60_000 });
+}
+export function useAuditLog() {
+  return useQuery({ queryKey: ["audit-log"], queryFn: () => api.getAuditLog(), staleTime: 60_000 });
+}
 
 /** Dashboard data for the active URL filters; the key includes every filter. */
 export function useMlAnomalies() {
@@ -25,13 +53,17 @@ export function useMlPipeline() {
 }
 
 export function useDashboard() {
-  const { filters } = useGlobalFilters();
-  return useQuery({ queryKey: ["dashboard", filters], queryFn: () => api.getDashboard(filters), placeholderData: keepPreviousData, staleTime: 60_000 });
+  const { filters } = useGlobalFilters(), statuses = useAnomalyStatuses();
+  const select = useCallback((d: DashboardDto) => projectDashboard(d, statuses), [statuses]);
+  return useQuery({ queryKey: ["dashboard", filters], queryFn: () => api.getDashboard(filters), placeholderData: keepPreviousData, staleTime: 60_000, select });
 }
 
 export function useFernScore() {
-  const { filters } = useGlobalFilters();
-  return useQuery({ queryKey: ["fern-score", filters], queryFn: () => api.getFernScore(filters), staleTime: 60_000 });
+  const { filters } = useGlobalFilters(), statuses = useAnomalyStatuses(), list = useAnomalies().data;
+  // Subtract only anomalies of the current filters that left the active set, so the default state is untouched.
+  const closed = list ? list.items.filter((a) => !isActiveAnomaly(statuses[a.id])).length : 0;
+  const select = useCallback((d: FernScoreDto) => projectFernScore(d, d.inputs.activeAnomalies - closed), [closed]);
+  return useQuery({ queryKey: ["fern-score", filters], queryFn: () => api.getFernScore(filters), staleTime: 60_000, select });
 }
 export function useInsights() {
   const { filters } = useGlobalFilters();
@@ -47,8 +79,9 @@ export function useTeams() {
   return useQuery({ queryKey: ["teams", filters], queryFn: () => api.getTeams(filters), staleTime: 60_000 });
 }
 export function useNotifications() {
-  const { filters } = useGlobalFilters();
-  return useQuery({ queryKey: ["notifications", filters], queryFn: () => api.getNotifications(filters), staleTime: 60_000 });
+  const { filters } = useGlobalFilters(), statuses = useAnomalyStatuses();
+  const select = useCallback((d: NotificationsDto) => projectNotifications(d, statuses), [statuses]);
+  return useQuery({ queryKey: ["notifications", filters], queryFn: () => api.getNotifications(filters), staleTime: 60_000, select });
 }
 
 /** Only call inside <DataGate>, which guarantees data is loaded. */

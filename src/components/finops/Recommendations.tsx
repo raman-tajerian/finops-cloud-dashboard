@@ -10,7 +10,9 @@ import { useGlobalFilters } from "@/lib/filters";
 import { useNavigate } from "@tanstack/react-router";
 import { fmtDemoDate, snoozeUntil, SNOOZE_OPTIONS } from "@/data/resources";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { recStatus, setSession, useSession, type RecStatus } from "@/lib/session-store";
+import { recStatus, useSession, type RecStatus } from "@/lib/session-store";
+import { setRecommendationStatus } from "@/lib/workflow";
+import { Gated, allowOrExplain } from "./RoleGate";
 import type { Level, SavingCategory, SavingItemDto, SavingsDto } from "@/types/finops";
 import { CardBoundary, CardSkeleton, DataTableView, EmptyState, ErrorState, PageHero, TableToggle } from "./States";
 import { Button } from "@/components/ui/button";
@@ -51,7 +53,8 @@ function Workspace({ d, search, setSearch, tab }: { d: SavingsDto; search: RecSe
   const st = (id: string) => recStatus(recs, id);
   const open = d.items.filter((i) => st(i.id) === "Open" || st(i.id) === "In progress").reduce((a, b) => a + b.savings, 0);
   const done = d.items.filter((i) => st(i.id) === "Done").reduce((a, b) => a + b.savings, 0);
-  const setStatus = (id: string, status: RecStatus, extra: { team?: string; reason?: string; snoozedUntil?: string } = {}) => setSession((s) => ({ ...s, recs: { ...s.recs, [id]: { ...s.recs[id], status, ...extra } } }));
+  /** Guarded and audited in src/lib/workflow.ts; returns false when the demo role may not change statuses. */
+  const setStatus = (id: string, status: RecStatus, extra: { team?: string; reason?: string; snoozedUntil?: string } = {}) => allowOrExplain("recommendation.status") && setRecommendationStatus({ id, title: d.items.find((i) => i.id === id)?.title ?? id }, status, extra);
 
   const lock = tabStatuses[tab];
   const list = d.items
@@ -109,14 +112,16 @@ function Workspace({ d, search, setSearch, tab }: { d: SavingsDto; search: RecSe
                     <p className="metric-numbers shrink-0 text-sm font-medium">{fmtMoney(i.savings)}/mo</p>
                     <div className="flex shrink-0 flex-wrap gap-1.5">
                       <Button size="sm" className="h-10" onClick={() => setReview(i)}>Review</Button>
-                      {s === "Open" && <Button size="sm" variant="secondary" className="h-10" onClick={() => { setStatus(i.id, "In progress"); toast("Marked in progress (demo)"); }}><PlayCircle />In progress</Button>}
-                      {s === "In progress" && <Button size="sm" variant="secondary" className="h-10" onClick={() => { setStatus(i.id, "Done"); toast.success("Marked done (demo)"); }}><Check />Done</Button>}
+                      <Gated action="recommendation.status" className="inline-flex flex-wrap gap-1.5">
+                      {s === "Open" && <Button size="sm" variant="secondary" className="h-10" onClick={() => { if (setStatus(i.id, "In progress")) toast("Marked in progress (demo)"); }}><PlayCircle />In progress</Button>}
+                      {s === "In progress" && <Button size="sm" variant="secondary" className="h-10" onClick={() => { if (setStatus(i.id, "Done")) toast.success("Marked done (demo)"); }}><Check />Done</Button>}
                       {(s === "Open" || s === "In progress") && <>
                         <Button size="icon" variant="ghost" className="size-10" aria-label="Assign to team" onClick={() => setAssign(i)}><UserPlus /></Button>
-                        <DropdownMenu><DropdownMenuTrigger asChild><Button size="icon" variant="ghost" className="size-10" aria-label="Snooze"><BellOff /></Button></DropdownMenuTrigger><DropdownMenuContent align="end">{SNOOZE_OPTIONS.map((d) => <DropdownMenuItem key={d} onSelect={() => { const until = snoozeUntil(d); setStatus(i.id, "Snoozed", { snoozedUntil: until }); toast(`Snoozed until ${fmtDemoDate(until)} (demo)`); }}>Snooze {d} days</DropdownMenuItem>)}</DropdownMenuContent></DropdownMenu>
+                        <DropdownMenu><DropdownMenuTrigger asChild><Button size="icon" variant="ghost" className="size-10" aria-label="Snooze"><BellOff /></Button></DropdownMenuTrigger><DropdownMenuContent align="end">{SNOOZE_OPTIONS.map((d) => <DropdownMenuItem key={d} onSelect={() => { const until = snoozeUntil(d); if (setStatus(i.id, "Snoozed", { snoozedUntil: until })) toast(`Snoozed until ${fmtDemoDate(until)} (demo)`); }}>Snooze {d} days</DropdownMenuItem>)}</DropdownMenuContent></DropdownMenu>
                         <Button size="icon" variant="ghost" className="size-10" aria-label="Ignore" onClick={() => setIgnore(i)}><EyeOff /></Button>
                       </>}
                       {(s === "Ignored" || s === "Snoozed" || s === "Done") && <Button size="sm" variant="ghost" className="h-10" onClick={() => setStatus(i.id, "Open")}>Reopen</Button>}
+                      </Gated>
                     </div>
                   </motion.li>
                 );
@@ -140,8 +145,8 @@ function Workspace({ d, search, setSearch, tab }: { d: SavingsDto; search: RecSe
       )}
 
       <ReviewDrawer item={review} onClose={() => setReview(null)} />
-      <IgnoreDialog item={ignore} onClose={() => setIgnore(null)} onConfirm={(reason) => { setStatus(ignore!.id, "Ignored", { reason }); toast("Ignored (demo)"); setIgnore(null); }} />
-      <AssignDialog item={assign} onClose={() => setAssign(null)} onConfirm={(team) => { setStatus(assign!.id, recStatus(recs, assign!.id), { team }); toast(`Assigned to ${team} (demo)`); setAssign(null); }} />
+      <IgnoreDialog item={ignore} onClose={() => setIgnore(null)} onConfirm={(reason) => { if (setStatus(ignore!.id, "Ignored", { reason })) toast("Ignored (demo)"); setIgnore(null); }} />
+      <AssignDialog item={assign} onClose={() => setAssign(null)} onConfirm={(team) => { if (setStatus(assign!.id, recStatus(recs, assign!.id), { team })) toast(`Assigned to ${team} (demo)`); setAssign(null); }} />
     </div>
   );
 }

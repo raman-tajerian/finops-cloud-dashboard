@@ -5,11 +5,10 @@ import { Command, CommandInput, CommandList, CommandGroup, CommandItem } from "@
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { fuzzyMatch, searchTargets, type SearchTarget } from "@/lib/findability";
-import { useDashboard, useSecurity } from "@/lib/queries";
+import { fetchReport, useDashboard, useSecurity } from "@/lib/queries";
 import { CURRENCIES, useSetCurrency } from "@/lib/money";
 import { useGlobalFilters } from "@/lib/filters";
 import { recordSearch, setSession, useSession } from "@/lib/session-store";
-import { api } from "@/lib/api";
 import { reportToCsv } from "@/data/reports";
 import { motion } from "framer-motion";
 import { MOTION } from "@/lib/motion";
@@ -34,7 +33,7 @@ export function NavigationPalette({ open, onOpenChange, returnFocus, createBudge
   const exportCsv = async () => {
     setBusy(true);
     try {
-      const report = await api.getReport(filters, "executive");
+      const report = await fetchReport(filters, "executive");
       const url = URL.createObjectURL(new Blob([reportToCsv(report)], { type: "text/csv" }));
       const a = document.createElement("a"); a.href = url; a.download = `fern-${report.range}.csv`; a.click(); URL.revokeObjectURL(url);
       run(() => toast.success("CSV exported for the active filters"));

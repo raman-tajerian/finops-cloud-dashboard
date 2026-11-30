@@ -1,27 +1,24 @@
 import { useState, type ReactNode } from "react";
-import { Link } from '@tanstack/react-router';
-import { Area, ComposedChart, CartesianGrid, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { BellRing, Pencil, Plus, Trash2, Wallet } from "lucide-react";
 import { toast } from "sonner";
-import { fmtMoney, fmtMoneyCompact } from "@/lib/finops-data";
+import { fmtMoney } from "@/lib/finops-data";
 import { useAlerts } from "@/lib/queries";
-import { useGlobalFilters } from "@/lib/filters";
 import { budgetTone } from "@/lib/scenario";
 import { parseAmount, scopeKey, validateBudget } from "@/data/budgets";
-import { setSession, useSession, type AlertRule, type AnomalyStatus, type SessionBudget } from "@/lib/session-store";
-import type { AlertsDto, AnomalyRowDto, ScopeSpendDto } from "@/types/finops";
-import { CardBoundary, CardSkeleton, DataTableView, EmptyState, ErrorState, PageHero, StatusBadge, TableToggle } from "./States";
+import { setSession, useSession, type AlertRule, type SessionBudget } from "@/lib/session-store";
+import { createBudget, deleteBudget } from "@/lib/workflow";
+import { Gated, allowOrExplain } from "./RoleGate";
+import type { AlertsDto, ScopeSpendDto } from "@/types/finops";
+import { CardBoundary, CardSkeleton, EmptyState, ErrorState, PageHero, StatusBadge } from "./States";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
-import { AnimatedNumber, ChartReveal, ProgressRing } from "@/components/motion";
+import { AnimatedNumber, ProgressRing } from "@/components/motion";
 
-const tip = { background: "var(--popover)", border: "1px solid var(--border)", borderRadius: 12, fontSize: 12, color: "var(--foreground)" };
 const toneColor = { success: "var(--success)", warning: "var(--warning)", critical: "var(--destructive)" } as const;
 const Demo = () => <span className="rounded-full bg-secondary px-2 py-0.5 text-[11px] font-medium text-muted-foreground">Demo</span>;
 const Title = ({ children, sub, right }: { children: ReactNode; sub?: ReactNode; right?: ReactNode }) => (
@@ -49,7 +46,6 @@ function Workspace({ d, tab }: { d: AlertsDto; tab: string }) {
   return (
     <div className="grid gap-7">
       {tab === "budgets" && <BudgetCards d={d} />}
-      {tab === "anomalies" && <Anomalies rows={d.anomalies} />}
       {tab === "alerts" && <AlertRules />}
     </div>
   );
@@ -59,6 +55,7 @@ function Workspace({ d, tab }: { d: AlertsDto; tab: string }) {
 function BudgetCards({ d }: { d: AlertsDto }) {
   const session = useSession((s) => s.budgets);
   const [open, setOpen] = useState(false);
+  const [del, setDel] = useState<{ id: string; name: string } | null>(null);
   const byKey = new Map(d.scopes.map((s) => [s.key, s]));
   const cards = [
     ...seeded.map((b) => { const s = byKey.get(b.key)!; return { id: b.id, name: b.name, s, amount: s.defaultAmount, period: "monthly" as const, demo: false }; }),
@@ -70,14 +67,14 @@ function BudgetCards({ d }: { d: AlertsDto }) {
     <div className="space-y-8">
     {lead && <PageHero label="Company cloud forecast" value={<AnimatedNumber value={lead.s.forecast} format={fmtMoney} />} change={`${leadPct.toFixed(0)}% of ${fmtMoney(lead.amount)} monthly budget`} description="Projected end-of-month spend, followed by budgets and their current forecast positions." />}
     <section className="organic-card p-7" aria-label="Budgets">
-      <Title sub="Spent uses the same totals as Overview for the selected period; forecast is the Overview end-of-month forecast for each scope." right={<Button className="h-10" onClick={() => setOpen(true)}><Plus />Create budget</Button>}>Budgets</Title>
+      <Title sub="Spent uses the same totals as Overview for the selected period; forecast is the Overview end-of-month forecast for each scope." right={<Gated action="budget.create"><Button className="h-10" onClick={() => setOpen(true)}><Plus />Create budget</Button></Gated>}>Budgets</Title>
       {cards.length === 0 ? <div className="mt-5"><EmptyState icon={Wallet} title="No budgets have been created for these scopes." action="Create budget" onAction={() => setOpen(true)} /></div> : (
         <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {cards.map((c) => {
             const pct = c.amount > 0 ? (c.s.forecast / c.amount) * 100 : 0, tone = budgetTone(pct);
             return (
               <article key={c.id} className="rounded-2xl border border-border bg-card p-7">
-                <div className="flex items-start justify-between gap-2"><div className="min-w-0"><p className="truncate text-sm font-medium">{c.name}</p><p className="text-xs text-muted-foreground">{scopeLabel(c.s.scope)} · {c.period}</p></div><div className="flex shrink-0 items-center gap-1.5">{c.demo && <Demo />}<StatusBadge tone={tone}>{c.amount > 0 ? `${pct.toFixed(0)}%` : "—"}</StatusBadge></div></div>
+                <div className="flex items-start justify-between gap-2"><div className="min-w-0"><p className="truncate text-sm font-medium">{c.name}</p><p className="text-xs text-muted-foreground">{scopeLabel(c.s.scope)} · {c.period}</p></div><div className="flex shrink-0 items-center gap-1.5">{c.demo && <Demo />}{c.demo && <Gated action="budget.delete"><Button size="icon" variant="ghost" className="size-10" aria-label={`Delete budget ${c.name}`} onClick={() => setDel({ id: c.id, name: c.name })}><Trash2 /></Button></Gated>}<StatusBadge tone={tone}>{c.amount > 0 ? `${pct.toFixed(0)}%` : "—"}</StatusBadge></div></div>
                 <dl className="mt-4 grid grid-cols-3 gap-2 text-xs"><div><dt className="text-muted-foreground">Budget / mo</dt><dd className="metric-numbers mt-0.5 text-sm">{fmtMoney(c.amount)}</dd></div><div><dt className="text-muted-foreground">Spent</dt><dd className="metric-numbers mt-0.5 text-sm">{fmtMoney(c.s.spent)}</dd></div><div><dt className="text-muted-foreground">Forecast</dt><dd className="metric-numbers mt-0.5 text-sm">{fmtMoney(c.s.forecast)}</dd></div></dl>
                 <div className="mt-5 flex justify-center" role="progressbar" aria-label={`${c.name} forecast vs budget`} aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100}>
                   <ProgressRing value={pct} label={`${c.name} forecast vs budget`} size={84} stroke={7} color={toneColor[tone]} />
@@ -88,6 +85,12 @@ function BudgetCards({ d }: { d: AlertsDto }) {
         </div>
       )}
       <CreateBudgetDialog open={open} onOpenChange={setOpen} scopes={d.scopes} />
+      <AlertDialog open={!!del} onOpenChange={(o) => !o && setDel(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader><AlertDialogTitle>Delete budget?</AlertDialogTitle><AlertDialogDescription>Demo — "{del?.name}" will be removed for this session and the deletion is recorded in the audit log.</AlertDialogDescription></AlertDialogHeader>
+          <AlertDialogFooter><AlertDialogCancel>Cancel</AlertDialogCancel><AlertDialogAction onClick={() => { if (del && allowOrExplain("budget.delete") && deleteBudget(del.id)) toast(`Budget "${del.name}" deleted (demo)`); setDel(null); }}>Delete</AlertDialogAction></AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </section>
     </div>
   );
@@ -105,7 +108,7 @@ export function CreateBudgetDialog({ open, onOpenChange, scopes }: { open: boole
     const r = validateBudget({ ...f, amount: parseAmount(f.amount) });
     if (!r.ok) { setErrors(r.errors); return; }
     const b: SessionBudget = { id: `b-${Date.now()}`, ...r.data, demo: true };
-    setSession((s) => ({ ...s, budgets: [...s.budgets, b] }));
+    if (!allowOrExplain("budget.create") || !createBudget(b)) return;
     toast.success(`Budget "${b.name}" created (demo)`);
     setF(blank); setErrors({}); onOpenChange(false);
   };
@@ -137,7 +140,7 @@ function AlertRules() {
   const rules = useSession((s) => s.rules);
   const [edit, setEdit] = useState<AlertRule | null>(null);
   const [del, setDel] = useState<AlertRule | null>(null);
-  const update = (r: AlertRule) => setSession((s) => ({ ...s, rules: s.rules.map((x) => (x.id === r.id ? r : x)) }));
+  const update = (r: AlertRule) => allowOrExplain("alerts.manage") && setSession((s) => ({ ...s, rules: s.rules.map((x) => (x.id === r.id ? r : x)) }));
   return (
     <section className="organic-card min-w-0 p-7" aria-label="Alert rules">
       <Title sub="Demo — changes last for this session only.">Alert rules</Title>
@@ -149,18 +152,18 @@ function AlertRules() {
               <tr key={r.id} className="border-t border-border">
                 <td className="py-3 pr-3"><p className="font-medium">{r.name}</p><p className="text-xs text-muted-foreground">{r.condition}</p></td>
                 <td className="py-3 pr-3">{r.channel}</td>
-                <td className="py-3 pr-3"><Switch checked={r.enabled} aria-label={`Enable ${r.name}`} onCheckedChange={(v) => { update({ ...r, enabled: v }); toast(`${r.name} ${v ? "enabled" : "disabled"} (demo)`); }} /></td>
-                <td className="py-3 text-right whitespace-nowrap"><Button size="icon" variant="ghost" className="size-10" aria-label={`Edit ${r.name}`} onClick={() => setEdit(r)}><Pencil /></Button><Button size="icon" variant="ghost" className="size-10" aria-label={`Delete ${r.name}`} onClick={() => setDel(r)}><Trash2 /></Button></td>
+                <td className="py-3 pr-3"><Gated action="alerts.manage"><Switch checked={r.enabled} aria-label={`Enable ${r.name}`} onCheckedChange={(v) => { if (update({ ...r, enabled: v }) !== false) toast(`${r.name} ${v ? "enabled" : "disabled"} (demo)`); }} /></Gated></td>
+                <td className="py-3 text-right whitespace-nowrap"><Gated action="alerts.manage"><Button size="icon" variant="ghost" className="size-10" aria-label={`Edit ${r.name}`} onClick={() => setEdit(r)}><Pencil /></Button><Button size="icon" variant="ghost" className="size-10" aria-label={`Delete ${r.name}`} onClick={() => setDel(r)}><Trash2 /></Button></Gated></td>
               </tr>
             ))}</tbody>
           </table>
         </div>
       )}
-      <EditRuleDialog rule={edit} onClose={() => setEdit(null)} onSave={(r) => { update(r); toast.success("Rule updated (demo)"); setEdit(null); }} />
+      <EditRuleDialog rule={edit} onClose={() => setEdit(null)} onSave={(r) => { if (update(r) !== false) toast.success("Rule updated (demo)"); setEdit(null); }} />
       <AlertDialog open={!!del} onOpenChange={(o) => !o && setDel(null)}>
         <AlertDialogContent>
           <AlertDialogHeader><AlertDialogTitle>Delete alert rule?</AlertDialogTitle><AlertDialogDescription>"{del?.name}" will be removed for this session.</AlertDialogDescription></AlertDialogHeader>
-          <AlertDialogFooter><AlertDialogCancel>Cancel</AlertDialogCancel><AlertDialogAction onClick={() => { setSession((s) => ({ ...s, rules: s.rules.filter((x) => x.id !== del!.id) })); toast("Rule deleted (demo)"); setDel(null); }}>Delete</AlertDialogAction></AlertDialogFooter>
+          <AlertDialogFooter><AlertDialogCancel>Cancel</AlertDialogCancel><AlertDialogAction onClick={() => { if (allowOrExplain("alerts.manage")) { setSession((s) => ({ ...s, rules: s.rules.filter((x) => x.id !== del!.id) })); toast("Rule deleted (demo)"); } setDel(null); }}>Delete</AlertDialogAction></AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
     </section>
@@ -183,78 +186,5 @@ function EditRuleDialog({ rule, onClose, onSave }: { rule: AlertRule | null; onC
         <DialogFooter><Button variant="secondary" onClick={onClose}>Cancel</Button><Button onClick={() => { if (!cur || cur.name.trim().length < 2) { setErr("Name must be at least 2 characters"); return; } onSave({ ...cur, name: cur.name.trim() }); setDraft(null); setErr(""); }}>Save</Button></DialogFooter>
       </DialogContent>
     </Dialog>
-  );
-}
-
-/* ---------- Anomalies ---------- */
-const anomalyStatuses: AnomalyStatus[] = ["New", "Investigating", "Resolved"];
-function Anomalies({ rows }: { rows: AnomalyRowDto[] }) {
-  const { reset } = useGlobalFilters();
-  const status = useSession((s) => s.anomalies);
-  const [open, setOpen] = useState<AnomalyRowDto | null>(null);
-  return (
-    <section className="organic-card min-w-0 p-7" aria-label="Anomalies">
-      <Title sub="Same anomalies as Overview: last 3 days vs the prior 14-day baseline. Status is demo-only.">Anomalies · {rows.length}</Title>
-      <Button asChild variant="ghost" size="sm" className="mt-2"><Link to="/model-insights" search={prev => ({ ...prev, tab: 'detection' })}>See model detection</Link></Button>
-      {rows.length === 0 ? <div className="mt-5"><EmptyState icon={BellRing} title="No cost increases meet the anomaly rule for the selected filters." action="Reset filters" onAction={reset} /></div> : (
-        <div className="mt-4 overflow-x-auto">
-          <table className="density-table w-full min-w-[640px] text-left text-sm">
-            <thead className="text-xs text-muted-foreground"><tr><th className="py-2 font-medium">Date</th><th className="py-2 font-medium">Service</th><th className="py-2 text-right font-medium">Expected</th><th className="py-2 text-right font-medium">Actual</th><th className="py-2 text-right font-medium">Deviation</th><th className="py-2 pl-3 font-medium">Probable cause</th><th className="py-2 font-medium">Status</th></tr></thead>
-            <tbody>{rows.map((r) => (
-              <tr key={r.id} className="cursor-pointer border-t border-border hover:bg-secondary/50" onClick={() => setOpen(r)} tabIndex={0} onKeyDown={(e) => e.key === "Enter" && setOpen(r)}>
-                <td className="py-3 pr-3 whitespace-nowrap">{r.date}</td>
-                <td className="py-3 pr-3"><p className="font-medium">{r.provider} {r.service}</p><p className="text-xs text-muted-foreground">{r.resourceId}</p></td>
-                <td className="metric-numbers py-3 text-right">{fmtMoney(r.expected)}</td>
-                <td className="metric-numbers py-3 text-right">{fmtMoney(r.actual)}</td>
-                <td className="metric-numbers py-3 text-right text-destructive">+{r.change}%</td>
-                <td className="py-3 pl-3 text-xs text-muted-foreground">{r.cause}</td>
-                <td className="py-3" onClick={(e) => e.stopPropagation()}>
-                  <Select value={status[r.id] ?? "New"} onValueChange={(v) => setSession((s) => ({ ...s, anomalies: { ...s.anomalies, [r.id]: v as AnomalyStatus } }))}>
-                    <SelectTrigger className="h-10 w-36 rounded-xl" aria-label={`Status for ${r.title}`}><SelectValue /></SelectTrigger>
-                    <SelectContent>{anomalyStatuses.map((x) => <SelectItem key={x} value={x}>{x}</SelectItem>)}</SelectContent>
-                  </Select>
-                </td>
-              </tr>
-            ))}</tbody>
-          </table>
-        </div>
-      )}
-      <AnomalyDrawer row={open} onClose={() => setOpen(null)} />
-    </section>
-  );
-}
-
-function AnomalyDrawer({ row, onClose }: { row: AnomalyRowDto | null; onClose: () => void }) {
-  const [table, setTable] = useState(false);
-  return (
-    <Sheet open={!!row} onOpenChange={(o) => !o && onClose()}>
-      <SheetContent className="w-full overflow-y-auto sm:max-w-lg">
-        {row && (<>
-          <SheetHeader><SheetTitle>{row.title}</SheetTitle><SheetDescription>{row.date} · +{row.change}% · {fmtMoney(row.impact)}/mo impact</SheetDescription></SheetHeader>
-          <div className="space-y-5 px-4 pb-6">
-            <div className="flex items-center justify-between"><p className="text-sm font-medium">Expected band vs actual (21 days)</p><TableToggle on={table} onChange={setTable} /></div>
-            <div className="h-64">
-              {table ? <DataTableView caption="Daily actual vs expected band" columns={["Day", "Actual", "Expected low", "Expected high"]} rows={row.series.map((p) => [p.day, fmtMoney(p.actual), fmtMoney(p.low), fmtMoney(p.high)])} /> : (
-                <ChartReveal className="h-full" motionKey={row.id}><ResponsiveContainer width="100%" height="100%">
-                  <ComposedChart data={row.series.map((p) => ({ ...p, band: [p.low, p.high] }))} margin={{ left: 0, right: 8, top: 4 }}>
-                    <CartesianGrid vertical={false} stroke="var(--border)" />
-                    <XAxis dataKey="day" tick={{ fontSize: 11, fill: "var(--muted-foreground)" }} axisLine={false} tickLine={false} interval={4} />
-                    <YAxis width={52} tickFormatter={(v: number) => fmtMoneyCompact(Number(v))} tick={{ fontSize: 11, fill: "var(--muted-foreground)" }} axisLine={false} tickLine={false} />
-                    <Tooltip contentStyle={tip} formatter={(v) => (Array.isArray(v) ? `${fmtMoney(Number(v[0]))} – ${fmtMoney(Number(v[1]))}` : fmtMoney(Number(v)))} />
-                    <Area dataKey="band" name="Expected band" stroke="none" fill="var(--chart-2)" fillOpacity={0.25} isAnimationActive={false} />
-                    <Line dataKey="actual" name="Actual" stroke="var(--chart-3)" strokeWidth={2} dot={false} isAnimationActive={false} />
-                  </ComposedChart>
-                </ResponsiveContainer></ChartReveal>
-              )}
-            </div>
-            <dl className="grid grid-cols-2 gap-3 text-sm">
-              <div className="rounded-xl bg-secondary p-3"><dt className="text-xs text-muted-foreground">Expected (3 days)</dt><dd className="metric-numbers mt-1">{fmtMoney(row.expected)}</dd></div>
-              <div className="rounded-xl bg-destructive-soft p-3"><dt className="text-xs text-muted-foreground">Actual (3 days)</dt><dd className="metric-numbers mt-1 text-destructive">{fmtMoney(row.actual)}</dd></div>
-            </dl>
-            <p className="text-sm"><span className="font-medium">Probable cause:</span> {row.cause}</p>
-          </div>
-        </>)}
-      </SheetContent>
-    </Sheet>
   );
 }

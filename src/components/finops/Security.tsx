@@ -6,6 +6,7 @@ import { complianceResult, fmtScore, isOpenFinding, SEVERITY_ORDER, securityScor
 import type { FindingStatus, SecurityDto, SecurityFindingDto, Severity } from "@/types/finops";
 import { useSecurity } from "@/lib/queries";
 import { setSession, useSession, type FindingSessionStatus } from "@/lib/session-store";
+import { Gated, allowOrExplain } from "./RoleGate";
 import { CardBoundary, CardSkeleton, DataTableView, EmptyState, ErrorState, PageHero, SectionHeading, StatusBadge, TableToggle } from "@/components/finops/States";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -59,6 +60,7 @@ function withStatus(findings: SecurityFindingDto[], session: Record<string, { st
 }
 
 function setFindingStatus(id: string, status: FindingSessionStatus, reason?: string) {
+  if (!allowOrExplain("finding.status")) return;
   setSession((s) => ({ ...s, findings: { ...s.findings, [id]: { status, ...(reason ? { reason } : {}) } } }));
 }
 
@@ -269,12 +271,12 @@ function FindingDrawer({ finding, onClose }: { finding: SecurityFindingDto | nul
               )}
               <section>
                 <h3 className="text-sm font-semibold">Actions <span className="font-normal text-muted-foreground">(session only · Demo)</span></h3>
-                <div className="mt-2 flex flex-wrap gap-2">
+                <Gated action="finding.status" className="flex"><div className="mt-2 flex flex-wrap gap-2">
                   <Button size="sm" variant="secondary" disabled={finding.status === "In progress"} onClick={() => act("In progress")}>Mark in progress</Button>
                   <Button size="sm" disabled={finding.status === "Resolved"} onClick={() => act("Resolved")}>Resolve</Button>
                   <Button size="sm" variant="secondary" disabled={finding.status === "Accepted risk"} onClick={() => { setReason(""); setAcceptOpen(true); }}>Accept risk</Button>
                   {finding.status !== "Open" && <Button size="sm" variant="ghost" onClick={() => act("Open")}>Reopen</Button>}
-                </div>
+                </div></Gated>
               </section>
             </div>
             <Dialog open={acceptOpen} onOpenChange={setAcceptOpen}>

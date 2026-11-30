@@ -1,5 +1,10 @@
 # Roadmap
 
+- [x] Anomaly investigation workflow on Budgets › Anomalies (status, assignee, severity, age, comments, timeline, URL filters/sort, bulk actions) through GET /anomalies; Active anomalies = New + Investigating on every page.
+- [x] Settings › Audit log (seeded demo history + session events via recordAudit, filters, Show more, CSV) through GET /audit-log; user-menu link.
+- [x] Demo roles (Admin/Editor/Viewer) with one can(action) check, gated controls with tooltips and code-level blocking; role changes audited.
+- [x] 14 new tests (254 total), typecheck OK; list, drawer and audit log checked at 375/768/1024/1440px with no overflow or console errors; docs and README updated.
+
 - [x] Restore previous visual design on request; undo all Sand and forest v3 changes without altering features or values.
 
 - [x] Add Model Insights detection, forecast, computed registry and planned pipeline through typed APIs; preserve existing totals.

@@ -26,7 +26,9 @@
 - Per-resource savings come only from rightsizeSaving() in src/data/aggregate.ts — recommendations and the resource drawer must show identical numbers.
 - Carbon estimates come only from carbonTons()/buildSustainability() in src/data/aggregate.ts — Overview and Sustainability must reconcile exactly.
 - Savings categories come only from savingRule()/buildRecommendations() in src/data/aggregate.ts (first matching rule wins) — Recommendations and Overview "Savings opportunity" must reconcile exactly.
-- Session-only demo state (recommendation statuses, budgets, alert rules, anomaly statuses) lives in src/lib/session-store.ts — keeps demo actions out of the data layer.
+- Session-only demo state (recommendation statuses, budgets, alert rules, anomaly workflow, audit events, demo role) lives in src/lib/session-store.ts — keeps demo actions out of the data layer.
+- Audited demo actions live in src/lib/workflow.ts: each checks can() from src/lib/permissions.ts, then updates state and calls recordAudit in one setSession — UI gating (Gated in RoleGate.tsx) is never the only guard, and session timestamps derive from DEMO_TODAY plus a sequence counter.
+- Anomaly-aware read hooks in src/lib/queries.tsx apply pure project* functions from src/data/anomalies.ts via TanStack select — API DTOs stay in default workflow state and every page shares one Active anomalies count without touching money totals.
 - All demo date logic uses DEMO_TODAY in src/data/resources.ts (history ends there; never the real clock) — keeps windows, forecasts and snooze dates deterministic.
 - Reports, Integrations and Settings are pure builders in src/data (reports.ts, integrations.ts, settings.ts) with format-only validators in src/lib/validators.ts — report totals reuse page aggregates so they reconcile.
 - All money stays USD in data and aggregates; display conversion happens once via fmtMoney/fmtMoneyCompact in src/data/currency.ts (fixed demo rates, ?cur= URL param) — no component formats currency on its own.

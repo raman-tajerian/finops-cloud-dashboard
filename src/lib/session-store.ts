@@ -5,7 +5,12 @@ export type RecStatus = "Open" | "In progress" | "Done" | "Ignored" | "Snoozed";
 export interface RecState { status: RecStatus; team?: string; reason?: string; snoozedUntil?: string }
 export interface SessionBudget { id: string; name: string; scope: string; amount: number; period: "monthly" | "quarterly"; thresholds: number[]; channels: string[]; demo: boolean }
 export interface AlertRule { id: string; name: string; condition: string; channel: string; enabled: boolean }
-export type AnomalyStatus = "New" | "Investigating" | "Resolved";
+export type { AnomalyStatus } from "@/types/workflow";
+import type { AnomalyStatus, AuditEventDto, DemoRole } from "@/types/workflow";
+export interface AnomalyComment { id: string; author: string; at: string; text: string }
+export interface AnomalyTimelineEntry { id: string; at: string; kind: "status" | "assignment" | "comment"; actor: string; text: string }
+/** Session workflow state for one anomaly; absent means the default (New, unassigned). */
+export interface AnomalyWorkflow { status: AnomalyStatus; assignee: string | null; comments: AnomalyComment[]; timeline: AnomalyTimelineEntry[] }
 export type FindingSessionStatus = "Open" | "In progress" | "Resolved" | "Accepted risk";
 export interface FindingState { status: FindingSessionStatus; reason?: string }
 
@@ -26,7 +31,7 @@ export function recordSearch(n: NavigationSession, search: string): NavigationSe
   const text = search.trim();
   return text ? { ...n, searches: [text, ...n.searches.filter((s) => s !== text)].slice(0, 5) } : n;
 }
-interface State { model: import('@/types/ml').ModelSession; notificationReads: Record<string, boolean>; navigation: NavigationSession; reports: PastReport[]; schedules: ScheduleRow[]; integrations: Record<string, "Connected" | "Not connected">; settings: DemoSettings; recs: Record<string, RecState>; budgets: SessionBudget[]; rules: AlertRule[]; anomalies: Record<string, AnomalyStatus>; findings: Record<string, FindingState> }
+export interface State { model: import('@/types/ml').ModelSession; notificationReads: Record<string, boolean>; navigation: NavigationSession; reports: PastReport[]; schedules: ScheduleRow[]; integrations: Record<string, "Connected" | "Not connected">; settings: DemoSettings; recs: Record<string, RecState>; budgets: SessionBudget[]; rules: AlertRule[]; anomalies: Record<string, AnomalyWorkflow>; audit: AuditEventDto[]; role: DemoRole; seq: number; findings: Record<string, FindingState> }
 let state: State = {
   model: { active: 'v3', previous: null },
   notificationReads: {},
@@ -42,8 +47,12 @@ let state: State = {
     { id: "rule-4", name: "Idle resource found", condition: "Resource idle for 7 days", channel: "Email", enabled: false },
   ],
   anomalies: {},
+  audit: [],
+  role: "Admin",
+  seq: 0,
 };
 const subs = new Set<() => void>();
+export const getSession = (): State => state;
 export function setSession(fn: (s: State) => State) { state = fn(state); subs.forEach((f) => f()); }
 export function useSession<T>(sel: (s: State) => T): T {
   return useSyncExternalStore((cb) => { subs.add(cb); return () => subs.delete(cb); }, () => sel(state), () => sel(state));

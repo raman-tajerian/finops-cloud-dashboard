@@ -1,13 +1,17 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AccentBand, BrandIntro, FjordAvatar, FjordLogo } from "@/components/brand";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { ArrowLeft, Pin, ChevronDown, HelpCircle, Bell, ChevronsLeft, ChevronsUpDown, LogOut, Menu, Radar, Search, User, X } from "lucide-react";
+import { ArrowLeft, Pin, ChevronDown, HelpCircle, ScrollText, Bell, ChevronsLeft, ChevronsUpDown, LogOut, Menu, Radar, Search, User, X } from "lucide-react";
 import { toast } from "sonner";
 import { navGroups, navItems } from "@/lib/nav";
 import { dataSource } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { unreadNotifications } from "@/lib/notifications";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { DEMO_ACTOR } from "@/data/audit";
+import { DEMO_ROLES } from "@/lib/permissions";
+import { setDemoRole } from "@/lib/workflow";
+import type { DemoRole } from "@/types/workflow";
 import { NavigationPalette } from "./NavigationPalette";
 import { HelpDrawer, CalculationNotes } from "./Help";
 import { navigationCounts } from "@/lib/findability";
@@ -64,6 +68,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const setCurrency = useSetCurrency();
   const { density } = useTableDensity();
   const reduceMotion = useSession((s) => s.settings.reduceMotion);
+  const role = useSession((s) => s.role);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); if (!palette) captureFocus(); setPalette((p) => !p); } };
@@ -154,9 +159,15 @@ export function Shell({ children }: { children: ReactNode }) {
             <Button onClick={scan} disabled={scanning} className="h-10 rounded-xl"><Radar className="" /><span className="hidden sm:inline">{scanning ? "Scanning…" : "Run scan"}</span></Button>
             <DropdownMenu>
               <DropdownMenuTrigger asChild><button className="grid size-10 place-items-center rounded-full border border-border bg-card text-xs font-medium" aria-label="User menu">RT</button></DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-52">
-                <DropdownMenuLabel>Raman Tajerian</DropdownMenuLabel>
+              <DropdownMenuContent align="end" className="max-h-[80vh] w-60 overflow-y-auto">
+                <DropdownMenuLabel>{DEMO_ACTOR}<span className="block text-xs font-normal text-muted-foreground">{role} · Demo role</span></DropdownMenuLabel>
                 <DropdownMenuItem onSelect={() => navigate({ to: "/settings" })}><User />Profile</DropdownMenuItem>
+                <DropdownMenuItem onSelect={() => navigate({ to: "/settings", search: (p) => ({ ...p, tab: "audit" }) })}><ScrollText />Audit log</DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuLabel>Demo role · this session only</DropdownMenuLabel>
+                <DropdownMenuRadioGroup value={role} onValueChange={(r) => { if (setDemoRole(r as DemoRole)) toast(`Demo role set to ${r} · recorded in the audit log`); }}>
+                  {DEMO_ROLES.map((r) => <DropdownMenuRadioItem key={r} value={r}>{r}</DropdownMenuRadioItem>)}
+                </DropdownMenuRadioGroup>
                 <DropdownMenuSeparator />
                 <DropdownMenuLabel>Currency · demo rates</DropdownMenuLabel>
                 {CURRENCIES.map((c) => <DropdownMenuItem key={c} aria-pressed={currency === c} onSelect={() => setCurrency(c)}><span className={currency === c ? "font-semibold" : "text-muted-foreground"}>{c}</span>{currency === c && <span className="ml-auto text-primary">✓</span>}</DropdownMenuItem>)}

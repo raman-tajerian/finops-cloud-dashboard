@@ -18,6 +18,7 @@ In default demo mode, figures come from a seeded, simulated dataset of **61 fict
 - **Reports and members:** downloads are real browser downloads, but report sending, schedules, notifications and member invitations are not delivered or executed.
 - **API keys:** Settings creates fake demonstration strings, not usable credentials. Team members, role changes and tag mappings are session-only examples, not authentication or authorization.
 - **Model Insights:** a small deterministic TypeScript demo model, synthetic evaluation metrics, simulated latency telemetry and seeded run history; no real training or deployment. Model promotion is session-only.
+- **Workflow, audit log and roles:** anomaly statuses, assignees and comments, the audit history and the Admin/Editor/Viewer role are session-only demo data. The older audit rows are seeded “Demo history”. Roles are a demonstration of permission handling, not authentication or access control; nothing is persisted or sent, and a reload resets everything.
 - **Currency:** USD is the base; EUR, SEK and GBP use fixed demo exchange rates, not live FX.
 - **Actions:** scans, optimization, stopping/tagging resources, resolving findings, budgets and alert rules demonstrate interactions only. Nothing is actually scanned, connected, remediated or sent to cloud accounts or report recipients.
 
@@ -53,7 +54,8 @@ The demo connection/key workflows do not connect to providers or persist credent
 
 ### Budgets and Alerts
 - Scope-based demo budgets, validated creation/editing, threshold/channel choices, selected-period spend and shared end-of-month forecast.
-- Alert rules, anomaly details/status actions and streaming AI anomaly analysis when the server is configured.
+- Alert rules and streaming AI anomaly analysis when the server is configured.
+- Anomaly investigation workflow (Demo): status (New, Investigating, Resolved, False positive), assignee, severity from impact, age, comments, timeline, link to the affected resource, URL-backed filters/search/sorting and bulk actions with confirmation. “Active anomalies” counts New plus Investigating on every page.
 
 ### Sustainability
 - Estimated emissions trend, intensity and greener-spend KPIs, provider/service breakdowns and sortable region ranking.
@@ -74,12 +76,14 @@ The demo connection/key workflows do not connect to providers or persist credent
 ### Settings
 - Profile/workspace forms, fictional team member roles/invitations, tag mappings and notification preferences.
 - Fake API-key creation/copy/revocation; density, display currency and Reduce motion preferences.
+- Audit log tab (also linked from the user menu): seeded “Demo history” plus this session's anomaly, budget, recommendation, report and role events, with action/actor filters, search, “Show more” and CSV export.
 
 ### Shared workspace
 - Global period/provider/environment/team filters stored in the URL, removable chips, reset and mobile filter sheet; notifications and breadcrumbs.
 - Command palette (`Ctrl/Cmd+K` or `/`), G-chord navigation, `?` shortcut dialog and Escape dismissal.
 - URL display currency (USD/EUR/SEK/GBP); shared session table density; reduced-motion/system preference support; dismissible onboarding checklist.
 - Loading skeletons, empty states, retryable errors, error boundaries and chart/table alternatives.
+- Demo roles in the user menu (Admin, Editor, Viewer): one `can(action)` check disables controls with a “Requires Editor role” tooltip and blocks the same actions in code.
 - One “No resources match these filters” / “Reset filters” state for resource-dependent pages, including Reports and the simulator. Settings and Integrations remain available; unavailable Overview comparisons and zero-budget ratios show “—”.
 
 ## MLOps
@@ -92,6 +96,7 @@ Today: browser demo model, registry and pipeline views driven by seeded data; me
 - Commitments: Coverage | Commitments | Recommendations.
 - Teams: Overview | Resources | Budgets, including independently addressable team details.
 - Notifications: All | Unread | Read.
+- Settings gains an Audit log tab after Appearance; the Budgets & Alerts tabs are unchanged.
 - Existing pages retain their shared URL-backed tab registry in `src/components/finops/PageTabs.tsx`.
 
 ## Tech stack
@@ -154,6 +159,7 @@ There is **no typecheck script** in `package.json`. With the installed native-pr
 - [x] Currency, density, keyboard shortcuts, onboarding and reduced-motion controls.
 - [x] Unit and component tests for aggregate consistency and demo rules.
 - [x] Model Insights demo detection, forecast, registry and planned pipeline views.
+- [x] Session-only anomaly investigation workflow, audit log and demo roles.
 - [ ] ML.NET anomaly detection and forecasting in the C# backend.
 - [ ] Training and evaluation in GitHub Actions.
 - [ ] Versioned model artifacts with a quality gate.

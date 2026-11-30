@@ -1,6 +1,6 @@
 # Fern API contract
 
-Set `VITE_API_BASE_URL` to switch the 23 read functions in [`src/lib/api.ts`](../src/lib/api.ts) from demo builders to `GET {base}/api/v1/...`. One trailing slash is removed from the base. JSON must match [`src/types/finops.ts`](../src/types/finops.ts); it is cast, not runtime-validated. The read client has no authentication headers or write methods. Non-2xx responses throw `Request failed (<status>)`. Demo requests wait a simulated 300–800 ms before returning builder results.
+Set `VITE_API_BASE_URL` to switch the 25 read functions in [`src/lib/api.ts`](../src/lib/api.ts) from demo builders to `GET {base}/api/v1/...`. One trailing slash is removed from the base. JSON must match [`src/types/finops.ts`](../src/types/finops.ts); it is cast, not runtime-validated. The read client has no authentication headers or write methods. Non-2xx responses throw `Request failed (<status>)`. Demo requests wait a simulated 300–800 ms before returning builder results.
 
 ## Complete function inventory
 
@@ -27,6 +27,8 @@ Set `VITE_API_BASE_URL` to switch the 23 read functions in [`src/lib/api.ts`](..
 | getCommitments(f) | GET | /api/v1/commitments | F | CommitmentsDto |
 | getTeams(f) | GET | /api/v1/teams | F | TeamsDto |
 | getNotifications(f) | GET | /api/v1/notifications | F | NotificationsDto |
+| getAnomalies(f) | GET | /api/v1/anomalies | F | AnomaliesDto |
+| getAuditLog() | GET | /api/v1/audit-log | none | AuditLogDto |
 | getMlAnomalies(f, version) | GET | /api/v1/ml/anomalies | F + modelVersion | MlAnomaliesDto |
 | getMlForecast(f, version) | GET | /api/v1/ml/forecast | F + modelVersion | MlForecastDto |
 | getMlModels(f, version) | GET | /api/v1/ml/models | F + modelVersion | MlModelsDto |
@@ -203,3 +205,14 @@ All four use F and `modelVersion=v1|v2|v3|v4` (default v3). Each query key inclu
 - **GET /api/v1/ml/pipeline**: `MlPipelineDto` `{stages:string[],runs:[{id,startedAt,trigger,candidateVersion,stages:[{name,status,durationSec}],gate:{passed,rule,detail,candidateF1,productionF1,candidateRecall}}],monitoring:{days:string[],latencyP95Ms:number[],flaggedPerDay:number[],drift:{score,threshold:0.5,status,services:[{service,score}]}},resourceCount}`. Stage status Passed/Failed/Skipped; trigger schedule/push/manual; drift OK/Warning. Latency is seeded simulation; flags/drift are computed. Days label both telemetry arrays. Runs remain simulated and gates recompute against the current active model.
 
 All money stays USD. No matching resources: detection/forecast arrays empty, counts/backtest zero, telemetry arrays empty and drift zero; registry and seeded planned history still exist. The global shell offers Reset filters. These are local demo builders or future C# GET contracts, not hosted HTTP handlers. No training/deployment service is built. [MLOPS.md](MLOPS.md) contains formulas, evaluation and production plans.
+
+## GET /api/v1/anomalies
+Query F. Returns `AnomaliesDto` `{items:AnomalyDto[],totalSpend,thresholds:{highPct:5,mediumPct:1}}` ([`src/types/workflow.ts`](../src/types/workflow.ts)). `AnomalyDto` is the `/alerts` anomaly row `{id,title,date,service,provider,resourceId,expected,actual,change,impact,cause,series:[{day,actual,low,high}]}` plus the workflow fields `{status:New|Investigating|Resolved|False positive,assignee:string|null,severity:High|Medium|Low,ageDays,detectedAt:yyyy-mm-dd}`. The list, ids, amounts and percentages are the same anomalies as `/dashboard` `kpis.anomalies` and `/alerts` `anomalies` for the same filters. `totalSpend` is `/dashboard` `overview.totalSpend.value`; `assignee` is a member id from `/settings` `members`. Demo mode always returns the default workflow state (`status:"New"`, `assignee:null`); status, assignee, comments and timeline are kept in session state by the client. A backend would persist them and return the stored values here, and would need mutation endpoints that this read-only client does not define.
+
+Client projection (not part of the response): while an anomaly's session status is Resolved or False positive the client removes it from `kpis.anomalies`, lowers `overview.anomalies.value`, drops its notification, lowers `counts.anomaly`, recomputes the Fern score with the lower `inputs.activeAnomalies`, and lowers `totals.activeAnomalies` in generated executive reports. No money total changes.
+
+## GET /api/v1/audit-log
+No query. Returns `AuditLogDto` `{events:AuditEventDto[]}`, newest first. Event `{id,at:ISO 8601 UTC,actor,action,target,details,demoHistory:boolean}` with `action` one of `anomaly.status|anomaly.assign|anomaly.comment|budget.create|budget.delete|recommendation.status|report.generate|role.change`. Demo mode returns 10 fixed seeded events with `demoHistory:true`; events created in the session are appended client-side with `demoHistory:false` and are never sent.
+
+## Demo roles (client concern)
+The role switcher (Admin, Editor, Viewer) is session state, not authentication. No role is sent with any request and the read client has no authorization headers. A real backend must enforce permissions itself.

@@ -358,3 +358,38 @@ Eight seeded runs start at DEMO_TODAY −3×runIndex days, cycle candidate v1–
 Latency p95=8–20ms from the same PRNG after durations: simulated, not measured. Daily flags count model detector flags on each filtered provider/service, over last 30 days at selected period end. Drift compares the preceding configuration-sized training window (ending before last 14 days) to last 14 observed costs: abs(meanRecent−meanTraining)/max(sqrt((varianceTraining+varianceRecent)/2),abs(meanTraining)×0.01,0.01). Display maximum across services and each score. Warning and Retrain recommended only when >0.5 (not ≥). Constant/empty windows remain finite; identical windows yield zero.
 
 `src/test/ml.test.ts` covers reproducibility, one-to-one metrics, gate pass/fail/boundaries, drift, promotion/rollback, filtered spend reconciliation, warm-up, bands, flags/gates and safe zero-resource values. The production GitHub Actions / ML.NET / Docker / Terraform pipeline is planned, not running.
+
+## Anomaly workflow, audit log and demo roles — session-only demo
+
+Sources: [`src/data/anomalies.ts`](../src/data/anomalies.ts), [`src/data/audit.ts`](../src/data/audit.ts), [`src/lib/workflow.ts`](../src/lib/workflow.ts), [`src/lib/permissions.ts`](../src/lib/permissions.ts). Nothing here is persisted or sent; a reload restores the default state.
+
+### Anomaly investigation
+- The list is the existing rule-based detector output (`detectAnomalies`: last 3 days at least 50% above the prior 14-day baseline). No anomaly is added or removed and no amount changes.
+- **Severity** = share of impact in the filtered total spend (`overview.totalSpend.value` for the selected period): High when `impact × 100 ≥ totalSpend × 5`, Medium when `impact × 100 ≥ totalSpend × 1`, otherwise Low. Zero, negative or non-finite spend or impact gives Low.
+- **Age** = whole days from the first detected day to `DEMO_TODAY`; `detectedAt` is that day as an ISO date.
+- **Status** New, Investigating, Resolved or False positive; default New. **Assignee** is a member id from Settings › Team members, default unassigned.
+- **Active anomalies** = anomalies whose status is New or Investigating. In the default state this equals the detector count. The same projection feeds the Overview KPI, banner, anomaly card and trend sentence, the Budgets & Alerts count and sidebar badge, Notifications and the bell, the Fern score anomaly input (`100 − 25 × active`), the AI analyst picker and the executive report's `activeAnomalies` total. Cost-trend markers stay, because they show what was detected.
+- **Comments** are trimmed, limited to 500 characters and listed newest first with the demo user and timestamp.
+- **Timeline** = the detection event followed by status changes, assignments and comments, oldest first.
+- **Timestamps** never read the real clock: session event *n* is stamped `DEMO_TODAY` 09:00 UTC + *n* minutes.
+
+### Audit log
+- Ten fixed seeded events, 1 to 13 days before `DEMO_TODAY`, labelled "Demo history", so the log is never empty.
+- `recordAudit` appends exactly one event for: anomaly status change, anomaly assignment, anomaly comment, budget created, budget deleted, recommendation status change, report generated, role changed (demo role or a member's role). Unchanged values and blocked actions write nothing.
+- The table and the CSV export are built from the same rows; cells starting with `=`, `+`, `-` or `@` are prefixed with `'` in the CSV.
+
+### Demo roles
+| Action | Viewer | Editor | Admin |
+| --- | --- | --- | --- |
+| Read everything, export, generate reports, own profile and appearance | yes | yes | yes |
+| Anomaly status/assignee/comments, budgets, recommendation and finding statuses, alert rules, integrations, report schedules, workspace settings, cost allocation, notification preferences, model promotion and rollback | no | yes | yes |
+| Settings › Team members, API keys, member role changes | no | no | yes |
+
+`can(action)` is the single check. Controls are disabled with a "Requires Editor role" or "Requires Admin role" tooltip, and every action also checks `can` in code. The demo role switcher itself is always available so the demo cannot lock itself; switching is recorded in the audit log. Default role: Admin.
+
+### Invariants checked by tests (`src/test/workflow.test.ts`)
+- Active anomalies equals New plus Investigating, equals the existing count in the default state for several filter combinations, and moves identically on Overview, Budgets, Notifications, Fern score and reports when a status changes; money totals do not move.
+- Severity is correct at exactly 1% and 5% and returns Low without NaN, Infinity or negative zero for zero-resource filters.
+- Every workflow action writes exactly one audit event with the right action and target; no-ops write none.
+- `can` matches the table for every role and action; blocked actions leave the session state untouched when called directly.
+- The timeline is chronological; the audit CSV has the same rows as the table.

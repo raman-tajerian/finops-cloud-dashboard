@@ -51,6 +51,6 @@ describe("page sub-tabs", () => {
   });
 
   it("settings keeps its existing tab ids", () => {
-    expect(PAGE_TABS["/settings"].tabs.map((t) => t.id)).toEqual(["profile", "workspace", "members", "allocation", "notifications", "keys", "appearance"]);
+    expect(PAGE_TABS["/settings"].tabs.map((t) => t.id)).toEqual(["profile", "workspace", "members", "allocation", "notifications", "keys", "appearance", "audit"]);
   });
 });

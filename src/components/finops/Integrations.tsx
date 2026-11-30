@@ -3,6 +3,7 @@ import { ArrowUpDown, Plug } from "lucide-react";
 import { toast } from "sonner";
 import { useIntegrations } from "@/lib/queries";
 import { setSession, useSession } from "@/lib/session-store";
+import { allowOrExplain } from "./RoleGate";
 import { testConnection } from "@/data/integrations";
 import type { IntegrationDto, SyncRunDto } from "@/types/finops";
 import { Button } from "@/components/ui/button";
@@ -70,7 +71,7 @@ function ConnectDialog({ item, onClose }: { item: IntegrationDto | null; onClose
         </div>
         <DialogFooter>
           <Button variant="secondary" onClick={() => item && setResult(testConnection(item.credential, value))}>Test connection</Button>
-          <Button disabled={!item || !testConnection(item.credential, value).ok} onClick={() => { if (!item) return; setSession((s) => ({ ...s, integrations: { ...s.integrations, [item.id]: "Connected" } })); toast.success(`${item.name} connected (demo)`); close(); }}>Save</Button>
+          <Button disabled={!item || !testConnection(item.credential, value).ok} onClick={() => { if (!item || !allowOrExplain("integrations.manage")) return; setSession((s) => ({ ...s, integrations: { ...s.integrations, [item.id]: "Connected" } })); toast.success(`${item.name} connected (demo)`); close(); }}>Save</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
