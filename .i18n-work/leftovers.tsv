@@ -1,0 +1,8 @@
+src/components/finops/Integrations.tsx:38	template	`${list.filter((i) => i.status === "Error").length} need attention`
+src/components/finops/ModelInsights.tsx:71	template	`Activate ${confirmation} as the production demo version?`
+src/components/finops/Platform.tsx:302	braces	resource "fern_optimization" "{id}" {   action      = "apply"   owner_team  = "{team}"   max_savings = {savings}   # {title} }
+src/components/finops/Recommendations.tsx:136	template	`${d.items.filter((i) => st(i.id) === "Open" || st(i.id) === "In progress").length} actions to review`
+src/components/finops/Security.tsx:189	template	`${findings.length} findings for the active filters · ${[...counts].map(([s, n]) => `${n} ${s}`).join(" · ") || "none open"}`
+src/components/finops/States.tsx:146	template	`${this.props.label ?? "This card"} failed to render. Try again.`
+src/routes/teams.$teamId.tsx:9	template	`${params.teamId} team · Fern`
+src/routes/teams.$teamId.tsx:16	template	`${title} team`

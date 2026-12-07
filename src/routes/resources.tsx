@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import { createFileRoute, stripSearchParams, useNavigate, type SearchSchemaInput } from "@tanstack/react-router";
 import { z } from "zod";
 import { ResourcesWorkspace, type TableSearch } from "@/components/finops/ResourcesTable";
@@ -41,21 +42,21 @@ function ResourcesPage() {
 
   return (
     <>
-      <PageHeader title="Resources" description="Every resource across AWS, Azure and GCP with cost and utilization." />
+      <PageHeader title={t("common.resources")} description={t("routes.resources.everyResourceAcrossAwsAzure")} />
       <GlobalFilters />
-      <PageTabs tabs={TABS} value={tab} onChange={setTab} ariaLabel="Resources sections" />
+      <PageTabs tabs={TABS} value={tab} onChange={setTab} ariaLabel={t("routes.resources.resourcesSections")} />
       <TabContent tab={tab}>
-        {tab === "list" && <CardBoundary label="Resources"><ResourcesWorkspace search={search} setSearch={setSearch} /></CardBoundary>}
+        {tab === "list" && <CardBoundary label={t("common.resources")}><ResourcesWorkspace search={search} setSearch={setSearch} /></CardBoundary>}
         {tab === "map" && (
           <div className="grid gap-6">
             <DataGate h="h-72"><Tilt><Topology3D /></Tilt></DataGate>
-            <p className="text-xs text-muted-foreground">The map shows the same filtered resources as the list, grouped by provider and region.</p>
+            <p className="text-xs text-muted-foreground">{t("routes.resources.theMapShowsTheSame")}</p>
           </div>
         )}
         {tab === "idle" && (
           <div className="grid gap-6">
-            <p className="rounded-xl bg-secondary px-4 py-3 text-[13px] text-muted-foreground">Showing only resources with status <span className="font-medium text-foreground">Idle</span> — the same set behind the Overview idle-waste figure.</p>
-            <CardBoundary label="Idle resources"><ResourcesWorkspace search={search} setSearch={setSearch} presetStatus="Idle" /></CardBoundary>
+            <p className="rounded-xl bg-secondary px-4 py-3 text-[13px] text-muted-foreground">{t("routes.resources.showingOnlyResourcesWithStatus")}{" "}<span className="font-medium text-foreground">{t("routes.resources.idle")}</span>{" "}{t("routes.resources.theSameSetBehindThe")}</p>
+            <CardBoundary label={t("routes.resources.idleResources")}><ResourcesWorkspace search={search} setSearch={setSearch} presetStatus={t("routes.resources.idle")} /></CardBoundary>
           </div>
         )}
       </TabContent>

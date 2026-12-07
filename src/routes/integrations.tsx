@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import { createFileRoute } from "@tanstack/react-router";
 import { CardBoundary, PageHeader } from "@/components/finops/States";
 import { IntegrationsWorkspace } from "@/components/finops/Integrations";
@@ -23,10 +24,10 @@ function IntegrationsPage() {
   const { tab, setTab } = usePageTab(TABS);
   return (
     <>
-      <PageHeader title="Integrations" description="Cloud accounts and tool connections" />
-      <PageTabs tabs={TABS} value={tab} onChange={setTab} ariaLabel="Integrations sections" />
+      <PageHeader title={t("common.integrations")} description={t("common.cloudAccountsAndToolConnections")} />
+      <PageTabs tabs={TABS} value={tab} onChange={setTab} ariaLabel={t("routes.integrations.integrationsSections")} />
       <TabContent tab={tab}>
-        <CardBoundary label="Integrations"><IntegrationsWorkspace tab={tab} /></CardBoundary>
+        <CardBoundary label={t("common.integrations")}><IntegrationsWorkspace tab={tab} /></CardBoundary>
       </TabContent>
     </>
   );

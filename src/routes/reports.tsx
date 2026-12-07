@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import { createFileRoute } from "@tanstack/react-router";
 import { FjordLogo } from "@/components/brand";
 import { CardBoundary, PageHeader } from "@/components/finops/States";
@@ -25,10 +26,10 @@ function ReportsPage() {
   return (
     <>
       <FjordLogo size={32} />
-      <PageHeader title="Reports" description="Generate, download and schedule cost reports" />
-      <PageTabs tabs={TABS} value={tab} onChange={setTab} ariaLabel="Reports sections" />
+      <PageHeader title={t("common.reports")} description={t("routes.reports.generateDownloadAndScheduleCost")} />
+      <PageTabs tabs={TABS} value={tab} onChange={setTab} ariaLabel={t("routes.reports.reportsSections")} />
       <TabContent tab={tab}>
-        <CardBoundary label="Reports"><ReportsWorkspace tab={tab} onTab={setTab} /></CardBoundary>
+        <CardBoundary label={t("common.reports")}><ReportsWorkspace tab={tab} onTab={setTab} /></CardBoundary>
       </TabContent>
     </>
   );

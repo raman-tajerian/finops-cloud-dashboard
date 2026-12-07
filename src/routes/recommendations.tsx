@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import { createFileRoute, stripSearchParams, useNavigate, type SearchSchemaInput } from "@tanstack/react-router";
 import { fallback } from "@tanstack/zod-adapter";
 import { z } from "zod";
@@ -40,11 +41,11 @@ function RecommendationsPage() {
   const { tab, setTab } = usePageTab(TABS);
   return (
     <>
-      <PageHeader title="Recommendations" description="Savings actions ranked by impact" />
+      <PageHeader title={t("common.recommendations")} description={t("common.savingsActionsRankedByImpact")} />
       <GlobalFilters />
-      <PageTabs tabs={TABS} value={tab} onChange={setTab} ariaLabel="Recommendations sections" />
+      <PageTabs tabs={TABS} value={tab} onChange={setTab} ariaLabel={t("routes.recommendations.recommendationsSections")} />
       <TabContent tab={tab}>
-        <CardBoundary label="Recommendations"><RecommendationsWorkspace search={search} setSearch={setSearch} tab={tab} /></CardBoundary>
+        <CardBoundary label={t("common.recommendations")}><RecommendationsWorkspace search={search} setSearch={setSearch} tab={tab} /></CardBoundary>
       </TabContent>
     </>
   );

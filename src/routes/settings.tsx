@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import { createFileRoute } from "@tanstack/react-router";
 import { fallback, zodValidator } from "@tanstack/zod-adapter";
 import { z } from "zod";
@@ -27,8 +28,8 @@ function SettingsPage() {
   const safeTab = SETTINGS_TABS.some(([v]) => v === tab) ? tab : "profile";
   return (
     <>
-      <PageHeader title="Settings" description="Workspace, team and preferences" />
-      <CardBoundary label="Settings"><SettingsWorkspace tab={safeTab} dialog={dialog}
+      <PageHeader title={t("common.settings")} description={t("common.workspaceTeamAndPreferences")} />
+      <CardBoundary label={t("common.settings")}><SettingsWorkspace tab={safeTab} dialog={dialog}
         onTab={(t) => navigate({ search: (p) => ({ ...p, tab: t, dialog: "" }), replace: true })}
         onDialog={(d) => navigate({ search: (p) => ({ ...p, dialog: d }), replace: true })} /></CardBoundary>
     </>

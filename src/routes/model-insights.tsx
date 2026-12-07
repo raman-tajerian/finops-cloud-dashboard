@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import { createFileRoute } from '@tanstack/react-router';
 import { GlobalFilters } from '@/components/finops/GlobalFilters';
 import { PageHeader } from '@/components/finops/States';
@@ -9,5 +10,5 @@ export const Route = createFileRoute('/model-insights')({
 });
 function ModelPage() {
   const tabs = PAGE_TABS['/model-insights'].tabs, { tab, setTab } = usePageTab(tabs);
-  return <><PageHeader title="Model Insights" description="Daily cost detection, forecasting and model operations" actions={<DemoModelBadge />} /><GlobalFilters /><PageTabs tabs={tabs} value={tab} onChange={setTab} ariaLabel="Model Insights sections" /><TabContent tab={tab}><ModelInsightsWorkspace tab={tab} /></TabContent></>;
+  return <><PageHeader title={t("common.modelInsights")} description={t("routes.modelInsights.dailyCostDetectionForecastingAnd")} actions={<DemoModelBadge />} /><GlobalFilters /><PageTabs tabs={tabs} value={tab} onChange={setTab} ariaLabel={t("routes.modelInsights.modelInsightsSections")} /><TabContent tab={tab}><ModelInsightsWorkspace tab={tab} /></TabContent></>;
 }

@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import { createFileRoute } from "@tanstack/react-router";
 import { FjordLogo, HeroShapes } from "@/components/brand";
 import { useState } from "react";
@@ -36,24 +37,24 @@ function Index() {
   const { tab, setTab } = usePageTab(TABS);
   return (
     <>
-      <Reveal><CardBoundary label="Anomaly banner"><AnomalyStrip onOpen={setDetail} /></CardBoundary></Reveal>
+      <Reveal><CardBoundary label={t("routes.overview.anomalyBanner")}><AnomalyStrip onOpen={setDetail} /></CardBoundary></Reveal>
       <Reveal delay={0.04} className="relative isolate flex flex-wrap items-end justify-between gap-4 overflow-hidden rounded-[1.25rem] px-1 pb-2">
         <HeroShapes />
-        <div className="relative z-10 pt-6"><FjordLogo size={24} className="mb-3" /><p className="text-xs text-muted-foreground">Cloud & FinOps platform · <ResourceCount /> resources</p><h1 className="mt-2 font-display text-[36px] font-normal leading-[1.15] tracking-normal">Good afternoon, Raman.</h1></div>
+        <div className="relative z-10 pt-6"><FjordLogo size={24} className="mb-3" /><p className="text-xs text-muted-foreground">{t("routes.overview.cloudFinopsPlatform")}{" "}<ResourceCount />{" "}{t("routes.overview.resources")}</p><h1 className="mt-2 font-display text-[36px] font-normal leading-[1.15] tracking-normal">{t("routes.overview.goodAfternoonRaman")}</h1></div>
       </Reveal>
       <Reveal delay={0.08}><GlobalFilters /></Reveal>
       <Reveal delay={0.12}><OnboardingChecklist /></Reveal>
-      <Reveal delay={0.16}><PageTabs tabs={TABS} value={tab} onChange={setTab} ariaLabel="Overview sections" /></Reveal>
+      <Reveal delay={0.16}><PageTabs tabs={TABS} value={tab} onChange={setTab} ariaLabel={t("routes.overview.overviewSections")} /></Reveal>
       <TabContent tab={tab}>
         {tab === "summary" && (
           <section className="grid gap-8 xl:grid-cols-12">
             <div className="min-w-0 xl:col-span-12"><DataGate h="h-20"><OverviewHero /></DataGate></div>
             <Reveal className="min-w-0 xl:col-span-12"><DataGate h="h-16"><OverviewKpis group="summary" /></DataGate></Reveal>
-            <Reveal className="min-w-0 xl:col-span-4"><CardBoundary label="Fern score"><FernScoreCard /></CardBoundary></Reveal>
-            <Reveal className="min-w-0 xl:col-span-8"><CardBoundary label="Daily briefing"><DailyBriefingCard /></CardBoundary></Reveal>
+            <Reveal className="min-w-0 xl:col-span-4"><CardBoundary label={t("common.fernScore")}><FernScoreCard /></CardBoundary></Reveal>
+            <Reveal className="min-w-0 xl:col-span-8"><CardBoundary label={t("common.dailyBriefing")}><DailyBriefingCard /></CardBoundary></Reveal>
             <Reveal className="min-w-0 xl:col-span-8"><DataGate h="h-72"><CostTrendCard /></DataGate></Reveal>
             <Reveal className="min-w-0 xl:col-span-4"><DataGate h="h-72"><TopMovers /></DataGate></Reveal>
-            <Reveal className="min-w-0 xl:col-span-12"><CardBoundary label="Top resources"><TopResourcesCard /></CardBoundary></Reveal>
+            <Reveal className="min-w-0 xl:col-span-12"><CardBoundary label={t("routes.overview.topResources")}><TopResourcesCard /></CardBoundary></Reveal>
           </section>
         )}
         {tab === "unit-economics" && (
@@ -68,14 +69,14 @@ function Index() {
           <section className="grid gap-6 xl:grid-cols-12">
             <div className="min-w-0 xl:col-span-7"><DataGate h="h-72"><Tilt><Topology3D /></Tilt></DataGate></div>
             <div className="min-w-0 xl:col-span-5"><DataGate h="h-72"><K8sHealth onOpen={setDetail} /></DataGate></div>
-            <div className="min-w-0 xl:col-span-5"><CardBoundary label="Budget forecast"><BudgetForecast /></CardBoundary></div>
+            <div className="min-w-0 xl:col-span-5"><CardBoundary label={t("common.budgetForecast")}><BudgetForecast /></CardBoundary></div>
             <div className="min-w-0 xl:col-span-7"><DataGate h="h-24"><AnomalyAnalyst /></DataGate></div>
           </section>
         )}
         {tab === "carbon" && (
           <section className="grid gap-6 xl:grid-cols-12">
             <div className="min-w-0 xl:col-span-5"><DataGate h="h-72"><Tilt><GreenOps /></Tilt></DataGate></div>
-            <div className="min-w-0 xl:col-span-7"><CardBoundary label="Scenario simulator"><Tilt><WhatIfSimulator /></Tilt></CardBoundary></div>
+            <div className="min-w-0 xl:col-span-7"><CardBoundary label={t("common.scenarioSimulator")}><Tilt><WhatIfSimulator /></Tilt></CardBoundary></div>
           </section>
         )}
       </TabContent>

@@ -1,5 +1,6 @@
 // Reusable Motion v2 primitives. Browser APIs are read in effects or event
 // handlers, and both the OS preference and Fern's session switch are respected.
+import { t } from "@/lib/i18n";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, animate, motion, useReducedMotion } from "framer-motion";
 import { useRouterState } from "@tanstack/react-router";
@@ -163,7 +164,7 @@ export function MotionDonut({ data, formatValue, className = "" }: { data: { nam
   const [hover, setHover] = useState<number | null>(null);
   const total = data.reduce((sum, d) => sum + Math.max(0, d.value), 0);
   let start = 0;
-  return <svg viewBox="0 0 100 100" className={className} role="img" aria-label="Cost allocation donut">
+  return <svg viewBox="0 0 100 100" className={className} role="img" aria-label={t("motion.costAllocationDonut")}>
     <circle cx="50" cy="50" r="36" fill="none" stroke="var(--muted)" strokeWidth="14" opacity="0.45" />
     {total > 0 && data.map((d, i) => {
       const fraction = Math.max(0, d.value) / total;

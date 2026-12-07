@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Area, AreaChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { ArrowDown, ArrowUp, Ban, ChevronLeft, ChevronRight, Columns3, Download, Lightbulb, Rows3, Search, Server, Tag, Users } from "lucide-react";
@@ -23,9 +24,9 @@ export type SortKey = "name" | "provider" | "service" | "region" | "environment"
 export interface TableSearch { q: string; sort: string; dir: string; page: number; size: number; id: string; status: string; service: string; ids?: string }
 
 const columns: { k: SortKey; label: string; num?: boolean }[] = [
-  { k: "name", label: "Name" }, { k: "provider", label: "Provider" }, { k: "service", label: "Service" }, { k: "region", label: "Region" },
-  { k: "environment", label: "Environment" }, { k: "team", label: "Team" }, { k: "monthlyCost", label: "Cost / mo", num: true },
-  { k: "cpuAvg", label: "CPU avg", num: true }, { k: "memAvg", label: "Memory avg", num: true }, { k: "status", label: "Status" },
+  { k: "name", get label() { return t("common.name"); } }, { k: "provider", get label() { return t("common.provider"); } }, { k: "service", get label() { return t("common.service"); } }, { k: "region", get label() { return t("resourcesTable.region"); } },
+  { k: "environment", get label() { return t("common.environment"); } }, { k: "team", get label() { return t("common.team"); } }, { k: "monthlyCost", get label() { return t("common.costMo"); }, num: true },
+  { k: "cpuAvg", get label() { return t("resourcesTable.cpuAvg"); }, num: true }, { k: "memAvg", get label() { return t("resourcesTable.memoryAvg"); }, num: true }, { k: "status", get label() { return t("common.status"); } },
 ];
 const sortKeys = columns.map((c) => c.k);
 const tone = { Running: "success", Warning: "warning", Idle: "idle" } as const;
@@ -85,86 +86,86 @@ export function ResourcesWorkspace({ search, setSearch, presetStatus }: { search
   const allOnPage = rows.length > 0 && rows.every((r) => selected.has(r.id));
 
   if (q.isPending) return <CardSkeleton h="h-96" />;
-  if (q.isError) return <ErrorState message="We couldn't load resources. Check your connection and try again." onRetry={() => q.refetch()} />;
+  if (q.isError) return <ErrorState message={t("resourcesTable.weCouldntLoadResourcesCheck")} onRetry={() => q.refetch()} />;
   const d = q.data;
 
   const exportSelected = () => {
     const url = URL.createObjectURL(new Blob([toCsv(selectedRows)], { type: "text/csv" }));
     const a = Object.assign(document.createElement("a"), { href: url, download: `fern-resources-${selectedRows.length}.csv` });
     document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
-    toast.success(`Exported ${selectedRows.length} resources`);
+    toast.success(t("resourcesTable.exportedCountResources", { count: selectedRows.length }));
   };
   const confirmBulk = () => {
     const n = selectedRows.length;
-    toast.success(bulk === "tag" ? `Tag "${bulkValue}" queued for ${n} resources (demo)` : bulk === "assign" ? `${n} resources assigned to ${bulkValue} (demo)` : `Stop requested for ${n} resources (demo)`);
+    toast.success(bulk === "tag" ? t("resourcesTable.tagBulkvalueQueuedForCount", { bulkValue, count: n }) : bulk === "assign" ? t("resourcesTable.countResourcesAssignedToBulkvalu", { count: n, bulkValue }) : t("resourcesTable.stopRequestedForCountResources", { count: n }));
     setBulk(null); setBulkValue(""); setSelected(new Set());
   };
 
   return (
     <div className="space-y-8">
-      <PageHero label="Resources in view" value={<AnimatedNumber value={d.count} format={(n) => n.toLocaleString("en-US")} />} change={`${fmtMoney(d.monthlyTotal)} monthly cost`} description="Search, sort and inspect every matching resource without losing the current cloud filters." />
+      <PageHero label={t("resourcesTable.resourcesInView")} value={<AnimatedNumber value={d.count} format={(n) => n.toLocaleString("en-US")} />} change={t("resourcesTable.amountMonthlyCost", { amount: fmtMoney(d.monthlyTotal) })} description={t("resourcesTable.searchSortAndInspectEvery")} />
       <div className="grid gap-7 sm:grid-cols-3">
-        <Stat label="Resources" value={d.count.toLocaleString("en-US")} />
-        <Stat label="Monthly cost (last 30 days)" value={fmtMoney(d.monthlyTotal)} />
-        <Stat label="Spend in selected period" value={fmtMoney(d.periodTotal)} />
+        <Stat label={t("common.resources")} value={d.count.toLocaleString("en-US")} />
+        <Stat label={t("resourcesTable.monthlyCostLast30Days")} value={fmtMoney(d.monthlyTotal)} />
+        <Stat label={t("common.spendInSelectedPeriod")} value={fmtMoney(d.periodTotal)} />
       </div>
 
       <article className="organic-card overflow-hidden">
         <div className="flex flex-wrap items-center gap-2 p-4">
           <label className="flex min-h-10 min-w-0 flex-1 items-center gap-2 rounded-xl border border-input bg-secondary px-3 sm:max-w-72">
             <Search className="size-4 shrink-0 text-muted-foreground" />
-            <input aria-label="Search resources" className="w-full min-w-0 bg-transparent text-sm outline-none placeholder:text-muted-foreground" value={text} onChange={(e) => setText(e.target.value)} placeholder="Search name, region, team…" />
+            <input aria-label={t("resourcesTable.searchResources")} className="w-full min-w-0 bg-transparent text-sm outline-none placeholder:text-muted-foreground" value={text} onChange={(e) => setText(e.target.value)} placeholder={t("resourcesTable.searchNameRegionTeam")} />
           </label>
           {!presetStatus && (
             <Select value={s.status} onValueChange={(v) => setSearch({ status: v, page: 1 })}>
-              <SelectTrigger className="h-10 w-[130px] rounded-xl" aria-label="Status"><SelectValue /></SelectTrigger>
-              <SelectContent>{["All", "Running", "Warning", "Idle"].map((x) => <SelectItem key={x} value={x}>{x === "All" ? "All statuses" : x}</SelectItem>)}</SelectContent>
+              <SelectTrigger className="h-10 w-[130px] rounded-xl" aria-label={t("common.status")}><SelectValue /></SelectTrigger>
+              <SelectContent>{["All", "Running", "Warning", "Idle"].map((x) => <SelectItem key={x} value={x}>{x === "All" ? t("resourcesTable.allStatuses") : x}</SelectItem>)}</SelectContent>
             </Select>
           )}
           <Select value={s.service} onValueChange={(v) => setSearch({ service: v, page: 1 })}>
-            <SelectTrigger className="h-10 w-[150px] rounded-xl" aria-label="Service"><SelectValue /></SelectTrigger>
-            <SelectContent>{["All", ...services].map((x) => <SelectItem key={x} value={x}>{x === "All" ? "All services" : x}</SelectItem>)}</SelectContent>
+            <SelectTrigger className="h-10 w-[150px] rounded-xl" aria-label={t("common.service")}><SelectValue /></SelectTrigger>
+            <SelectContent>{["All", ...services].map((x) => <SelectItem key={x} value={x}>{x === "All" ? t("resourcesTable.allServices") : x}</SelectItem>)}</SelectContent>
           </Select>
           <div className="ml-auto flex gap-2">
             <DropdownMenu>
-              <DropdownMenuTrigger asChild><Button variant="secondary" className="h-10 rounded-xl" aria-label="Columns"><Columns3 /><span className="hidden sm:inline">Columns</span></Button></DropdownMenuTrigger>
+              <DropdownMenuTrigger asChild><Button variant="secondary" className="h-10 rounded-xl" aria-label={t("resourcesTable.columns")}><Columns3 /><span className="hidden sm:inline">{t("resourcesTable.columns")}</span></Button></DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuLabel>Show columns</DropdownMenuLabel><DropdownMenuSeparator />
+                <DropdownMenuLabel>{t("resourcesTable.showColumns")}</DropdownMenuLabel><DropdownMenuSeparator />
                 {columns.filter((c) => c.k !== "name").map((c) => (
                   <DropdownMenuCheckboxItem key={c.k} checked={!hidden.has(c.k)} onSelect={(e) => e.preventDefault()} onCheckedChange={(on) => setHidden((h) => { const n = new Set(h); if (on) n.delete(c.k); else n.add(c.k); return n; })}>{c.label}</DropdownMenuCheckboxItem>
                 ))}
               </DropdownMenuContent>
             </DropdownMenu>
-            <Button variant="secondary" className="h-10 rounded-xl" aria-pressed={compact} onClick={toggleDensity}><Rows3 /><span className="hidden sm:inline">{compact ? "Comfortable" : "Compact"}</span></Button>
+            <Button variant="secondary" className="h-10 rounded-xl" aria-pressed={compact} onClick={toggleDensity}><Rows3 /><span className="hidden sm:inline">{compact ? t("resourcesTable.comfortable") : t("resourcesTable.compact")}</span></Button>
           </div>
         </div>
 
         {s.ids.length > 0 && (
           <div className="flex flex-wrap items-center gap-2 border-y border-border bg-secondary px-4 py-2 text-sm">
-            <span>Showing {s.ids.length} resource{s.ids.length > 1 ? "s" : ""} from a recommendation</span>
-            <Button size="sm" variant="ghost" className="ml-auto h-10" onClick={() => setSearch({ ids: "", page: 1 })}>Show all resources</Button>
+            <span>{t("resourcesTable.showingCountResourceValueFrom", { count: s.ids.length, value: s.ids.length > 1 ? "s" : "" })}</span>
+            <Button size="sm" variant="ghost" className="ml-auto h-10" onClick={() => setSearch({ ids: "", page: 1 })}>{t("resourcesTable.showAllResources")}</Button>
           </div>
         )}
         {selected.size > 0 && (
-          <div role="toolbar" aria-label="Bulk actions" className="flex flex-wrap items-center gap-2 border-y border-border bg-secondary px-4 py-2">
-            <span className="text-sm">{selected.size} selected</span>
-            <Button size="sm" variant="ghost" className="h-10" onClick={() => setBulk("tag")}><Tag />Tag</Button>
-            <Button size="sm" variant="ghost" className="h-10" onClick={() => { setBulkValue(teams[0]!); setBulk("assign"); }}><Users />Assign to team</Button>
-            <Button size="sm" variant="ghost" className="h-10" onClick={() => setBulk("stop")}><Ban />Stop</Button>
-            <Button size="sm" variant="ghost" className="h-10" onClick={exportSelected}><Download />Export selected</Button>
-            <Button size="sm" variant="ghost" className="ml-auto h-10 text-muted-foreground" onClick={() => setSelected(new Set())}>Clear</Button>
+          <div role="toolbar" aria-label={t("common.bulkActions")} className="flex flex-wrap items-center gap-2 border-y border-border bg-secondary px-4 py-2">
+            <span className="text-sm">{t("resourcesTable.sizeSelected", { size: selected.size })}</span>
+            <Button size="sm" variant="ghost" className="h-10" onClick={() => setBulk("tag")}><Tag />{t("resourcesTable.tag")}</Button>
+            <Button size="sm" variant="ghost" className="h-10" onClick={() => { setBulkValue(teams[0]!); setBulk("assign"); }}><Users />{t("common.assignToTeam")}</Button>
+            <Button size="sm" variant="ghost" className="h-10" onClick={() => setBulk("stop")}><Ban />{t("common.stop")}</Button>
+            <Button size="sm" variant="ghost" className="h-10" onClick={exportSelected}><Download />{t("resourcesTable.exportSelected")}</Button>
+            <Button size="sm" variant="ghost" className="ml-auto h-10 text-muted-foreground" onClick={() => setSelected(new Set())}>{t("common.clear")}</Button>
           </div>
         )}
 
         {filtered.length === 0 ? (
-          <div className="p-4"><EmptyState icon={Server} title="No resources match these filters or this search." action="Clear search and quick filters" onAction={() => { setText(""); setSearch({ q: "", status: "All", service: "All", ids: "", page: 1 }); }} /></div>
+          <div className="p-4"><EmptyState icon={Server} title={t("resourcesTable.noResourcesMatchTheseFilters")} action={t("resourcesTable.clearSearchAndQuickFilters")} onAction={() => { setText(""); setSearch({ q: "", status: "All", service: "All", ids: "", page: 1 }); }} /></div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[960px] text-left text-sm">
-              <caption className="sr-only">Cloud resources</caption>
+              <caption className="sr-only">{t("resourcesTable.cloudResources")}</caption>
               <thead className="font-mono text-[10px] text-muted-foreground">
                 <tr>
-                  <th scope="col" className="sticky left-0 z-10 w-12 bg-card px-3"><Checkbox aria-label="Select all on page" className="size-5" checked={allOnPage} onCheckedChange={(on) => setSelected((cur) => { const n = new Set(cur); rows.forEach((r) => (on ? n.add(r.id) : n.delete(r.id))); return n; })} /></th>
+                  <th scope="col" className="sticky left-0 z-10 w-12 bg-card px-3"><Checkbox aria-label={t("resourcesTable.selectAllOnPage")} className="size-5" checked={allOnPage} onCheckedChange={(on) => setSelected((cur) => { const n = new Set(cur); rows.forEach((r) => (on ? n.add(r.id) : n.delete(r.id))); return n; })} /></th>
                   {visible.map((c) => (
                     <th key={c.k} scope="col" aria-sort={s.sort === c.k ? (s.dir === "asc" ? "ascending" : "descending") : "none"} className={`whitespace-nowrap px-3 font-medium ${c.k === "name" ? "sticky left-12 z-10 bg-card" : ""} ${c.num ? "text-right" : ""}`}>
                       <button className="inline-flex min-h-10 items-center gap-1 hover:text-foreground" onClick={() => setSearch({ sort: c.k, dir: s.sort === c.k && s.dir === "desc" ? "asc" : "desc" })}>
@@ -178,7 +179,7 @@ export function ResourcesWorkspace({ search, setSearch, presetStatus }: { search
                 {rows.map((r, index) => (
                   <motion.tr layout={index < 25 ? "position" : false} key={r.id} data-resource-row={r.id} tabIndex={0} className="group cursor-pointer border-t border-border hover:bg-secondary focus-visible:outline-2 focus-visible:outline-ring" onKeyDown={(e) => { if (e.currentTarget === e.target && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.currentTarget.focus(); setSearch({ id: r.id }); } }} onClick={(e) => { e.currentTarget.focus(); setSearch({ id: r.id }); }}>
                     <td className={`sticky left-0 z-10 bg-card px-3 ${py} group-hover:bg-secondary`} onClick={(e) => e.stopPropagation()}>
-                      <Checkbox aria-label={`Select ${r.name}`} className="size-5" checked={selected.has(r.id)} onCheckedChange={(on) => setSelected((cur) => { const n = new Set(cur); if (on) n.add(r.id); else n.delete(r.id); return n; })} />
+                      <Checkbox aria-label={t("resourcesTable.selectName", { name: r.name })} className="size-5" checked={selected.has(r.id)} onCheckedChange={(on) => setSelected((cur) => { const n = new Set(cur); if (on) n.add(r.id); else n.delete(r.id); return n; })} />
                     </td>
                     {visible.map((c) => <Cell key={c.k} k={c.k} r={r} py={py} num={c.num} />)}
                   </motion.tr>
@@ -189,15 +190,15 @@ export function ResourcesWorkspace({ search, setSearch, presetStatus }: { search
         )}
 
         <div className="flex flex-wrap items-center gap-3 border-t border-border px-4 py-3 text-sm text-muted-foreground">
-          <span className="metric-numbers">{filtered.length ? (page - 1) * s.size + 1 : 0}–{Math.min(page * s.size, filtered.length)} of {filtered.length}</span>
+          <span className="metric-numbers">{t("resourcesTable.valueMinOfCount", { value: filtered.length ? (page - 1) * s.size + 1 : 0, min: Math.min(page * s.size, filtered.length), count: filtered.length })}</span>
           <Select value={String(s.size)} onValueChange={(v) => setSearch({ size: Number(v), page: 1 })}>
-            <SelectTrigger className="h-10 w-[110px] rounded-xl" aria-label="Rows per page"><SelectValue /></SelectTrigger>
+            <SelectTrigger className="h-10 w-[110px] rounded-xl" aria-label={t("resourcesTable.rowsPerPage")}><SelectValue /></SelectTrigger>
             <SelectContent>{[25, 50, 100].map((n) => <SelectItem key={n} value={String(n)}>{n} / page</SelectItem>)}</SelectContent>
           </Select>
           <div className="ml-auto flex items-center gap-1">
-            <Button size="icon" variant="ghost" className="size-10" aria-label="Previous page" disabled={page <= 1} onClick={() => setSearch({ page: page - 1 })}><ChevronLeft /></Button>
+            <Button size="icon" variant="ghost" className="size-10" aria-label={t("resourcesTable.previousPage")} disabled={page <= 1} onClick={() => setSearch({ page: page - 1 })}><ChevronLeft /></Button>
             <span className="metric-numbers px-2">{page} / {pages}</span>
-            <Button size="icon" variant="ghost" className="size-10" aria-label="Next page" disabled={page >= pages} onClick={() => setSearch({ page: page + 1 })}><ChevronRight /></Button>
+            <Button size="icon" variant="ghost" className="size-10" aria-label={t("resourcesTable.nextPage")} disabled={page >= pages} onClick={() => setSearch({ page: page + 1 })}><ChevronRight /></Button>
           </div>
         </div>
       </article>
@@ -205,19 +206,19 @@ export function ResourcesWorkspace({ search, setSearch, presetStatus }: { search
       <AlertDialog open={bulk !== null} onOpenChange={(o) => !o && setBulk(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>{bulk === "tag" ? "Tag resources" : bulk === "assign" ? "Assign to team" : "Stop resources"}</AlertDialogTitle>
-            <AlertDialogDescription>This applies to {selectedRows.length} selected resources. Demo mode — nothing is actually changed.</AlertDialogDescription>
+            <AlertDialogTitle>{bulk === "tag" ? t("resourcesTable.tagResources") : bulk === "assign" ? t("common.assignToTeam") : t("resourcesTable.stopResources")}</AlertDialogTitle>
+            <AlertDialogDescription>{t("resourcesTable.thisAppliesToCountSelected", { count: selectedRows.length })}</AlertDialogDescription>
           </AlertDialogHeader>
-          {bulk === "tag" && <Input autoFocus value={bulkValue} onChange={(e) => setBulkValue(e.target.value)} placeholder="key:value, e.g. owner:platform" maxLength={60} aria-label="Tag" />}
+          {bulk === "tag" && <Input autoFocus value={bulkValue} onChange={(e) => setBulkValue(e.target.value)} placeholder="key:value, e.g. owner:platform" maxLength={60} aria-label={t("resourcesTable.tag")} />}
           {bulk === "assign" && (
             <Select value={bulkValue} onValueChange={setBulkValue}>
-              <SelectTrigger className="h-10 w-full rounded-xl" aria-label="Team"><SelectValue /></SelectTrigger>
+              <SelectTrigger className="h-10 w-full rounded-xl" aria-label={t("common.team")}><SelectValue /></SelectTrigger>
               <SelectContent>{teams.map((t) => <SelectItem key={t} value={t}>{t}</SelectItem>)}</SelectContent>
             </Select>
           )}
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction disabled={bulk === "tag" && !bulkValue.trim()} onClick={confirmBulk}>{bulk === "stop" ? "Stop resources" : "Confirm"}</AlertDialogAction>
+            <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
+            <AlertDialogAction disabled={bulk === "tag" && !bulkValue.trim()} onClick={confirmBulk}>{bulk === "stop" ? t("resourcesTable.stopResources") : t("resourcesTable.confirm")}</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
@@ -258,8 +259,8 @@ function ResourceDrawer({ id, onClose }: { id: string; onClose: () => void }) {
     <Sheet open={!!id} onOpenChange={(o) => !o && onClose()}>
       <SheetContent className="w-full overflow-y-auto sm:max-w-xl" onCloseAutoFocus={(e) => { if (focusResourceRow(sourceId.current)) e.preventDefault(); }}>
         {q.isPending && <div className="p-4"><CardSkeleton h="h-64" /></div>}
-        {q.isError && <div className="p-4"><ErrorState message="We couldn't load this resource." onRetry={() => q.refetch()} /></div>}
-        {q.isSuccess && !d && <><SheetHeader><SheetTitle>Resource not found</SheetTitle><SheetDescription>The link points to a resource that no longer exists.</SheetDescription></SheetHeader></>}
+        {q.isError && <div className="p-4"><ErrorState message={t("resourcesTable.weCouldntLoadThisResource")} onRetry={() => q.refetch()} /></div>}
+        {q.isSuccess && !d && <><SheetHeader><SheetTitle>{t("resourcesTable.resourceNotFound")}</SheetTitle><SheetDescription>{t("resourcesTable.theLinkPointsToA")}</SheetDescription></SheetHeader></>}
         {d && <>
           <SheetHeader>
             <motion.div layoutId={`resource-title-${d.resource.id}`}><SheetTitle className="break-all">{d.resource.name}</SheetTitle></motion.div>
@@ -268,9 +269,9 @@ function ResourceDrawer({ id, onClose }: { id: string; onClose: () => void }) {
           <div className="space-y-4 px-4 pb-6">
             {d.rightsizing && (
               <div className="rounded-xl bg-success-soft p-4 text-sm">
-                <p className="flex items-center gap-2 font-medium text-success"><Lightbulb className="size-4" />Right-sizing suggestion</p>
-                <p className="mt-1">{d.rightsizing.action}. CPU avg {d.resource.cpuAvg}%.</p>
-                {d.rightsizing.saving > 0 && <p className="metric-numbers mt-1">Est. saving {fmtMoney(d.rightsizing.saving)}/mo</p>}
+                <p className="flex items-center gap-2 font-medium text-success"><Lightbulb className="size-4" />{t("resourcesTable.rightSizingSuggestion")}</p>
+                <p className="mt-1">{t("resourcesTable.actionCpuAvgCpuavg", { action: d.rightsizing.action, cpuAvg: d.resource.cpuAvg })}</p>
+                {d.rightsizing.saving > 0 && <p className="metric-numbers mt-1">{t("resourcesTable.estSavingAmountMo", { amount: fmtMoney(d.rightsizing.saving) })}</p>}
               </div>
             )}
             <Tabs defaultValue="overview">
@@ -279,30 +280,30 @@ function ResourceDrawer({ id, onClose }: { id: string; onClose: () => void }) {
               </TabsList>
               <TabsContent value="overview">
                 <dl className="divide-y divide-border">
-                  {([["Status", <StatusBadge key="s" tone={tone[d.resource.status]}>{d.resource.status}</StatusBadge>], ["Monthly cost", fmtMoney(d.resource.monthlyCost)], ["Environment", d.resource.environment], ["Team", d.resource.team], ["Region", d.resource.region], ["CPU avg", `${d.resource.cpuAvg}%`], ["Memory avg", `${d.resource.memAvg}%`], ["Resource ID", d.resource.id]] as [string, ReactNode][]).map(([k, v]) => (
+                  {([[t("common.status"), <StatusBadge key="s" tone={tone[d.resource.status]}>{d.resource.status}</StatusBadge>], [t("label.monthlyCost"), fmtMoney(d.resource.monthlyCost)], [t("common.environment"), d.resource.environment], [t("common.team"), d.resource.team], [t("resourcesTable.region"), d.resource.region], ["CPU avg", `${d.resource.cpuAvg}%`], [t("resourcesTable.memoryAvg"), `${d.resource.memAvg}%`], [t("label.resourceId"), d.resource.id]] as [string, ReactNode][]).map(([k, v]) => (
                     <div key={k} className="flex justify-between gap-4 py-3 text-sm"><dt className="text-muted-foreground">{k}</dt><dd className="metric-numbers text-right">{v}</dd></div>
                   ))}
                 </dl>
               </TabsContent>
               <TabsContent value="cost">
-                <div className="flex items-center justify-between"><Label>Daily cost · last 90 days</Label><TableToggle on={costTable} onChange={setCostTable} /></div>
+                <div className="flex items-center justify-between"><Label>{t("resourcesTable.dailyCostLast90Days")}</Label><TableToggle on={costTable} onChange={setCostTable} /></div>
                 <div className="mt-3 h-64">
-                  {costTable ? <DataTableView caption="Daily cost" columns={["Day", "Cost"]} rows={d.cost.map((c) => [c.day, fmtMoney(c.cost, { decimals: 2 })])} /> :
+                  {costTable ? <DataTableView caption={t("resourcesTable.dailyCost")} columns={[t("label.day"), t("label.cost")]} rows={d.cost.map((c) => [c.day, fmtMoney(c.cost, { decimals: 2 })])} /> :
                   <ChartReveal className="h-full" motionKey={`${id}-cost`}><ResponsiveContainer><AreaChart data={d.cost} margin={{ left: -6, right: 8 }}>
                     <CartesianGrid stroke="var(--border)" strokeDasharray="2 4" vertical={false} /><XAxis dataKey="day" {...axis} minTickGap={28} /><YAxis {...axis} width={48} tickFormatter={(v) => fmtMoneyCompact(Number(v))} />
-                    <Tooltip contentStyle={tip} formatter={(v) => [fmtMoney(Number(v), { decimals: 2 }), "Cost"]} />
+                    <Tooltip contentStyle={tip} formatter={(v) => [fmtMoney(Number(v), { decimals: 2 }), t("label.cost")]} />
                     <Area dataKey="cost" stroke="var(--chart-1)" fill="var(--chart-1)" fillOpacity={0.1} strokeWidth={1.5} isAnimationActive={false} />
                   </AreaChart></ResponsiveContainer></ChartReveal>}
                 </div>
               </TabsContent>
               <TabsContent value="utilization">
-                <div className="flex items-center justify-between"><Label>CPU and memory · last 90 days</Label><TableToggle on={utilTable} onChange={setUtilTable} /></div>
+                <div className="flex items-center justify-between"><Label>{t("resourcesTable.cpuAndMemoryLast90")}</Label><TableToggle on={utilTable} onChange={setUtilTable} /></div>
                 <div className="mt-3 h-64">
-                  {utilTable ? <DataTableView caption="Utilization" columns={["Day", "CPU %", "Memory %"]} rows={d.util.map((u) => [u.day, u.cpu.toFixed(0), u.mem.toFixed(0)])} /> :
+                  {utilTable ? <DataTableView caption={t("resourcesTable.utilization")} columns={[t("label.day"), "CPU %", t("label.memory")]} rows={d.util.map((u) => [u.day, u.cpu.toFixed(0), u.mem.toFixed(0)])} /> :
                   <ChartReveal className="h-full" motionKey={`${id}-util`}><ResponsiveContainer><LineChart data={d.util} margin={{ left: -6, right: 8 }}>
                     <CartesianGrid stroke="var(--border)" strokeDasharray="2 4" vertical={false} /><XAxis dataKey="day" {...axis} minTickGap={28} /><YAxis {...axis} width={40} domain={[0, 100]} tickFormatter={(v) => `${v}%`} />
                     <Tooltip contentStyle={tip} formatter={(v, n) => [`${Number(v).toFixed(0)}%`, String(n)]} />
-                    <Line dataKey="cpu" name="CPU" stroke="var(--chart-2)" dot={false} strokeWidth={1.5} isAnimationActive={false} /><Line dataKey="mem" name="Memory" stroke="var(--chart-3)" dot={false} strokeWidth={1.5} isAnimationActive={false} />
+                    <Line dataKey="cpu" name="CPU" stroke="var(--chart-2)" dot={false} strokeWidth={1.5} isAnimationActive={false} /><Line dataKey="mem" name={t("widgets.memory")} stroke="var(--chart-3)" dot={false} strokeWidth={1.5} isAnimationActive={false} />
                   </LineChart></ResponsiveContainer></ChartReveal>}
                 </div>
               </TabsContent>

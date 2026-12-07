@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import { createFileRoute, stripSearchParams, useNavigate, type SearchSchemaInput } from "@tanstack/react-router";
 import { fallback } from "@tanstack/zod-adapter";
 import { z } from "zod";
@@ -42,11 +43,11 @@ function SecurityPage() {
   const { tab, setTab } = usePageTab(TABS);
   return (
     <>
-      <PageHeader title="Security & Compliance" description="Findings and compliance posture across clouds" />
+      <PageHeader title={t("common.securityCompliance")} description={t("routes.security.findingsAndCompliancePostureAcro")} />
       <GlobalFilters />
-      <PageTabs tabs={TABS} value={tab} onChange={setTab} ariaLabel="Security sections" />
+      <PageTabs tabs={TABS} value={tab} onChange={setTab} ariaLabel={t("routes.security.securitySections")} />
       <TabContent tab={tab}>
-        <CardBoundary label="Security"><SecurityWorkspace search={search} setSearch={setSearch} tab={tab} /></CardBoundary>
+        <CardBoundary label={t("common.security")}><SecurityWorkspace search={search} setSearch={setSearch} tab={tab} /></CardBoundary>
       </TabContent>
     </>
   );

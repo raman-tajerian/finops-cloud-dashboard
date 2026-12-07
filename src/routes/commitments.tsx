@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import { createFileRoute } from "@tanstack/react-router";
 import { GlobalFilters } from "@/components/finops/GlobalFilters";
 import { CardBoundary, PageHeader } from "@/components/finops/States";
@@ -11,5 +12,5 @@ export const Route = createFileRoute("/commitments")({
 function WorkspacePage() {
   const tabs = PAGE_TABS["/commitments"].tabs;
   const { tab, setTab } = usePageTab(tabs);
-  return <><PageHeader title="Commitments" description="Savings plans and reservations" /><GlobalFilters /><PageTabs tabs={tabs} value={tab} onChange={setTab} ariaLabel="Commitments sections" /><TabContent tab={tab}><CardBoundary label="Commitments"><CommitmentsWorkspace tab={tab} /></CardBoundary></TabContent></>;
+  return <><PageHeader title={t("common.commitments")} description={t("common.savingsPlansAndReservations")} /><GlobalFilters /><PageTabs tabs={tabs} value={tab} onChange={setTab} ariaLabel={t("routes.commitments.commitmentsSections")} /><TabContent tab={tab}><CardBoundary label={t("common.commitments")}><CommitmentsWorkspace tab={tab} /></CardBoundary></TabContent></>;
 }

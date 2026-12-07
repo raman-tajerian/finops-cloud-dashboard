@@ -68,3 +68,24 @@ export function t<K extends TKey>(key: K, ...args: TParams<K>): string {
 export function tFor<K extends TKey>(lang: Lang, key: K, ...args: TParams<K>): string {
   return translate(lang, key, args[0] as Record<string, ParamValue> | undefined);
 }
+
+/** Runs fn with a fixed language without notifying subscribers. Exports use this to stay English. */
+export function withLanguage<T>(lang: Lang, fn: () => T): T {
+  const previous = active;
+  active = lang;
+  try {
+    return fn();
+  } finally {
+    active = previous;
+  }
+}
+
+// --- Labels that arrive as English values (API enums such as status or severity) ---
+let reverse: Map<string, string> | undefined;
+/** Translates a known English label or enum value; unknown text passes through unchanged. */
+export function tLabel(text: string): string {
+  if (active === DEFAULT_LANG) return text;
+  reverse ??= new Map(Object.entries(en as Record<string, Entry>).flatMap(([k, v]) => (typeof v === "string" ? [[v, k] as [string, string]] : [])));
+  const key = reverse.get(text);
+  return key ? translate(active, key) : text;
+}

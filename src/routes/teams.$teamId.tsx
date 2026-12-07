@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { GlobalFilters } from "@/components/finops/GlobalFilters";
 import { CardBoundary, PageHeader } from "@/components/finops/States";
@@ -13,5 +14,5 @@ function TeamPage() {
   const { teamId } = Route.useParams();
   const { tab, setTab } = usePageTab(PAGE_TABS["/teams"].tabs);
   const title = teamId.charAt(0).toUpperCase() + teamId.slice(1);
-  return <><PageHeader title={`${title} team`} description="Cost ownership, resources and budgets" actions={<Button asChild variant="secondary"><Link to="/teams" search={(p) => ({ ...p, tab: "overview" })}>All teams</Link></Button>} /><GlobalFilters /><PageTabs tabs={PAGE_TABS["/teams"].tabs} value={tab} onChange={setTab} ariaLabel="Team sections" /><TabContent tab={tab}><CardBoundary label="Team showback"><TeamsWorkspace tab={tab} teamId={teamId} /></CardBoundary></TabContent></>;
+  return <><PageHeader title={`${title} team`} description={t("routes.teamsTeamId.costOwnershipResourcesAndBudgets")} actions={<Button asChild variant="secondary"><Link to="/teams" search={(p) => ({ ...p, tab: "overview" })}>{t("common.allTeams")}</Link></Button>} /><GlobalFilters /><PageTabs tabs={PAGE_TABS["/teams"].tabs} value={tab} onChange={setTab} ariaLabel={t("routes.teamsTeamId.teamSections")} /><TabContent tab={tab}><CardBoundary label={t("common.teamShowback")}><TeamsWorkspace tab={tab} teamId={teamId} /></CardBoundary></TabContent></>;
 }

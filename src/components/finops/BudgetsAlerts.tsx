@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import { useState, type ReactNode } from "react";
 import { BellRing, Pencil, Plus, Trash2, Wallet } from "lucide-react";
 import { toast } from "sonner";
@@ -20,11 +21,11 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { AnimatedNumber, ProgressRing } from "@/components/motion";
 
 const toneColor = { success: "var(--success)", warning: "var(--warning)", critical: "var(--destructive)" } as const;
-const Demo = () => <span className="rounded-full bg-secondary px-2 py-0.5 text-[11px] font-medium text-muted-foreground">Demo</span>;
+const Demo = () => <span className="rounded-full bg-secondary px-2 py-0.5 text-[11px] font-medium text-muted-foreground">{t("common.demo")}</span>;
 const Title = ({ children, sub, right }: { children: ReactNode; sub?: ReactNode; right?: ReactNode }) => (
   <div className="flex flex-wrap items-start justify-between gap-3"><div className="min-w-0"><p className="text-[15px] font-medium leading-snug">{children}</p>{sub && <p className="mt-1 text-[13px] text-muted-foreground">{sub}</p>}</div>{right}</div>
 );
-const scopeLabel = (s: ScopeSpendDto["scope"]) => (s.kind === "All" ? "All spend" : `${s.kind}: ${s.value}`);
+const scopeLabel = (s: ScopeSpendDto["scope"]) => (s.kind === "All" ? t("label.allSpend") : `${s.kind}: ${s.value}`);
 
 /** Built-in budgets shown on load. Amount = default (105% of Q3 ÷ 3) for that scope. */
 const seeded = [
@@ -38,7 +39,7 @@ const seeded = [
 export function BudgetsAlertsWorkspace({ tab }: { tab: string }) {
   const q = useAlerts();
   if (q.isPending) return <div className="grid gap-7"><CardSkeleton h="h-32" /><CardSkeleton h="h-48" /></div>;
-  if (q.isError || !q.data) return <ErrorState message="We couldn't load budgets and alerts. Check your connection and try again." onRetry={() => q.refetch()} />;
+  if (q.isError || !q.data) return <ErrorState message={t("budgetsAlerts.weCouldntLoadBudgetsAnd")} onRetry={() => q.refetch()} />;
   return <CardBoundary onReset={() => q.refetch()}><Workspace d={q.data} tab={tab} /></CardBoundary>;
 }
 
@@ -65,19 +66,19 @@ function BudgetCards({ d }: { d: AlertsDto }) {
   const leadPct = lead && lead.amount > 0 ? (lead.s.forecast / lead.amount) * 100 : 0;
   return (
     <div className="space-y-8">
-    {lead && <PageHero label="Company cloud forecast" value={<AnimatedNumber value={lead.s.forecast} format={fmtMoney} />} change={`${leadPct.toFixed(0)}% of ${fmtMoney(lead.amount)} monthly budget`} description="Projected end-of-month spend, followed by budgets and their current forecast positions." />}
-    <section className="organic-card p-7" aria-label="Budgets">
-      <Title sub="Spent uses the same totals as Overview for the selected period; forecast is the Overview end-of-month forecast for each scope." right={<Gated action="budget.create"><Button className="h-10" onClick={() => setOpen(true)}><Plus />Create budget</Button></Gated>}>Budgets</Title>
-      {cards.length === 0 ? <div className="mt-5"><EmptyState icon={Wallet} title="No budgets have been created for these scopes." action="Create budget" onAction={() => setOpen(true)} /></div> : (
+    {lead && <PageHero label={t("budgetsAlerts.companyCloudForecast")} value={<AnimatedNumber value={lead.s.forecast} format={fmtMoney} />} change={t("budgetsAlerts.leadpctOfAmountMonthlyBudget", { leadPct: leadPct.toFixed(0), amount: fmtMoney(lead.amount) })} description={t("budgetsAlerts.projectedEndOfMonthSpend")} />}
+    <section className="organic-card p-7" aria-label={t("common.budgets")}>
+      <Title sub={t("budgetsAlerts.spentUsesTheSameTotals")} right={<Gated action="budget.create"><Button className="h-10" onClick={() => setOpen(true)}><Plus />{t("common.createBudget")}</Button></Gated>}>{t("common.budgets")}</Title>
+      {cards.length === 0 ? <div className="mt-5"><EmptyState icon={Wallet} title={t("budgetsAlerts.noBudgetsHaveBeenCreated")} action={t("common.createBudget")} onAction={() => setOpen(true)} /></div> : (
         <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {cards.map((c) => {
             const pct = c.amount > 0 ? (c.s.forecast / c.amount) * 100 : 0, tone = budgetTone(pct);
             return (
               <article key={c.id} className="rounded-2xl border border-border bg-card p-7">
-                <div className="flex items-start justify-between gap-2"><div className="min-w-0"><p className="truncate text-sm font-medium">{c.name}</p><p className="text-xs text-muted-foreground">{scopeLabel(c.s.scope)} · {c.period}</p></div><div className="flex shrink-0 items-center gap-1.5">{c.demo && <Demo />}{c.demo && <Gated action="budget.delete"><Button size="icon" variant="ghost" className="size-10" aria-label={`Delete budget ${c.name}`} onClick={() => setDel({ id: c.id, name: c.name })}><Trash2 /></Button></Gated>}<StatusBadge tone={tone}>{c.amount > 0 ? `${pct.toFixed(0)}%` : "—"}</StatusBadge></div></div>
-                <dl className="mt-4 grid grid-cols-3 gap-2 text-xs"><div><dt className="text-muted-foreground">Budget / mo</dt><dd className="metric-numbers mt-0.5 text-sm">{fmtMoney(c.amount)}</dd></div><div><dt className="text-muted-foreground">Spent</dt><dd className="metric-numbers mt-0.5 text-sm">{fmtMoney(c.s.spent)}</dd></div><div><dt className="text-muted-foreground">Forecast</dt><dd className="metric-numbers mt-0.5 text-sm">{fmtMoney(c.s.forecast)}</dd></div></dl>
-                <div className="mt-5 flex justify-center" role="progressbar" aria-label={`${c.name} forecast vs budget`} aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100}>
-                  <ProgressRing value={pct} label={`${c.name} forecast vs budget`} size={84} stroke={7} color={toneColor[tone]} />
+                <div className="flex items-start justify-between gap-2"><div className="min-w-0"><p className="truncate text-sm font-medium">{c.name}</p><p className="text-xs text-muted-foreground">{scopeLabel(c.s.scope)} · {c.period}</p></div><div className="flex shrink-0 items-center gap-1.5">{c.demo && <Demo />}{c.demo && <Gated action="budget.delete"><Button size="icon" variant="ghost" className="size-10" aria-label={t("budgetsAlerts.deleteBudgetName", { name: c.name })} onClick={() => setDel({ id: c.id, name: c.name })}><Trash2 /></Button></Gated>}<StatusBadge tone={tone}>{c.amount > 0 ? `${pct.toFixed(0)}%` : "—"}</StatusBadge></div></div>
+                <dl className="mt-4 grid grid-cols-3 gap-2 text-xs"><div><dt className="text-muted-foreground">{t("budgetsAlerts.budgetMo")}</dt><dd className="metric-numbers mt-0.5 text-sm">{fmtMoney(c.amount)}</dd></div><div><dt className="text-muted-foreground">{t("budgetsAlerts.spent")}</dt><dd className="metric-numbers mt-0.5 text-sm">{fmtMoney(c.s.spent)}</dd></div><div><dt className="text-muted-foreground">{t("common.forecast")}</dt><dd className="metric-numbers mt-0.5 text-sm">{fmtMoney(c.s.forecast)}</dd></div></dl>
+                <div className="mt-5 flex justify-center" role="progressbar" aria-label={t("budgetsAlerts.nameForecastVsBudget", { name: c.name })} aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100}>
+                  <ProgressRing value={pct} label={t("budgetsAlerts.nameForecastVsBudget", { name: c.name })} size={84} stroke={7} color={toneColor[tone]} />
                 </div>
               </article>
             );
@@ -87,8 +88,8 @@ function BudgetCards({ d }: { d: AlertsDto }) {
       <CreateBudgetDialog open={open} onOpenChange={setOpen} scopes={d.scopes} />
       <AlertDialog open={!!del} onOpenChange={(o) => !o && setDel(null)}>
         <AlertDialogContent>
-          <AlertDialogHeader><AlertDialogTitle>Delete budget?</AlertDialogTitle><AlertDialogDescription>Demo — "{del?.name}" will be removed for this session and the deletion is recorded in the audit log.</AlertDialogDescription></AlertDialogHeader>
-          <AlertDialogFooter><AlertDialogCancel>Cancel</AlertDialogCancel><AlertDialogAction onClick={() => { if (del && allowOrExplain("budget.delete") && deleteBudget(del.id)) toast(`Budget "${del.name}" deleted (demo)`); setDel(null); }}>Delete</AlertDialogAction></AlertDialogFooter>
+          <AlertDialogHeader><AlertDialogTitle>{t("budgetsAlerts.deleteBudget")}</AlertDialogTitle><AlertDialogDescription>{t("budgetsAlerts.demo")}{del?.name}{t("budgetsAlerts.willBeRemovedForThis")}</AlertDialogDescription></AlertDialogHeader>
+          <AlertDialogFooter><AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel><AlertDialogAction onClick={() => { if (del && allowOrExplain("budget.delete") && deleteBudget(del.id)) toast(t("budgetsAlerts.budgetNameDeletedDemo", { name: del.name })); setDel(null); }}>{t("common.delete")}</AlertDialogAction></AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
     </section>
@@ -109,27 +110,27 @@ export function CreateBudgetDialog({ open, onOpenChange, scopes }: { open: boole
     if (!r.ok) { setErrors(r.errors); return; }
     const b: SessionBudget = { id: `b-${Date.now()}`, ...r.data, demo: true };
     if (!allowOrExplain("budget.create") || !createBudget(b)) return;
-    toast.success(`Budget "${b.name}" created (demo)`);
+    toast.success(t("budgetsAlerts.budgetNameCreatedDemo", { name: b.name }));
     setF(blank); setErrors({}); onOpenChange(false);
   };
   return (
     <Dialog open={open} onOpenChange={(o) => { onOpenChange(o); if (!o) setErrors({}); }}>
       <DialogContent className="max-h-[90vh] overflow-y-auto">
-        <DialogHeader><DialogTitle>Create budget</DialogTitle><DialogDescription>Demo — budgets are kept for this session only.</DialogDescription></DialogHeader>
+        <DialogHeader><DialogTitle>{t("common.createBudget")}</DialogTitle><DialogDescription>{t("budgetsAlerts.demoBudgetsAreKeptFor")}</DialogDescription></DialogHeader>
         <div className="grid gap-4">
-          <div className="grid gap-1.5"><label htmlFor="b-name" className="text-sm font-medium">Name</label><Input id="b-name" maxLength={60} value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} aria-invalid={!!errors["name"]} aria-describedby="b-name-err" className="h-10 rounded-xl" />{err("name")}</div>
-          <div className="grid gap-1.5"><span className="text-sm font-medium">Scope</span>
-            <Select value={f.scope} onValueChange={(v) => setF({ ...f, scope: v })}><SelectTrigger className="h-10 rounded-xl" aria-label="Scope" aria-invalid={!!errors["scope"]}><SelectValue placeholder="Choose a scope" /></SelectTrigger>
+          <div className="grid gap-1.5"><label htmlFor="b-name" className="text-sm font-medium">{t("common.name")}</label><Input id="b-name" maxLength={60} value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} aria-invalid={!!errors["name"]} aria-describedby="b-name-err" className="h-10 rounded-xl" />{err("name")}</div>
+          <div className="grid gap-1.5"><span className="text-sm font-medium">{t("budgetsAlerts.scope")}</span>
+            <Select value={f.scope} onValueChange={(v) => setF({ ...f, scope: v })}><SelectTrigger className="h-10 rounded-xl" aria-label={t("budgetsAlerts.scope")} aria-invalid={!!errors["scope"]}><SelectValue placeholder={t("budgetsAlerts.chooseAScope")} /></SelectTrigger>
               <SelectContent>{scopes.map((s) => <SelectItem key={s.key} value={scopeKey(s.scope)}>{scopeLabel(s.scope)}</SelectItem>)}</SelectContent></Select>{err("scope")}</div>
           <div className="grid grid-cols-2 gap-3">
-            <div className="grid gap-1.5"><label htmlFor="b-amount" className="text-sm font-medium">Amount (USD)</label><Input id="b-amount" type="number" inputMode="decimal" value={f.amount} onChange={(e) => setF({ ...f, amount: e.target.value })} aria-invalid={!!errors["amount"]} aria-describedby="b-amount-err" className="h-10 rounded-xl" />{err("amount")}</div>
-            <div className="grid gap-1.5"><span className="text-sm font-medium">Period</span>
-              <Select value={f.period} onValueChange={(v) => setF({ ...f, period: v })}><SelectTrigger className="h-10 rounded-xl" aria-label="Period"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="monthly">Monthly</SelectItem><SelectItem value="quarterly">Quarterly</SelectItem></SelectContent></Select>{err("period")}</div>
+            <div className="grid gap-1.5"><label htmlFor="b-amount" className="text-sm font-medium">{t("budgetsAlerts.amountUsd")}</label><Input id="b-amount" type="number" inputMode="decimal" value={f.amount} onChange={(e) => setF({ ...f, amount: e.target.value })} aria-invalid={!!errors["amount"]} aria-describedby="b-amount-err" className="h-10 rounded-xl" />{err("amount")}</div>
+            <div className="grid gap-1.5"><span className="text-sm font-medium">{t("budgetsAlerts.period")}</span>
+              <Select value={f.period} onValueChange={(v) => setF({ ...f, period: v })}><SelectTrigger className="h-10 rounded-xl" aria-label={t("budgetsAlerts.period")}><SelectValue /></SelectTrigger><SelectContent><SelectItem value="monthly">{t("common.monthly")}</SelectItem><SelectItem value="quarterly">{t("budgetsAlerts.quarterly")}</SelectItem></SelectContent></Select>{err("period")}</div>
           </div>
-          <fieldset className="grid gap-1.5"><legend className="text-sm font-medium">Alert thresholds</legend><div className="flex gap-4">{thresholdsAll.map((t) => <label key={t} className="flex min-h-10 items-center gap-2 text-sm"><Checkbox checked={f.thresholds.includes(t)} onCheckedChange={() => setF({ ...f, thresholds: toggle(f.thresholds, t) })} />{t}%</label>)}</div>{err("thresholds")}</fieldset>
-          <fieldset className="grid gap-1.5"><legend className="text-sm font-medium">Notification channels <span className="font-normal text-muted-foreground">(mock)</span></legend><div className="flex flex-wrap gap-4">{channelsAll.map((c) => <label key={c} className="flex min-h-10 items-center gap-2 text-sm"><Switch checked={f.channels.includes(c)} onCheckedChange={() => setF({ ...f, channels: toggle(f.channels, c) })} />{c}</label>)}</div>{err("channels")}</fieldset>
+          <fieldset className="grid gap-1.5"><legend className="text-sm font-medium">{t("budgetsAlerts.alertThresholds")}</legend><div className="flex gap-4">{thresholdsAll.map((t) => <label key={t} className="flex min-h-10 items-center gap-2 text-sm"><Checkbox checked={f.thresholds.includes(t)} onCheckedChange={() => setF({ ...f, thresholds: toggle(f.thresholds, t) })} />{t}%</label>)}</div>{err("thresholds")}</fieldset>
+          <fieldset className="grid gap-1.5"><legend className="text-sm font-medium">{t("budgetsAlerts.notificationChannels")}{" "}<span className="font-normal text-muted-foreground">{t("budgetsAlerts.mock")}</span></legend><div className="flex flex-wrap gap-4">{channelsAll.map((c) => <label key={c} className="flex min-h-10 items-center gap-2 text-sm"><Switch checked={f.channels.includes(c)} onCheckedChange={() => setF({ ...f, channels: toggle(f.channels, c) })} />{c}</label>)}</div>{err("channels")}</fieldset>
         </div>
-        <DialogFooter><Button variant="secondary" onClick={() => onOpenChange(false)}>Cancel</Button><Button onClick={submit}>Create budget</Button></DialogFooter>
+        <DialogFooter><Button variant="secondary" onClick={() => onOpenChange(false)}>{t("common.cancel")}</Button><Button onClick={submit}>{t("common.createBudget")}</Button></DialogFooter>
       </DialogContent>
     </Dialog>
   );
@@ -142,28 +143,28 @@ function AlertRules() {
   const [del, setDel] = useState<AlertRule | null>(null);
   const update = (r: AlertRule) => allowOrExplain("alerts.manage") && setSession((s) => ({ ...s, rules: s.rules.map((x) => (x.id === r.id ? r : x)) }));
   return (
-    <section className="organic-card min-w-0 p-7" aria-label="Alert rules">
-      <Title sub="Demo — changes last for this session only.">Alert rules</Title>
-      {rules.length === 0 ? <div className="mt-5"><EmptyState icon={BellRing} title="All alert rules have been removed from this session." action="Restore defaults" onAction={() => window.location.reload()} /></div> : (
+    <section className="organic-card min-w-0 p-7" aria-label={t("common.alertRules")}>
+      <Title sub={t("budgetsAlerts.demoChangesLastForThis")}>{t("common.alertRules")}</Title>
+      {rules.length === 0 ? <div className="mt-5"><EmptyState icon={BellRing} title={t("budgetsAlerts.allAlertRulesHaveBeen")} action={t("budgetsAlerts.restoreDefaults")} onAction={() => window.location.reload()} /></div> : (
         <div className="mt-4 overflow-x-auto">
           <table className="density-table w-full min-w-[480px] text-left text-sm">
-            <thead className="text-xs text-muted-foreground"><tr><th className="py-2 font-medium">Rule</th><th className="py-2 font-medium">Channel</th><th className="py-2 font-medium">Enabled</th><th className="py-2"><span className="sr-only">Actions</span></th></tr></thead>
+            <thead className="text-xs text-muted-foreground"><tr><th className="py-2 font-medium">{t("budgetsAlerts.rule")}</th><th className="py-2 font-medium">{t("budgetsAlerts.channel")}</th><th className="py-2 font-medium">{t("budgetsAlerts.enabled")}</th><th className="py-2"><span className="sr-only">{t("common.actions")}</span></th></tr></thead>
             <tbody>{rules.map((r) => (
               <tr key={r.id} className="border-t border-border">
                 <td className="py-3 pr-3"><p className="font-medium">{r.name}</p><p className="text-xs text-muted-foreground">{r.condition}</p></td>
                 <td className="py-3 pr-3">{r.channel}</td>
-                <td className="py-3 pr-3"><Gated action="alerts.manage"><Switch checked={r.enabled} aria-label={`Enable ${r.name}`} onCheckedChange={(v) => { if (update({ ...r, enabled: v }) !== false) toast(`${r.name} ${v ? "enabled" : "disabled"} (demo)`); }} /></Gated></td>
-                <td className="py-3 text-right whitespace-nowrap"><Gated action="alerts.manage"><Button size="icon" variant="ghost" className="size-10" aria-label={`Edit ${r.name}`} onClick={() => setEdit(r)}><Pencil /></Button><Button size="icon" variant="ghost" className="size-10" aria-label={`Delete ${r.name}`} onClick={() => setDel(r)}><Trash2 /></Button></Gated></td>
+                <td className="py-3 pr-3"><Gated action="alerts.manage"><Switch checked={r.enabled} aria-label={t("budgetsAlerts.enableName", { name: r.name })} onCheckedChange={(v) => { if (update({ ...r, enabled: v }) !== false) toast(t("budgetsAlerts.nameValueDemo", { name: r.name, value: v ? "enabled" : "disabled" })); }} /></Gated></td>
+                <td className="py-3 text-right whitespace-nowrap"><Gated action="alerts.manage"><Button size="icon" variant="ghost" className="size-10" aria-label={t("budgetsAlerts.editName", { name: r.name })} onClick={() => setEdit(r)}><Pencil /></Button><Button size="icon" variant="ghost" className="size-10" aria-label={t("common.deleteName", { name: r.name })} onClick={() => setDel(r)}><Trash2 /></Button></Gated></td>
               </tr>
             ))}</tbody>
           </table>
         </div>
       )}
-      <EditRuleDialog rule={edit} onClose={() => setEdit(null)} onSave={(r) => { if (update(r) !== false) toast.success("Rule updated (demo)"); setEdit(null); }} />
+      <EditRuleDialog rule={edit} onClose={() => setEdit(null)} onSave={(r) => { if (update(r) !== false) toast.success(t("budgetsAlerts.ruleUpdatedDemo")); setEdit(null); }} />
       <AlertDialog open={!!del} onOpenChange={(o) => !o && setDel(null)}>
         <AlertDialogContent>
-          <AlertDialogHeader><AlertDialogTitle>Delete alert rule?</AlertDialogTitle><AlertDialogDescription>"{del?.name}" will be removed for this session.</AlertDialogDescription></AlertDialogHeader>
-          <AlertDialogFooter><AlertDialogCancel>Cancel</AlertDialogCancel><AlertDialogAction onClick={() => { if (allowOrExplain("alerts.manage")) { setSession((s) => ({ ...s, rules: s.rules.filter((x) => x.id !== del!.id) })); toast("Rule deleted (demo)"); } setDel(null); }}>Delete</AlertDialogAction></AlertDialogFooter>
+          <AlertDialogHeader><AlertDialogTitle>{t("budgetsAlerts.deleteAlertRule")}</AlertDialogTitle><AlertDialogDescription>"{del?.name}{t("budgetsAlerts.willBeRemovedForThis2")}</AlertDialogDescription></AlertDialogHeader>
+          <AlertDialogFooter><AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel><AlertDialogAction onClick={() => { if (allowOrExplain("alerts.manage")) { setSession((s) => ({ ...s, rules: s.rules.filter((x) => x.id !== del!.id) })); toast(t("budgetsAlerts.ruleDeletedDemo")); } setDel(null); }}>{t("common.delete")}</AlertDialogAction></AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
     </section>
@@ -177,13 +178,13 @@ function EditRuleDialog({ rule, onClose, onSave }: { rule: AlertRule | null; onC
   return (
     <Dialog open={!!rule} onOpenChange={(o) => { if (!o) { onClose(); setDraft(null); setErr(""); } }}>
       <DialogContent>
-        <DialogHeader><DialogTitle>Edit alert rule</DialogTitle><DialogDescription>Demo — nothing is sent.</DialogDescription></DialogHeader>
+        <DialogHeader><DialogTitle>{t("budgetsAlerts.editAlertRule")}</DialogTitle><DialogDescription>{t("budgetsAlerts.demoNothingIsSent")}</DialogDescription></DialogHeader>
         {cur && <div className="grid gap-3">
-          <label className="grid gap-1.5 text-sm font-medium">Name<Input value={cur.name} maxLength={60} onChange={(e) => setDraft({ ...cur, name: e.target.value })} aria-invalid={!!err} className="h-10 rounded-xl" /></label>
+          <label className="grid gap-1.5 text-sm font-medium">{t("common.name")}<Input value={cur.name} maxLength={60} onChange={(e) => setDraft({ ...cur, name: e.target.value })} aria-invalid={!!err} className="h-10 rounded-xl" /></label>
           {err && <p className="text-xs text-destructive">{err}</p>}
-          <div className="grid gap-1.5"><span className="text-sm font-medium">Channel</span><Select value={cur.channel} onValueChange={(v) => setDraft({ ...cur, channel: v })}><SelectTrigger className="h-10 rounded-xl" aria-label="Channel"><SelectValue /></SelectTrigger><SelectContent>{channelsAll.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent></Select></div>
+          <div className="grid gap-1.5"><span className="text-sm font-medium">{t("budgetsAlerts.channel")}</span><Select value={cur.channel} onValueChange={(v) => setDraft({ ...cur, channel: v })}><SelectTrigger className="h-10 rounded-xl" aria-label={t("budgetsAlerts.channel")}><SelectValue /></SelectTrigger><SelectContent>{channelsAll.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent></Select></div>
         </div>}
-        <DialogFooter><Button variant="secondary" onClick={onClose}>Cancel</Button><Button onClick={() => { if (!cur || cur.name.trim().length < 2) { setErr("Name must be at least 2 characters"); return; } onSave({ ...cur, name: cur.name.trim() }); setDraft(null); setErr(""); }}>Save</Button></DialogFooter>
+        <DialogFooter><Button variant="secondary" onClick={onClose}>{t("common.cancel")}</Button><Button onClick={() => { if (!cur || cur.name.trim().length < 2) { setErr(t("label.nameMustBeAtLeast")); return; } onSave({ ...cur, name: cur.name.trim() }); setDraft(null); setErr(""); }}>{t("common.save")}</Button></DialogFooter>
       </DialogContent>
     </Dialog>
   );

@@ -1,18 +1,19 @@
 // Global keyboard shortcuts. Pure helpers are exported for tests.
+import { t } from "@/lib/i18n";
 import { useEffect, useRef } from "react";
 
 export interface ShortcutDef { keys: string; action: string; to?: string }
 export const SHORTCUTS: ShortcutDef[] = [
-  { keys: 'G M', action: 'Go to Model Insights', to: '/model-insights' },
-  { keys: "G O", action: "Go to Overview", to: "/" },
-  { keys: "G C", action: "Go to Cost Explorer", to: "/cost-explorer" },
-  { keys: "G R", action: "Go to Resources", to: "/resources" },
-  { keys: "G S", action: "Go to Security", to: "/security" },
-  { keys: "G K", action: "Go to Kubernetes", to: "/kubernetes" },
-  { keys: "/", action: "Search" },
-  { keys: "?", action: "Help and keyboard shortcuts" },
-  { keys: "Esc", action: "Close dialog or drawer" },
-  { keys: "⌘K", action: "Command palette" },
+  { keys: 'G M', get action() { return t("shortcuts.goToModelInsights"); }, to: '/model-insights' },
+  { keys: "G O", get action() { return t("shortcuts.goToOverview"); }, to: "/" },
+  { keys: "G C", get action() { return t("shortcuts.goToCostExplorer"); }, to: "/cost-explorer" },
+  { keys: "G R", get action() { return t("shortcuts.goToResources"); }, to: "/resources" },
+  { keys: "G S", get action() { return t("shortcuts.goToSecurity"); }, to: "/security" },
+  { keys: "G K", get action() { return t("shortcuts.goToKubernetes"); }, to: "/kubernetes" },
+  { keys: "/", get action() { return t("common.search"); } },
+  { keys: "?", get action() { return t("common.helpAndKeyboardShortcuts"); } },
+  { keys: "Esc", get action() { return t("shortcuts.closeDialogOrDrawer"); } },
+  { keys: "⌘K", get action() { return t("shortcuts.commandPalette"); } },
 ];
 
 export const CHORD_TIMEOUT_MS = 800;

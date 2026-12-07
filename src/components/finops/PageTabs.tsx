@@ -1,6 +1,7 @@
 // Shared page sub-tabs: one tab bar for every page. The active tab lives in the
 // URL as ?tab=<id> (root search schema), so it survives reloads and is shareable,
 // and function-form search updates keep the global filters and currency intact.
+import { t } from "@/lib/i18n";
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useNavigate, useSearch } from "@tanstack/react-router";
@@ -10,76 +11,76 @@ export interface PageTab { id: string; label: string }
 
 /** Tab registry: single source for the tab bars, deep links and the command palette. */
 export const PAGE_TABS = {
-  '/model-insights': { label: 'Model Insights', tabs: [{ id: 'detection', label: 'Detection' }, { id: 'forecast', label: 'Forecast' }, { id: 'models', label: 'Models' }, { id: 'pipeline', label: 'Pipeline' }] },
-  "/commitments": { label: "Commitments", tabs: [{ id: "coverage", label: "Coverage" }, { id: "commitments", label: "Commitments" }, { id: "recommendations", label: "Recommendations" }] },
-  "/teams": { label: "Teams", tabs: [{ id: "overview", label: "Overview" }, { id: "resources", label: "Resources" }, { id: "budgets", label: "Budgets" }] },
-  "/notifications": { label: "Notifications", tabs: [{ id: "all", label: "All" }, { id: "unread", label: "Unread" }, { id: "read", label: "Read" }] },
-  "/": { label: "Overview", tabs: [
-    { id: "summary", label: "Summary" },
-    { id: "unit-economics", label: "Unit economics" },
-    { id: "infrastructure", label: "Infrastructure" },
-    { id: "carbon", label: "Carbon" },
+  '/model-insights': { get label() { return t("common.modelInsights"); }, tabs: [{ id: 'detection', get label() { return t("pageTabs.detection"); } }, { id: 'forecast', get label() { return t("common.forecast"); } }, { id: 'models', get label() { return t("pageTabs.models"); } }, { id: 'pipeline', get label() { return t("pageTabs.pipeline"); } }] },
+  "/commitments": { get label() { return t("common.commitments"); }, tabs: [{ id: "coverage", get label() { return t("pageTabs.coverage"); } }, { id: "commitments", get label() { return t("common.commitments"); } }, { id: "recommendations", get label() { return t("common.recommendations"); } }] },
+  "/teams": { get label() { return t("common.teams"); }, tabs: [{ id: "overview", get label() { return t("common.overview"); } }, { id: "resources", get label() { return t("common.resources"); } }, { id: "budgets", get label() { return t("common.budgets"); } }] },
+  "/notifications": { get label() { return t("common.notifications"); }, tabs: [{ id: "all", get label() { return t("pageTabs.all"); } }, { id: "unread", get label() { return t("common.unread"); } }, { id: "read", get label() { return t("common.read"); } }] },
+  "/": { get label() { return t("common.overview"); }, tabs: [
+    { id: "summary", get label() { return t("pageTabs.summary"); } },
+    { id: "unit-economics", get label() { return t("common.unitEconomics"); } },
+    { id: "infrastructure", get label() { return t("pageTabs.infrastructure"); } },
+    { id: "carbon", get label() { return t("pageTabs.carbon"); } },
   ] },
-  "/cost-explorer": { label: "Cost Explorer", tabs: [
-    { id: "explore", label: "Explore" },
-    { id: "compare", label: "Compare periods" },
-    { id: "unit-economics", label: "Unit economics" },
-    { id: "saved-views", label: "Saved views" },
+  "/cost-explorer": { get label() { return t("common.costExplorer"); }, tabs: [
+    { id: "explore", get label() { return t("common.explore"); } },
+    { id: "compare", get label() { return t("common.comparePeriods"); } },
+    { id: "unit-economics", get label() { return t("common.unitEconomics"); } },
+    { id: "saved-views", get label() { return t("common.savedViews"); } },
   ] },
-  "/resources": { label: "Resources", tabs: [
-    { id: "list", label: "List" },
-    { id: "map", label: "Map" },
-    { id: "idle", label: "Idle and waste" },
+  "/resources": { get label() { return t("common.resources"); }, tabs: [
+    { id: "list", get label() { return t("pageTabs.list"); } },
+    { id: "map", get label() { return t("pageTabs.map"); } },
+    { id: "idle", get label() { return t("pageTabs.idleAndWaste"); } },
   ] },
-  "/recommendations": { label: "Recommendations", tabs: [
-    { id: "open", label: "Open" },
-    { id: "in-progress", label: "In progress" },
-    { id: "done", label: "Done and ignored" },
-    { id: "tracker", label: "Savings tracker" },
+  "/recommendations": { get label() { return t("common.recommendations"); }, tabs: [
+    { id: "open", get label() { return t("common.open"); } },
+    { id: "in-progress", get label() { return t("common.inProgress"); } },
+    { id: "done", get label() { return t("pageTabs.doneAndIgnored"); } },
+    { id: "tracker", get label() { return t("common.savingsTracker"); } },
   ] },
   "/kubernetes": { label: "Kubernetes", tabs: [
-    { id: "clusters", label: "Clusters" },
-    { id: "namespaces", label: "Namespaces" },
-    { id: "pods", label: "Pods" },
-    { id: "live", label: "Live activity" },
+    { id: "clusters", get label() { return t("common.clusters"); } },
+    { id: "namespaces", get label() { return t("common.namespaces"); } },
+    { id: "pods", get label() { return t("common.pods"); } },
+    { id: "live", get label() { return t("pageTabs.liveActivity"); } },
   ] },
-  "/budgets": { label: "Budgets & Alerts", tabs: [
-    { id: "budgets", label: "Budgets" },
-    { id: "alerts", label: "Alert rules" },
-    { id: "anomalies", label: "Anomalies" },
-    { id: "forecast", label: "Forecast and simulator" },
+  "/budgets": { get label() { return t("common.budgetsAlerts"); }, tabs: [
+    { id: "budgets", get label() { return t("common.budgets"); } },
+    { id: "alerts", get label() { return t("common.alertRules"); } },
+    { id: "anomalies", get label() { return t("common.anomalies"); } },
+    { id: "forecast", get label() { return t("pageTabs.forecastAndSimulator"); } },
   ] },
-  "/sustainability": { label: "Sustainability", tabs: [
-    { id: "overview", label: "Overview" },
-    { id: "regions", label: "Regions" },
-    { id: "greener", label: "Greener regions" },
-    { id: "how", label: "How it is calculated" },
+  "/sustainability": { get label() { return t("common.sustainability"); }, tabs: [
+    { id: "overview", get label() { return t("common.overview"); } },
+    { id: "regions", get label() { return t("pageTabs.regions"); } },
+    { id: "greener", get label() { return t("pageTabs.greenerRegions"); } },
+    { id: "how", get label() { return t("common.howItIsCalculated"); } },
   ] },
-  "/security": { label: "Security & Compliance", tabs: [
-    { id: "score", label: "Score" },
-    { id: "findings", label: "Findings" },
-    { id: "compliance", label: "Compliance" },
+  "/security": { get label() { return t("common.securityCompliance"); }, tabs: [
+    { id: "score", get label() { return t("pageTabs.score"); } },
+    { id: "findings", get label() { return t("common.findings"); } },
+    { id: "compliance", get label() { return t("pageTabs.compliance"); } },
   ] },
-  "/reports": { label: "Reports", tabs: [
-    { id: "generate", label: "Generate" },
-    { id: "templates", label: "Templates" },
-    { id: "history", label: "History" },
-    { id: "schedules", label: "Schedules" },
+  "/reports": { get label() { return t("common.reports"); }, tabs: [
+    { id: "generate", get label() { return t("common.generate"); } },
+    { id: "templates", get label() { return t("common.templates"); } },
+    { id: "history", get label() { return t("pageTabs.history"); } },
+    { id: "schedules", get label() { return t("pageTabs.schedules"); } },
   ] },
-  "/integrations": { label: "Integrations", tabs: [
-    { id: "connected", label: "Connected" },
-    { id: "available", label: "Available" },
-    { id: "sync-history", label: "Sync history" },
+  "/integrations": { get label() { return t("common.integrations"); }, tabs: [
+    { id: "connected", get label() { return t("pageTabs.connected"); } },
+    { id: "available", get label() { return t("pageTabs.available"); } },
+    { id: "sync-history", get label() { return t("common.syncHistory"); } },
   ] },
-  "/settings": { label: "Settings", tabs: [
-    { id: "profile", label: "Profile" },
-    { id: "workspace", label: "Workspace" },
-    { id: "members", label: "Team members" },
-    { id: "allocation", label: "Cost allocation" },
-    { id: "notifications", label: "Notifications" },
-    { id: "keys", label: "API keys" },
-    { id: "appearance", label: "Appearance" },
-    { id: "audit", label: "Audit log" },
+  "/settings": { get label() { return t("common.settings"); }, tabs: [
+    { id: "profile", get label() { return t("common.profile"); } },
+    { id: "workspace", get label() { return t("pageTabs.workspace"); } },
+    { id: "members", get label() { return t("pageTabs.teamMembers"); } },
+    { id: "allocation", get label() { return t("common.costAllocation"); } },
+    { id: "notifications", get label() { return t("common.notifications"); } },
+    { id: "keys", get label() { return t("pageTabs.apiKeys"); } },
+    { id: "appearance", get label() { return t("pageTabs.appearance"); } },
+    { id: "audit", get label() { return t("common.auditLog"); } },
   ] },
 } satisfies Record<string, { label: string; tabs: PageTab[] }>;
 

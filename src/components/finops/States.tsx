@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import { Link } from "@tanstack/react-router";
 import { Component, useRef, useState, type ReactNode } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -76,7 +77,7 @@ export function EmptyState({ title, action, onAction }: { icon: LucideIcon; titl
 
 export function FilterEmptyState() {
   const { reset } = useGlobalFilters();
-  return <EmptyState icon={CircleDashed} title="No resources match these filters." action="Reset filters" onAction={reset} />;
+  return <EmptyState icon={CircleDashed} title={t("states.noResourcesMatchTheseFilters")} action={t("common.resetFilters")} onAction={reset} />;
 }
 
 export function ErrorState({ message, onRetry }: { message: string; onRetry: () => void }) {
@@ -84,7 +85,7 @@ export function ErrorState({ message, onRetry }: { message: string; onRetry: () 
     <div role="alert" className="organic-card flex items-center gap-3 p-7">
       <AlertCircle className="size-5 shrink-0 text-destructive" />
       <p className="min-w-0 flex-1 text-sm">{message}</p>
-      <Button variant="secondary" onClick={onRetry}>Retry</Button>
+      <Button variant="secondary" onClick={onRetry}>{t("common.retry")}</Button>
     </div>
   );
 }
@@ -95,7 +96,7 @@ export function CardSkeleton({ h = "h-40" }: { h?: string }) {
 
 /** Toggle between a chart and an accessible table of the same data. */
 export function TableToggle({ on, onChange }: { on: boolean; onChange: (v: boolean) => void }) {
-  return <Button size="sm" variant="ghost" className="h-8 text-xs text-muted-foreground" aria-pressed={on} onClick={() => onChange(!on)}>{on ? "View as chart" : "View as table"}</Button>;
+  return <Button size="sm" variant="ghost" className="h-8 text-xs text-muted-foreground" aria-pressed={on} onClick={() => onChange(!on)}>{on ? t("states.viewAsChart") : t("states.viewAsTable")}</Button>;
 }
 export function DataTableView({ columns, rows, caption }: { columns: string[]; rows: (string | number)[][]; caption: string }) {
   const d = useTableDensity();
@@ -119,7 +120,7 @@ export function useLimited<T>(rows: T[], n = 10) {
 export function ShowAllButton({ total, onClick }: { total: number; onClick: () => void }) {
   return (
     <div className="flex justify-center border-t border-border p-3">
-      <Button variant="ghost" size="sm" className="h-10 text-xs text-muted-foreground" onClick={onClick}>Show all {total} rows</Button>
+      <Button variant="ghost" size="sm" className="h-10 text-xs text-muted-foreground" onClick={onClick}>{t("states.showAllTotalRows", { total })}</Button>
     </div>
   );
 }
@@ -129,9 +130,9 @@ export function ComingSoon({ icon: I, what }: { icon: LucideIcon; what: string }
   return (
     <div className="organic-card grid place-items-center gap-3 p-10 text-center">
       <span className="grid size-11 place-items-center rounded-full bg-secondary"><I className="size-5 text-muted-foreground" /></span>
-      <p className="text-base font-medium">{what} is coming soon</p>
-      <p className="max-w-sm text-sm text-muted-foreground">This page is being built. In the meantime, everything you need is on Overview.</p>
-      <Button asChild><Link to="/">Back to Overview</Link></Button>
+      <p className="text-base font-medium">{t("states.whatIsComingSoon", { what })}</p>
+      <p className="max-w-sm text-sm text-muted-foreground">{t("states.thisPageIsBeingBuilt")}</p>
+      <Button asChild><Link to="/">{t("states.backToOverview")}</Link></Button>
     </div>
   );
 }
@@ -143,7 +144,7 @@ export class CardBoundary extends Component<{ children: ReactNode; onReset?: () 
   override componentDidCatch(error: Error) { console.error(`[${this.props.label ?? "card"}]`, error); }
   reset = () => { this.props.onReset?.(); this.setState({ error: null }); };
   override render() {
-    if (this.state.error) return <ErrorState message={`${this.props.label ?? "This card"} failed to render. Try again.`} onRetry={this.reset} />;
+    if (this.state.error) return <ErrorState message={`${this.props.label ?? t("label.thisCard")} failed to render. Try again.`} onRetry={this.reset} />;
     return this.props.children;
   }
 }

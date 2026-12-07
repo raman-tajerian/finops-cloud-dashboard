@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import { useCallback, useMemo, type ReactNode } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
@@ -93,7 +94,7 @@ export function useDashboardData(): DashboardDto {
 export function DataGate({ children, h }: { children: ReactNode; h?: string }) {
   const q = useDashboard();
   if (q.isPending) return <CardSkeleton h={h ?? "h-40"} />;
-  if (q.isError) return <ErrorState message="We couldn't load this data. Check your connection and try again." onRetry={() => q.refetch()} />;
+  if (q.isError) return <ErrorState message={t("common.weCouldntLoadThisData")} onRetry={() => q.refetch()} />;
   return <CardBoundary onReset={() => q.refetch()}>{children}</CardBoundary>;
 }
 

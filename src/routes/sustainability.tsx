@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import { createFileRoute } from "@tanstack/react-router";
 import { GlobalFilters } from "@/components/finops/GlobalFilters";
 import { SustainabilityDashboard } from "@/components/finops/Sustainability";
@@ -24,11 +25,11 @@ function SustainabilityPage() {
   const { tab, setTab } = usePageTab(TABS);
   return (
     <>
-      <PageHeader title="Sustainability" description="Estimated carbon footprint by region and provider — figures are estimates" />
+      <PageHeader title={t("common.sustainability")} description={t("routes.sustainability.estimatedCarbonFootprintByRegion")} />
       <GlobalFilters />
-      <PageTabs tabs={TABS} value={tab} onChange={setTab} ariaLabel="Sustainability sections" />
+      <PageTabs tabs={TABS} value={tab} onChange={setTab} ariaLabel={t("routes.sustainability.sustainabilitySections")} />
       <TabContent tab={tab}>
-        <CardBoundary label="Sustainability"><SustainabilityDashboard tab={tab} /></CardBoundary>
+        <CardBoundary label={t("common.sustainability")}><SustainabilityDashboard tab={tab} /></CardBoundary>
       </TabContent>
     </>
   );

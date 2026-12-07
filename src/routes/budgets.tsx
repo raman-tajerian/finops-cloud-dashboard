@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import { createFileRoute, stripSearchParams, useNavigate, type SearchSchemaInput } from "@tanstack/react-router";
 import { fallback } from "@tanstack/zod-adapter";
 import { z } from "zod";
@@ -46,18 +47,18 @@ function BudgetsPage() {
   const setSearch = (p: Partial<AnomalySearch>) => navigate({ search: (prev) => ({ ...prev, ...p }), replace: true, resetScroll: false });
   return (
     <>
-      <PageHeader title="Budgets & Alerts" description="Budgets, alert rules and anomaly triage for the selected period." />
+      <PageHeader title={t("common.budgetsAlerts")} description={t("routes.budgets.budgetsAlertRulesAndAnomaly")} />
       <GlobalFilters />
-      <PageTabs tabs={TABS} value={tab} onChange={setTab} ariaLabel="Budgets and alerts sections" />
+      <PageTabs tabs={TABS} value={tab} onChange={setTab} ariaLabel={t("routes.budgets.budgetsAndAlertsSections")} />
       <TabContent tab={tab}>
         {tab === "forecast" ? (
           <div className="grid gap-6">
-            <CardBoundary label="Budget forecast"><BudgetForecast /></CardBoundary>
-            <CardBoundary label="Scenario simulator"><WhatIfSimulator /></CardBoundary>
+            <CardBoundary label={t("common.budgetForecast")}><BudgetForecast /></CardBoundary>
+            <CardBoundary label={t("common.scenarioSimulator")}><WhatIfSimulator /></CardBoundary>
           </div>
         ) : tab === "anomalies" ? (
           <div className="grid gap-6">
-            <CardBoundary label="Anomalies"><AnomalyInvestigation search={search} setSearch={setSearch} /></CardBoundary>
+            <CardBoundary label={t("common.anomalies")}><AnomalyInvestigation search={search} setSearch={setSearch} /></CardBoundary>
             <DataGate h="h-24"><AnomalyAnalyst /></DataGate>
           </div>
         ) : (

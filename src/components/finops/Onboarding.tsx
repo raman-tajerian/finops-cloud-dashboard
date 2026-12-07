@@ -1,5 +1,6 @@
 // Dismissible getting-started strip on Overview. Step completion is read
 // from session-only demo state; only the "dismissed" flag touches localStorage.
+import { t } from "@/lib/i18n";
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Check, ChevronDown, Cloud, Rocket, UserPlus, Wallet, X } from "lucide-react";
@@ -24,20 +25,20 @@ export function OnboardingChecklist() {
   const reviewed = useSession((s) => Object.values(s.recs).some((r) => r.status !== "Open"));
   const invited = useSession((s) => (s.settings.members ?? []).some((m) => m.lastActive === "Invited"));
   const steps = [
-    { id: "connect", icon: Cloud, label: "Connect a cloud account", short: "Connect cloud", to: "/integrations", done: connected },
-    { id: "budget", icon: Wallet, label: "Set a budget", short: "Set a budget", to: "/budgets", done: hasBudget },
-    { id: "review", icon: Rocket, label: "Review recommendations", short: "Review tips", to: "/recommendations", done: reviewed },
-    { id: "invite", icon: UserPlus, label: "Invite a teammate", short: "Invite teammate", to: "/settings", done: invited },
+    { id: "connect", icon: Cloud, label: t("onboarding.connectACloudAccount"), short: t("label.connectCloud"), to: "/integrations", done: connected },
+    { id: "budget", icon: Wallet, label: t("onboarding.setABudget"), short: t("onboarding.setABudget"), to: "/budgets", done: hasBudget },
+    { id: "review", icon: Rocket, label: t("onboarding.reviewRecommendations"), short: t("label.reviewTips"), to: "/recommendations", done: reviewed },
+    { id: "invite", icon: UserPlus, label: t("onboarding.inviteATeammate"), short: t("label.inviteTeammate"), to: "/settings", done: invited },
   ] as const;
   if (dismissed) return null;
   const doneCount = steps.filter((s) => s.done).length;
   return (
-    <section aria-label="Getting started" className="organic-card px-4 py-2">
+    <section aria-label={t("onboarding.gettingStarted")} className="organic-card px-4 py-2">
       <div className="flex min-w-0 items-center gap-3">
         <button onClick={() => setExpanded((e) => !e)} aria-expanded={expanded}
           className="flex min-h-8 min-w-0 flex-1 items-center gap-2 rounded-lg text-left text-[13px]">
-          <span className="shrink-0 font-medium text-foreground">Get started with Fern</span>
-          <span className="shrink-0 text-muted-foreground">· {doneCount} of {steps.length} done</span>
+          <span className="shrink-0 font-medium text-foreground">{t("onboarding.getStartedWithFern")}</span>
+          <span className="shrink-0 text-muted-foreground">{t("onboarding.donecountOfCountDone", { doneCount, count: steps.length })}</span>
           <ChevronDown className={`size-3.5 shrink-0 text-muted-foreground transition-transform ${expanded ? "rotate-180" : ""}`} aria-hidden />
         </button>
         <div className="hidden shrink-0 items-center gap-1.5 md:flex">
@@ -47,7 +48,7 @@ export function OnboardingChecklist() {
             </span>
           ))}
         </div>
-        <Button variant="ghost" size="icon" className="size-7 shrink-0" aria-label="Dismiss checklist"
+        <Button variant="ghost" size="icon" className="size-7 shrink-0" aria-label={t("onboarding.dismissChecklist")}
           onClick={() => { writeDismissed(); setDismissed(true); }}><X className="size-3.5" /></Button>
       </div>
       {expanded && (

@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import { useRef, useState, type ReactNode, type PointerEvent as RPE } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { AnimatedNumber, useAppReducedMotion } from "@/components/motion";
@@ -61,10 +62,10 @@ export function Topology3D() {
   return (
     <article className="organic-card flex h-full flex-col p-7">
       <div className="flex items-start justify-between gap-3">
-        <div><Label>Cloud topology</Label><p className="mt-1 text-[13px] text-muted-foreground">Regions, VPCs and clusters · simplified 2D map</p></div>
+        <div><Label>{t("insights.cloudTopology")}</Label><p className="mt-1 text-[13px] text-muted-foreground">{t("insights.regionsVpcsAndClustersSimplified")}</p></div>
         <div className="flex items-center gap-1"><TableToggle on={asTable} onChange={setAsTable} /><Move3d className="size-4 text-muted-foreground" /></div>
       </div>
-      {asTable ? <div className="mt-4 h-[300px]"><DataTableView caption="Cloud topology nodes" columns={["Node", "Type", "Health", "Cost / mo"]} rows={topoNodes.map((n) => [n.label, n.kind, n.health === "ok" ? "Healthy" : n.health, fmtMoney(n.cost)])} /></div> :
+      {asTable ? <div className="mt-4 h-[300px]"><DataTableView caption={t("insights.cloudTopologyNodes")} columns={[t("label.node"), t("label.type"), t("label.health"), t("common.costMo")]} rows={topoNodes.map((n) => [n.label, n.kind, n.health === "ok" ? t("common.healthy") : n.health, fmtMoney(n.cost)])} /></div> :
       <div className="relative mt-4 flex-1 cursor-grab touch-pan-y select-none active:cursor-grabbing"
         onPointerDown={(e) => { drag.current = { x: e.clientX, y: e.clientY }; e.currentTarget.setPointerCapture(e.pointerId); }}
         onPointerMove={(e) => { const start = drag.current; if (!start) return; const dx = e.clientX - start.x, dy = e.clientY - start.y; setYaw((y) => y + dx * 0.008); if (e.pointerType !== "touch") setPitch((p) => Math.max(-1.2, Math.min(1.2, p + dy * 0.006))); drag.current = { x: e.clientX, y: e.clientY }; }}
@@ -88,13 +89,13 @@ export function Topology3D() {
         {hover && (
           <motion.div initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }} className="pointer-events-none absolute left-3 top-3 rounded-xl border border-border bg-popover px-3 py-2 text-xs">
             <p className="font-medium">{hover.label} <span className="text-muted-foreground">· {hover.kind}</span></p>
-            <p className="metric-numbers mt-0.5">{fmtMoney(hover.cost)}/mo · {hover.health === "ok" ? "healthy" : hover.health}</p>
+            <p className="metric-numbers mt-0.5">{fmtMoney(hover.cost)}/mo · {hover.health === "ok" ? t("insights.healthy") : hover.health}</p>
           </motion.div>
         )}
       </div>}
       <div className="mt-3 flex flex-wrap gap-4 text-[11px] text-muted-foreground">
-        {(["ok", "oversized", "anomaly"] as const).map((h) => <span key={h} className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full" style={{ background: healthColor[h] }} />{h === "ok" ? "Healthy" : h === "oversized" ? "Oversized" : "Anomaly"}</span>)}
-        <span className="ml-auto">Drag to rotate the view</span>
+        {(["ok", "oversized", "anomaly"] as const).map((h) => <span key={h} className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full" style={{ background: healthColor[h] }} />{h === "ok" ? t("common.healthy") : h === "oversized" ? t("insights.oversized") : t("common.anomaly")}</span>)}
+        <span className="ml-auto">{t("insights.dragToRotateTheView")}</span>
       </div>
     </article>
   );
@@ -111,12 +112,12 @@ export function GreenOps() {
   const max = Math.max(1, ...carbonRegions.map((r) => r.intensity));
   return (
     <article className="organic-card h-full p-7">
-      <div className="flex items-start justify-between"><Label>Carbon footprint · GreenOps</Label><div className="flex items-center gap-1"><TableToggle on={asTable} onChange={setAsTable} /><Leaf className="size-4 text-success" /></div></div>
+      <div className="flex items-start justify-between"><Label>{t("insights.carbonFootprintGreenops")}</Label><div className="flex items-center gap-1"><TableToggle on={asTable} onChange={setAsTable} /><Leaf className="size-4 text-success" /></div></div>
       <div className="mt-3 flex items-end gap-7">
-        <div><p className="metric-numbers text-3xl"><AnimatedNumber value={tons} format={(n) => n.toFixed(1)} /> t</p><p className="text-[11px] text-muted-foreground">CO₂e in period (est.)</p></div>
-        <div><p className="metric-numbers text-xl">{Math.round(avg)}</p><p className="text-[11px] text-muted-foreground">avg gCO₂/kWh</p></div>
+        <div><p className="metric-numbers text-3xl"><AnimatedNumber value={tons} format={(n) => n.toFixed(1)} /> t</p><p className="text-[11px] text-muted-foreground">{t("insights.coEInPeriodEst")}</p></div>
+        <div><p className="metric-numbers text-xl">{Math.round(avg)}</p><p className="text-[11px] text-muted-foreground">{t("insights.avgGcoKwh")}</p></div>
       </div>
-      {asTable ? <div className="mt-5"><DataTableView caption="Carbon intensity by region" columns={["Region", "Provider", "gCO₂/kWh", "Rating", "t CO₂e"]} rows={carbonRegions.map((r) => [r.region, r.provider, r.intensity, r.rating, r.tons.toFixed(1)])} /></div> :
+      {asTable ? <div className="mt-5"><DataTableView caption={t("insights.carbonIntensityByRegion")} columns={[t("resourcesTable.region"), t("common.provider"), "gCO₂/kWh", t("label.rating"), "t CO₂e"]} rows={carbonRegions.map((r) => [r.region, r.provider, r.intensity, r.rating, r.tons.toFixed(1)])} /></div> :
       <ul className="mt-5 space-y-3">
         {carbonRegions.map((r, i) => (
           <li key={r.region}>
@@ -142,23 +143,23 @@ export function AnomalyForecast() {
   return (
     <article className="organic-card h-full p-7">
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div><Label>Anomaly detection · spend forecast</Label><p className="mt-1 text-[13px] text-muted-foreground">Daily spend vs. 90% confidence band</p></div>
+        <div><Label>{t("insights.anomalyDetectionSpendForecast")}</Label><p className="mt-1 text-[13px] text-muted-foreground">{t("insights.dailySpendVs90Confidence")}</p></div>
         <motion.span initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="inline-flex items-center gap-1.5 rounded-full bg-destructive-soft px-2.5 py-1 text-[11px] font-medium text-destructive">
-          <span className="size-1.5 rounded-full bg-destructive" /><TrendingUp className="size-3" />{top ? `+${top.change}% spike in ${top.title}` : "No active anomalies"}
+          <span className="size-1.5 rounded-full bg-destructive" /><TrendingUp className="size-3" />{top ? t("insights.changeSpikeInTitle", { change: top.change, title: top.title }) : t("insights.noActiveAnomalies")}
         </motion.span>
         <TableToggle on={asTable} onChange={setAsTable} />
       </div>
       <div className="mt-4 h-64">
-        {asTable ? <DataTableView caption="Daily spend vs forecast" columns={["Day", "Actual", "Forecast", "Band low", "Band high"]} rows={data.map((d) => [d.day, d.actual === null ? "—" : fmtMoney(d.actual), fmtMoney(d.forecast), fmtMoney(d.band[0]), fmtMoney(d.band[1])])} /> :
+        {asTable ? <DataTableView caption={t("insights.dailySpendVsForecast")} columns={[t("label.day"), t("label.actual"), t("common.forecast"), t("label.bandLow"), t("label.bandHigh")]} rows={data.map((d) => [d.day, d.actual === null ? "—" : fmtMoney(d.actual), fmtMoney(d.forecast), fmtMoney(d.band[0]), fmtMoney(d.band[1])])} /> :
         <ResponsiveContainer>
           <ComposedChart data={data} margin={{ left: -10, right: 8 }}>
             <CartesianGrid stroke="var(--border)" strokeDasharray="2 4" vertical={false} />
             <XAxis dataKey="day" tick={{ fontSize: 10, fill: "var(--muted-foreground)" }} tickLine={false} axisLine={false} minTickGap={24} />
             <YAxis tick={{ fontSize: 10, fill: "var(--muted-foreground)" }} tickLine={false} axisLine={false} tickFormatter={(v) => fmtMoneyCompact(Number(v))} />
             <Tooltip contentStyle={tip} formatter={(v) => Array.isArray(v) ? `${fmtMoney(Number(v[0]))} – ${fmtMoney(Number(v[1]))}` : fmtMoney(Number(v))} />
-            <Area dataKey="band" name="Confidence" stroke="none" fill="var(--chart-1)" fillOpacity={0.1} isAnimationActive={false} />
-            <Line dataKey="forecast" name="Forecast" stroke="var(--muted-foreground)" strokeDasharray="4 4" dot={false} strokeWidth={1.2} isAnimationActive={false} />
-            <Line dataKey="actual" name="Actual" stroke="var(--chart-2)" dot={false} strokeWidth={2} connectNulls={false} isAnimationActive={false} />
+            <Area dataKey="band" name={t("label.confidence")} stroke="none" fill="var(--chart-1)" fillOpacity={0.1} isAnimationActive={false} />
+            <Line dataKey="forecast" name={t("common.forecast")} stroke="var(--muted-foreground)" strokeDasharray="4 4" dot={false} strokeWidth={1.2} isAnimationActive={false} />
+            <Line dataKey="actual" name={t("label.actual")} stroke="var(--chart-2)" dot={false} strokeWidth={2} connectNulls={false} isAnimationActive={false} />
             {spike && <ReferenceDot x={spike.day} y={spike.actual ?? 0} r={5} fill="var(--destructive)" stroke="var(--card)" strokeWidth={2} />}
           </ComposedChart>
         </ResponsiveContainer>}

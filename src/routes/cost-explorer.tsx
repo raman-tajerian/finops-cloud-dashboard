@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import { createFileRoute, stripSearchParams, useNavigate, type SearchSchemaInput } from "@tanstack/react-router";
 import { fallback } from "@tanstack/zod-adapter";
 import { z } from "zod";
@@ -58,21 +59,21 @@ function CostExplorerPage() {
 
   return (
     <>
-      <PageHeader title="Cost Explorer" description="Slice spend any way you need and compare it with the previous period" />
+      <PageHeader title={t("common.costExplorer")} description={t("routes.costExplorer.sliceSpendAnyWayYou")} />
       <GlobalFilters />
-      <PageTabs tabs={TABS} value={tab} onChange={setTab} ariaLabel="Cost Explorer sections" />
+      <PageTabs tabs={TABS} value={tab} onChange={setTab} ariaLabel={t("routes.costExplorer.costExplorerSections")} />
       <TabContent tab={tab}>
-        {tab === "explore" && <CardBoundary label="Cost explorer"><ExplorerMain state={state} setState={setState} /></CardBoundary>}
+        {tab === "explore" && <CardBoundary label={t("routes.costExplorer.costExplorer")}><ExplorerMain state={state} setState={setState} /></CardBoundary>}
         {tab === "compare" && (
           <div className="space-y-6">
-            <CardBoundary label="Compare periods"><ExplorerCompare state={state} setState={setState} /></CardBoundary>
-            <SectionHeading title="Spend details" description="Breakdown cards — click one for the full detail" />
+            <CardBoundary label={t("common.comparePeriods")}><ExplorerCompare state={state} setState={setState} /></CardBoundary>
+            <SectionHeading title={t("routes.costExplorer.spendDetails")} description={t("routes.costExplorer.breakdownCardsClickOneFor")} />
             <DataGate h="h-16"><DenseKpis onOpen={setDetail} /></DataGate>
             <DataGate h="h-64"><Tilt><AnomalyForecast /></Tilt></DataGate>
           </div>
         )}
-        {tab === "unit-economics" && <CardBoundary label="Unit economics"><UnitEconCards /></CardBoundary>}
-        {tab === "saved-views" && <CardBoundary label="Saved views"><SavedViewsPanel state={state} views={views} setViews={setViews} setState={setState} /></CardBoundary>}
+        {tab === "unit-economics" && <CardBoundary label={t("common.unitEconomics")}><UnitEconCards /></CardBoundary>}
+        {tab === "saved-views" && <CardBoundary label={t("common.savedViews")}><SavedViewsPanel state={state} views={views} setViews={setViews} setState={setState} /></CardBoundary>}
       </TabContent>
       <DetailDrawer detail={detail} onClose={() => setDetail(null)} />
     </>

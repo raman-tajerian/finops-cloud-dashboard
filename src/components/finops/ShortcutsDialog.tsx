@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { SHORTCUTS } from "@/lib/shortcuts";
 
@@ -6,8 +7,8 @@ export function ShortcutsDialog({ open, onOpenChange }: { open: boolean; onOpenC
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-sm">
         <DialogHeader>
-          <DialogTitle>Keyboard shortcuts</DialogTitle>
-          <DialogDescription>Everything here also works with mouse and touch.</DialogDescription>
+          <DialogTitle>{t("common.keyboardShortcuts")}</DialogTitle>
+          <DialogDescription>{t("shortcutsDialog.everythingHereAlsoWorksWith")}</DialogDescription>
         </DialogHeader>
         <ul className="space-y-1.5">
           {SHORTCUTS.map((s) => (

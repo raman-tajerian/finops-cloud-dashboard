@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import { createFileRoute } from "@tanstack/react-router";
 import { KubernetesWorkspace } from "@/components/finops/Operations";
 import { K8sHealth } from "@/components/finops/Platform";
@@ -30,9 +31,9 @@ function KubernetesPage() {
   const [detail, setDetail] = useState<Detail>(null);
   return (
     <>
-      <PageHeader title="Kubernetes" description="Cluster cost, health and pod status — derived from the resource dataset." />
+      <PageHeader title="Kubernetes" description={t("routes.kubernetes.clusterCostHealthAndPod")} />
       <GlobalFilters />
-      <PageTabs tabs={TABS} value={tab} onChange={setTab} ariaLabel="Kubernetes sections" />
+      <PageTabs tabs={TABS} value={tab} onChange={setTab} ariaLabel={t("routes.kubernetes.kubernetesSections")} />
       <TabContent tab={tab}>
         {tab === "live" ? (
           <section className="grid gap-6 xl:grid-cols-12">

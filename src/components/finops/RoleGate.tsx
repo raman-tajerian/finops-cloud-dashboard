@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 import type { ReactNode } from "react";
 import { toast } from "sonner";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
@@ -11,7 +12,7 @@ export function useCan(action: PermissionAction) {
 /** Code-level guard for handlers: returns false and explains why when the demo role is not allowed. */
 export function allowOrExplain(action: PermissionAction): boolean {
   if (can(action)) return true;
-  toast.error(`${deniedMessage(action)} · Demo role`);
+  toast.error(t("common.deniedmessageDemoRole", { deniedMessage: deniedMessage(action) }));
   return false;
 }
 
@@ -27,7 +28,7 @@ export function Gated({ action, children, className = "inline-flex", dim = true 
     <TooltipProvider delayDuration={150}>
       <Tooltip>
         <TooltipTrigger asChild>
-          <span tabIndex={0} role="group" aria-label={`${message} (disabled)`} data-gated={action} className={`${className} cursor-not-allowed rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring`}>
+          <span tabIndex={0} role="group" aria-label={t("roleGate.messageDisabled", { message })} data-gated={action} className={`${className} cursor-not-allowed rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring`}>
             <span inert className={`${className} pointer-events-none ${dim ? "opacity-50" : ""}`}>{children}</span>
           </span>
         </TooltipTrigger>
