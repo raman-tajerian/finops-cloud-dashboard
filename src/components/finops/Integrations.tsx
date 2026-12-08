@@ -36,7 +36,7 @@ export function IntegrationsWorkspace({ tab = "connected" }: { tab?: string }) {
   return (
     <div className="space-y-8">
       <p className="organic-card flex flex-wrap items-center gap-2 p-4 text-sm text-muted-foreground"><Demo />{" "}{t("integrations.allIntegrationsAreSimulatedNo")}</p>
-      {tab === "connected" && <PageHero label={t("integrations.connectedIntegrations")} value={<AnimatedNumber value={shown.length} format={(n) => String(Math.round(n))} />} change={`${list.filter((i) => i.status === "Error").length} need attention`} description={t("integrations.cloudAccountsAndToolsConnected")} />}
+      {tab === "connected" && <PageHero label={t("integrations.connectedIntegrations")} value={<AnimatedNumber value={shown.length} format={(n) => String(Math.round(n))} />} change={t("integrations.needAttention", { count: list.filter((i) => i.status === "Error").length })} description={t("integrations.cloudAccountsAndToolsConnected")} />}
       {tab === "sync-history" ? <SyncHistory rows={q.data.history} /> : shown.length === 0 ? (
         <EmptyState icon={Plug} title={tab === "available" ? t("integrations.allAvailableIntegrationsAreAlrea") : t("integrations.noIntegrationsHaveBeenConnected")} action={tab === "available" ? t("integrations.viewConnected") : t("integrations.browseIntegrations")} onAction={() => navigate({ to: "/integrations", search: (p) => ({ ...p, tab: tab === "available" ? "connected" : "available" }) })} />
       ) : (

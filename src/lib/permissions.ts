@@ -1,3 +1,4 @@
+import { t, tLabel } from "@/lib/i18n";
 // Demo roles: one permission table, one check. Session only; this is not real access control.
 import type { DemoRole } from "@/types/workflow";
 import { getSession } from "./session-store";
@@ -19,4 +20,4 @@ export const requiredRole = (action: PermissionAction): DemoRole => MIN_ROLE[act
 export const roleAllows = (role: DemoRole, action: PermissionAction) => RANK[role] >= RANK[MIN_ROLE[action]];
 /** The one permission check used by controls and by every action in code. */
 export const can = (action: PermissionAction, role: DemoRole = getSession().role) => roleAllows(role, action);
-export const deniedMessage = (action: PermissionAction) => `Requires ${MIN_ROLE[action]} role`;
+export const deniedMessage = (action: PermissionAction) => t("permissions.requiresRole", { role: tLabel(MIN_ROLE[action]) });

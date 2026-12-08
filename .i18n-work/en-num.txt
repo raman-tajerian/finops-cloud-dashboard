@@ -1,0 +1,1207 @@
+0|AI anomaly analyst
+1|Analyze anomaly
+2|Analyzing…
+3|No active anomalies for the selected providers.
+4|Optional context, e.g. 'new CDN rollout on Oct 1'
+5|Pick an anomaly — AI reviews cost and resource data for likely causes and next actions.
+6|Reading cost and resource data…
+7|Active anomalies ·
+8|Actual (3 days)
+9|Add a comment
+10|Add a note for your team
+11|Add comment
+12|Age
+13|{ageDays} days old
+14|{count} anomalies updated: {what}
+15|Comment added to {title}
+16|{title}: status changed to {status}
+17|Anomalies with severity, impact, age, status and assignee
+18|Assign {count} anomalies to {value}?
+19|Assign selected
+20|Assigned to {name} (demo)
+21|Assignee
+22|Assignment removed (demo)
+23|{author} · {date}{at} UTC
+24|Change {count} anomalies to {value}?
+25|Change status
+26|Change status of selected
+27|Clear selection
+28|Clear table filters
+29|Comment added (demo)
+30|Comment: {text}
+31|Comments
+32|Comments ·
+33|{count} of {count2} anomalies updated to {what} (demo)
+34|{count} selected
+35|Daily actual vs expected band
+36|{date} · +{change}% · {amount}/mo impact
+37|{date} UTC · {actor}
+38|Demo — the change lasts for this session only and is recorded in the audit log. Nothing is sent.
+39|Deviation
+40|Expected (3 days)
+41|Expected band vs actual
+42|Expected band vs actual (21 days)
+43|Impact / mo
+44|Investigation
+45|No anomalies match these table filters.
+46|No comments yet. Notes stay in this session only.
+47|No cost increases meet the anomaly rule for the selected filters.
+48|of {count} detected
+49|on Resources
+50|Open resource {resourceId} on Resources
+51|Probable cause:
+52|Same anomalies as Overview: last 3 days vs the prior 14-day baseline. Active means New or Investigating. Status, assignee and comments last for this session only.
+53|Search anomalies
+54|See model detection
+55|Select all anomalies
+56|Select {title}
+57|{severity} severity
+58|Status for {title}
+59|Status set to {status} (demo)
+60|Timeline
+61|Unassigned
+62|We couldn't load anomalies. Check your connection and try again.
+63|Action type
+64|Actor
+65|All actions
+66|All actors
+67|Audit events, newest first
+68|Audit log ·
+69|Demo history
+70|Exported {count} audit events
+71|No audit events match these filters.
+72|Search audit log
+73|Show more · {value} remaining
+74|We couldn't load the audit log. Check your connection and try again.
+75|Who changed what in this workspace. Older rows are seeded demo history; new rows are recorded for this session only and nothing is sent.
+76|Fjord Labs introduction
+77|Skip intro
+78|Based on the filtered aggregates and default company budget; session-only demo actions do not change this assessment. Idle waste is monthly; spend uses the selected period.
+79|Budget
+80|Fern score = round(0.35 × waste + 0.25 × security + 0.20 × budget + 0.20 × anomaly). Each score is clamped to 0–100.
+81|Fern score unavailable
+82|Improve
+83|No matching resources to assess.
+84|Nothing needs attention
+85|View {type}
+86|Waste
+87|Waste, security, budget and anomalies.
+88|We couldn't load your daily briefing.
+89|We couldn't load your Fern score.
+90|{weight}% weight
+91|What affects your score
+92|Alert thresholds
+93|All alert rules have been removed from this session.
+94|Amount (USD)
+95|Budget / mo
+96|Budget "{name}" created (demo)
+97|Budget "{name}" deleted (demo)
+98|Channel
+99|Choose a scope
+100|Company cloud forecast
+101|Delete alert rule?
+102|Delete budget?
+103|Delete budget {name}
+104|Demo — "
+105|Demo — budgets are kept for this session only.
+106|Demo — changes last for this session only.
+107|Demo — nothing is sent.
+108|Edit alert rule
+109|Edit {name}
+110|Enable {name}
+111|Enabled
+112|{leadPct}% of {amount} monthly budget
+113|(mock)
+114|{name} forecast vs budget
+115|{name} {value} (demo)
+116|No budgets have been created for these scopes.
+117|Notification channels
+118|Period
+119|Projected end-of-month spend, followed by budgets and their current forecast positions.
+120|Quarterly
+121|Restore defaults
+122|Rule
+123|Rule deleted (demo)
+124|Rule updated (demo)
+125|Scope
+126|Spent
+127|Spent uses the same totals as Overview for the selected period; forecast is the Overview end-of-month forecast for each scope.
+128|We couldn't load budgets and alerts. Check your connection and try again.
+129|" will be removed for this session and the deletion is recorded in the audit log.
+130|" will be removed for this session.
+131|Active
+132|{amount} monthly commitment · {coveragePct}% coverage
+133|{amount} of {amount2} eligible spend is covered in the selected period.
+134|Assumed upfront payment
+135|Break-even
+136|{breakEvenMonths} months
+137|Compute commitment coverage
+138|Coverage by provider
+139|Eligible: EC2, Azure VM, GCP Compute, EKS, AKS and GKE. Coverage uses a 35% default with seeded provider variation ±5 percentage points; utilization is seeded at 75–100%. Expiring soon means within 30 days of the demo date. Stable monthly baseline is the lowest daily spend in the last 30 days × 30, capped at monthly cost, excluding idle resources. New savings = uncovered stable baseline × 30%. Assumed upfront = one month of uncovered baseline × 70%; break-even = upfront ÷ monthly saving. Estimates only, separate from existing recommendation totals.
+140|estimated monthly saving
+141|Expiring soon
+142|No eligible compute resources match these filters.
+143|No uncovered stable compute baseline is available.
+144|Provider commitment coverage
+145|{provider} coverage
+146|Uncovered stable baseline
+147|{utilizationPct}% utilized · expires {expires} · {daysRemaining} days remaining
+148|We couldn't load commitments.
+149|Actions
+150|Active anomalies
+151|Alert rules
+152|All teams
+153|Anomalies
+154|Anomaly
+155|Assign
+156|Assign to team
+157|Audit log
+158|Budget forecast
+159|Budgets
+160|Budgets & Alerts
+161|Bulk actions
+162|Cancel
+163|Carbon intensity
+164|Clear
+165|Clear filters
+166|Clear search
+167|Cloud accounts and tool connections
+168|Clusters
+169|Commitments
+170|Compare periods
+171|Compliance control
+172|Confirm · Demo
+173|Copied
+174|Copy
+175|Cost allocation
+176|Cost Explorer
+177|Cost / mo
+178|Cost per active user
+179|Cost per API request
+180|Create budget
+181|Created
+182|Daily briefing
+183|Daily burn rate
+184|Date range
+185|Delete
+186|Delete {name}
+187|Demo
+188|{deniedMessage} · Demo role
+189|Done
+190|Environment
+191|Explore
+192|Export
+193|Export CSV
+194|Fail
+195|Fern score
+196|Findings
+197|Forecast
+198|Forecast end of month
+199|Generate
+200|Healthy
+201|Help
+202|Help and keyboard shortcuts
+203|How it is calculated
+204|How this is calculated
+205|Ignore
+206|In progress
+207|Integrations
+208|Keyboard shortcuts
+209|Model Insights
+210|Monthly
+211|Monthly budget
+212|Name
+213|Namespaces
+214|Notifications
+215|Open
+216|Open {title}
+217|Overview
+218|Pass
+219|Pods
+220|Profile
+221|Provider
+222|Read
+223|Recommendations
+224|Reopen
+225|Reports
+226|Reset filters
+227|Resources
+228|Retry
+229|Save
+230|Saved views
+231|Savings actions ranked by impact
+232|Savings opportunity
+233|Savings plans and reservations
+234|Savings tracker
+235|Scenario simulator
+236|Search
+237|Security
+238|Security & Compliance
+239|Security score
+240|Service
+241|Settings
+242|Severity
+243|Sort
+244|Spend in selected period
+245|Status
+246|Stop
+247|Sustainability
+248|Sync history
+249|Team
+250|Team showback
+251|Teams
+252|Templates
+253|Total spend
+254|Unit economics
+255|Unread
+256|{value}{change}% vs previous period
+257|vs prev
+258|We couldn't load this data. Check your connection and try again.
+259|Workspace, team and preferences
+260|Apply
+261|Captures the grouping, chart type and the active global filters.
+262|Chart type
+263|Cost by {group}
+264|Daily spend by {group}
+265|e.g. Prod by team
+266|Explore the total by {value} and move between visual and tabular views.
+267|Exported {kind}
+268|Group by
+269|Name current view
+270|No views have been saved in this link yet.
+271|Opened "{name}"
+272|Previous period overlay is always on in this view.
+273|Save current view
+274|Save the current view
+275|Saved in this page URL so it survives reload and can be shared.
+276|Saved view "{name}"
+277|Spend by {value}
+278|Total
+279|Trend
+280|Trend for row {value}
+281|View name
+282|vs {amount} previous period
+283|We couldn't load cost data. Try again.
+284|Active filters
+285|Applies to every page and is saved in the link.
+286|Filters
+287|Remove filter {label}
+288|Reset all
+289|Team: {team}
+290|A discount in exchange for committing to compute usage. In the simulator, only the compute share moved to a commitment receives the discount.
+291|An estimate of the final monthly bill based on the demo cost history. It is not a guarantee.
+292|Average cloud spend per day in the selected period.
+293|Carbon dioxide equivalent: a common measure of climate impact. Fern estimates it from cloud cost, energy per dollar and the region’s electricity emissions.
+294|Choosing a smaller resource when it has more capacity than needed. Fern estimates savings only for eligible underused resources.
+295|Cost for one unit of activity. Cost per active user divides period spend by average daily active users; cost per request divides it by total API requests.
+296|Estimated monthly savings from the recommendations. These are opportunities, not savings already achieved.
+297|Forecast band
+298|Idle waste
+299|Money spent on resources marked Idle. They still incur charges even when they are not doing useful work.
+300|One check in a standard such as CIS or SOC 2. Passing means no mapped open finding; a check without a mapped rule is not assessed, not passed.
+301|Reserved capacity
+302|Right-sizing
+303|Starts at 100 and subtracts 8 per open Critical finding, 4 per High, 1.5 per Medium and 0.5 per Low. It never falls below zero.
+304|The amount of greenhouse gases emitted per unit of electricity in a region. A lower number means cleaner electricity, not necessarily a cheaper service.
+305|The cloud charges added together for the selected dates and filters. Display currency changes the label, not the underlying USD costs.
+306|The shaded range around a forecast shows possible lower and higher outcomes. This demo uses an estimated 95% band, not a promise.
+307|Unexpected cost increases detected in the selected data. Compare expected and actual cost before deciding whether the increase needs action.
+308|Budgets, alert rules, anomalies and spend forecasts.
+309|Fern — Savings plans and reservations.
+310|Group spend by service, provider, region, team, environment or tag and compare with the previous period.
+311|Fern — Multi-cloud cost and sustainability dashboard. Cloud accounts and tool connections.
+312|Cluster health, namespaces and pod status across EKS, AKS and GKE.
+313|Kubernetes
+314|Fern — Demo cost detection, forecasting, synthetic model evaluation and planned MLOps.
+315|Fern — Anomalies, budgets, security and savings updates.
+316|Multi-cloud cost and sustainability dashboard
+317|Fern — Multi-cloud cost and sustainability dashboard. Savings actions ranked by impact.
+318|Fern — Multi-cloud cost and sustainability dashboard. Generate, download and schedule cost reports.
+319|Every cloud resource with cost, utilization and status.
+320|Multi-cloud cost and sustainability dashboard
+321|Fern — Multi-cloud cost and sustainability dashboard. Findings and compliance posture across clouds.
+322|Fern — Multi-cloud cost and sustainability dashboard. Workspace, team and preferences.
+323|Fern — Multi-cloud cost and sustainability dashboard. Estimated carbon footprint by region and provider — figures are estimates.
+324|Fern — {team} team costs, resources and budget showback.
+325|{team} team
+326|Fern — Team showback and ownership.
+327|About {label}
+328|Glossary and keyboard shortcuts
+329|How it is calculated · {name}
+330|No glossary terms match this search.
+331|Search glossary
+332|Search terms…
+333|The company cloud budget is projected to be exceeded by {figure} this month.
+334|The {scope} budget is projected to be exceeded by {figure} this month.
+335|Moving {workload} to {region} could avoid {figure} in the selected period.
+336|{name} is the biggest cost mover, down {figure} versus the previous period.
+337|{name} is the biggest cost mover, up {figure} versus the previous period.
+338|{title} is the largest open opportunity, worth {figure} per month.
+339|PLURAL {"one": "{figure} critical security finding(s) need attention.", "other": "{figure} critical security finding(s) need attention."}
+340|Anomaly detection · spend forecast
+341|avg gCO₂/kWh
+342|Carbon footprint · GreenOps
+343|Carbon intensity by region
+344|+{change}% spike in {title}
+345|Cloud topology
+346|Cloud topology nodes
+347|CO₂e in period (est.)
+348|Daily spend vs. 90% confidence band
+349|Daily spend vs forecast
+350|Drag to rotate the view
+351|healthy
+352|No active anomalies
+353|Oversized
+354|Regions, VPCs and clusters · simplified 2D map
+355|All available integrations are already connected.
+356|All integrations are simulated. No network calls are made and no credentials are stored.
+357|Browse integrations
+358|Cloud accounts and tools connected to this demo workspace, with configuration close at hand.
+359|Configure
+360|Connect
+361|Connected integrations
+362|Format check only — this is an identifier, not a secret.
+363|IAM role ARN
+364|Last sync {date}
+365|{name} connected (demo)
+366|PLURAL {"one": "{count} needs attention", "other": "{count} need attention"}
+367|Never synced
+368|No integrations available.
+369|No integrations have been connected in this workspace.
+370|Project ID
+371|Required read-only permissions
+372|Seeded demo runs.
+373|Service principal (application) ID
+374|Simulated. Fern only ever needs read-only access. Never paste secrets or keys here.
+375|Test connection
+376|View connected
+377|We couldn't load integrations.
+378|Accepted risk
+379|active anomalies
+380|Active users
+381|Active users (30d)
+382|Actual
+383|Add a short reason (at least 3 characters).
+384|Add at least one recipient.
+385|All assignees
+386|All providers
+387|All severities
+388|All spend
+389|Anomaly score
+390|Archived
+391|Area
+392|Assignee filter
+393|assignment removed
+394|Band
+395|Band high
+396|Band low
+397|Baseline only
+398|Blocked
+399|Both detectors
+400|Budget remaining
+401|Candidate
+402|Change
+403|Confidence
+404|Connect cloud
+405|Cost
+406|Cost per active session
+407|Cost per deployment
+408|Currency
+409|Current
+410|Daily
+411|Daily burn
+412|Daily trend
+413|Dark
+414|Date
+415|Day
+416|Demo key created
+417|Detected
+418|Detected by
+419|Disabled
+420|Donut · service
+421|Drift
+422|Editor
+423|Efficiency
+424|Enter a valid email.
+425|Enter a valid email address.
+426|Error
+427|Est. impact
+428|Est. monthly impact
+429|Expected
+430|Expected band
+431|Expected high
+432|Expected low
+433|Expected range
+434|Expired
+435|Failed
+436|Failing
+437|False positive
+438|Gate result and reason
+439|gCO₂/kWh
+440|Give the key a name.
+441|Health
+442|Heuristic confidence
+443|High
+444|Idle databases
+445|Idle DBs · Oversized
+446|Idle storage
+447|Ignored
+448|Investigating
+449|Invite teammate
+450|Key revoked
+451|Last 30 days
+452|Last 7-day average
+453|Last 7 days
+454|Light
+455|Line
+456|Low
+457|Mapping deleted
+458|Medium
+459|Member
+460|Memory %
+461|Model only
+462|Month
+463|Month to date
+464|Monthly committed
+465|Monthly cost
+466|Monthly eligible
+467|Monthly waste
+468|Motion reduced (demo, this session only)
+469|Motion restored (demo, this session only)
+470|100 − 25 per active anomaly, minimum zero.
+471|100 at or below 90% of the company monthly budget; falls linearly to zero at 130%, using the end-of-month forecast.
+472|100 − (idle waste ÷ selected spend) × 500; 20% waste gives zero.
+473|14-day forecast
+474|14-day spend forecast
+475|Naive baseline
+476|Name must be at least 2 characters
+477|Namespace
+478|New
+479|no assignee
+480|Node
+481|none open
+482|Not connected
+483|open findings
+484|open recommendations
+485|Oversized compute (CPU < 25%)
+486|Owner
+487|Pages
+488|Parameters
+489|Passed
+490|Passing
+491|Per active session
+492|Per API request
+493|Per deployment
+494|Pinned
+495|Pod
+496|Pod health
+497|Pods healthy
+498|Pods pending
+499|Precision
+500|Previous
+501|Previous period (total)
+502|Production demo
+503|Provider filter
+504|Quarter
+505|Rating
+506|Recall
+507|Recent
+508|Recommendation
+509|Reserved / Savings Plans
+510|Resolved
+511|Resource ID
+512|Restarts
+513|Review tips
+514|Running
+515|Saved (demo, this session only)
+516|Scenario
+517|Scheduling
+518|Severity filter
+519|Share
+520|Snoozed
+521|Spend
+522|Stacked bar
+523|Stacked · region
+524|Start time
+525|Status filter
+526|Stopped
+527|Storage tiering
+528|Success
+529|Suggested action
+530|Tabs
+531|Tag (app)
+532|Tag key and value are required.
+533|The analysis failed.
+534|The existing weighted security score.
+535|This card
+536|This person is already a member.
+537|Timezone
+538|Title
+539|Top spike
+540|Trained date · Demo
+541|Treemap · team
+542|Trigger
+543|Type
+544|Unused volumes and IPs
+545|Version
+546|Viewer
+547|Vs previous period
+548|Warning
+549|We couldn't build this report. Try again.
+550|Weight
+551|Window
+552|Workspace name
+553|English
+554|Translates the interface. Figures, dates and exports stay the same. Saved in the page link.
+555|Language
+556|Swedish
+557|Switch language
+558|Switch language to {language}
+559|A prediction within ±1 day of an injection in the same service counts as a hit. Each prediction and injection can match once; duplicate alerts are false positives. Precision = hits / predictions; recall = hits / injections; F1 is their harmonic mean. Only days 90–364 are scored. These metrics describe synthetic data, not real-world accuracy.
+560|{action} active for this session · Demo
+561|Activate {version} as the production demo version?
+562|Actual · ink line; expected · sage dashed line; shaded area · expected band. Marker colors match the comparison above.
+563|{algorithm}. Window {windowDays} days; alpha {alpha}; sensitivity k {value}.
+564|Anomaly {day}
+565|Baseline: precision {pct} · recall {pct2} · F1 {pct3}
+566|Baseline: |z| > 3 over the preceding 14 days. Demo model: weekday median offsets + exponentially weighted level, with ±k × 1.4826 MAD band. Production demo version controls window, alpha and k. Scores are standardized distance ×10 (0–100); confidence is distance outside the band / (distance + spread) ×100, not measured accuracy.
+567|Computed synthetic evaluation: {series} services × {days} days, {injectedAnomalies} injected anomalies. “Production” means active demo configuration, not a deployed model. Dates are seeded illustrative training dates.
+568|Daily model detection
+569|Daily service cost
+570|Data and evaluation
+571|Data drift · Demo telemetry
+572|{day} · Demo model {modelVersion}
+573|Demo model
+574|Demo model MAPE
+575|Demo model · {modelVersion}
+576|Demo model {modelVersion} · forecast begins after the selected period ends.
+577|Demo model · no real training or deployment
+578|Demo model registry
+579|Demo model rolled back for this session
+580|Demo run history
+581|Demo — session only. Detection, Forecast and pipeline gate comparisons update together. Nothing is trained, packaged or deployed.
+582|Detector comparison
+583|Evaluation boundaries
+584|Explore daily cost outliers and short-term spend forecasts; support human review, never automatic remediation.
+585|Filtered master cost history for detection/forecast. Registry metrics use seeded 365-day synthetic series with known injected anomalies; one-to-one ±1-day matching.
+586|Flagged anomalies · {count}
+587|Gate: candidate F1 ≥ production F1 − 0.02 AND recall ≥ 70%. Durations and triggers are seeded simulation.
+588|Held-out 14-day backtest
+589|How detection is calculated
+590|In demo mode, deterministic TypeScript runs in the browser. Synthetic evaluation only. ML.NET and the production pipeline are planned; no real training or deployment takes place here.
+591|Inspect {provider} {service} {day}
+592|Known limitations
+593|Last 14 observations are withheld before fitting. MAPE averages absolute percentage error on positive actual costs. Forecast = EW level + weekday offset; band width = k × spread × √(1 + horizon / 7). No source totals are replaced.
+594|Maximum per-service standardized mean difference · threshold {threshold}. Compares the preceding training window with the last 14 days; evaluated as of the selected period end.
+595|Method
+596|Model card · {version}
+597|Model-flagged daily costs
+598|Model flags per day · last 30 days
+599|Naive baseline MAPE
+600|No cost history matches these filters.
+601|No daily costs cross either detector threshold in this period.
+602|{notes} Confidence bands and anomaly confidence are heuristics. No holiday handling, calibrated uncertainty, external training, deployed artifact, or accuracy claims on real data.
+603|p95 inference latency (ms) · Demo telemetry
+604|Per-service drift
+605|Planned pipeline
+606|Promote to production · Demo
+607|Purpose and intended use
+608|Retrain recommended · planned workflow only
+609|Roll back · Demo
+610|Roll back demo model?
+611|Sage · demo forecast; slate dashed · naive baseline. Band is heuristic, not a calibrated statistical confidence interval.
+612|Show all {count} rows
+613|This view describes the planned MLOps pipeline. Training, evaluation, versioning, packaging and deployment are intended to run in GitHub Actions and the C# backend. Nothing here is trained or deployed.
+614|{trainingWindowDays} days
+615|We couldn't load model detection.
+616|We couldn't load the demo forecast.
+617|We couldn't load the demo pipeline.
+618|We couldn't load the model registry.
+619|Weekday-adjusted cost detection, separate from the existing rule-based Active anomalies KPI.
+620|Cost allocation donut
+621|Admin
+622|Analyze
+623|Anomalies, budgets, security and savings
+624|Budgets, thresholds and anomaly alerts
+625|Cluster health, utilization and live events
+626|Demo detection, forecasting, model registry and planned MLOps
+627|Estimated carbon footprint by region
+628|Every cloud resource with cost and status
+629|Findings and compliance posture
+630|Generate and schedule cost reports
+631|Govern
+632|Optimize
+633|Savings plans, reservations and coverage
+634|Slice spend by service, region and provider
+635|Spend, forecast, savings and anomalies at a glance
+636|Team showback, resources and budgets
+637|Change currency to {value}
+638|Could not export the report. Try again.
+639|CSV exported for the active filters
+640|Esc Close
+641|Find pages, tabs, resources and actions.
+642|↑ ↓ Navigate
+643|Nothing matches this search in the selected filters.
+644|↵ Open
+645|Recent searches
+646|Run full scan
+647|Search Fern
+648|Search pages, resources, terms or actions…
+649|Toggle Reduce motion
+650|All types
+651|Mark all as read
+652|Mark {title} as read
+653|No notifications apply to the selected resources.
+654|No notifications match this type and read state.
+655|Notification type
+656|Show all notifications
+657|Unread updates from the active filters. Read state lasts for this session only.
+658|We couldn't load notifications.
+659|Connect a cloud account
+660|Dismiss checklist
+661|· {doneCount} of {count} done
+662|Get started with Fern
+663|Getting started
+664|Invite a teammate
+665|Review recommendations
+666|Set a budget
+667|All results are estimates.
+668|Assumptions
+669|Baseline
+670|Baseline = Total spend for the selected {days} days
+671|Before and after
+672|Budget & forecast
+673|). Carbon uses
+674|Cluster
+675|{provider} {service} in {region}, with {nodes} nodes and resource-derived cluster health.
+676|Cluster metrics
+677| (≈ {co2Reduction} t CO₂e less)
+678|Cost per namespace
+679|Default {amount} = 105% of last quarter's spend ({amount2}) ÷ 3. Forecast uses the same rule as Overview.
+680|Each square is one pod. Hover for details, click to open.
+681|Efficiency = avg(CPU {cpuAvg}%, memory {memAvg}%) × namespace factor; under 30% is over-provisioned
+682|Efficient
+683|{count} failed or pending
+684|Fixed namespace weights; sums to the cluster cost
+685|gCO₂/kWh, same as Sustainability
+686|Migrate {migrateFrom} → {migrateTo}
+687|Monthly budget slider
+688|0–100% ring scale
+689|{name} · monthly cost
+690|{name} · namespace {namespace}
+691|{name} · {status} · {restarts} restarts
+692|{name}, {status}, {restarts} restarts
+693|No Kubernetes clusters match the current filters.
+694|of budget
+695|Over-provisioned
+696|{period} · day {dayOfMonth} of {monthDays}
+697|Pod status
+698|{healthy}/{total} pods healthy
+699|Projected
+700|Projected end of month
+701|Projected % of budget
+702|Projected percentage of budget
+703|Region migration:
+704|Reserved Instances: compute + Kubernetes spend ({amount}) × slider × {value}% discount.
+705|Rightsize oversized and idle resources
+706|Rightsizing: sum of the Recommendations saving per resource ({amount} for this period) × slider.
+707|Savings
+708|Shift compute to Reserved Instances
+709|) × slider × (1 − cost index ratio
+710|spend (
+711|Spend to date
+712|What-if scenario simulator
+713|Click a red marker to investigate · top:
+714|Cost trend by provider
+715|Daily cost by provider with forecast
+716|PLURAL {"one": "Daily spend, dashed forecast with 95% band · {count} anomaly marker", "other": "Daily spend, dashed forecast with 95% band · {count} anomaly markers"}
+717|Decreases
+718|Idle waste · {idleCount} res.
+719|Increases
+720|Key metrics
+721|Largest changes vs previous period
+722|None in this period
+723|Previous period: {value}
+724|Top movers
+725|Total cloud spend
+726|Your selected cloud spend in one view, with the trends and actions that need attention below.
+727|All
+728|API keys
+729|Appearance
+730|Available
+731|Carbon
+732|Compliance
+733|Connected
+734|Coverage
+735|Detection
+736|Done and ignored
+737|Forecast and simulator
+738|Greener regions
+739|History
+740|Idle and waste
+741|Infrastructure
+742|List
+743|Live activity
+744|Map
+745|Models
+746|Pipeline
+747|Regions
+748|Schedules
+749|Score
+750|Summary
+751|Team members
+752|Workspace
+753|Requires {role} role
+754|{ago}m ago
+755|Alert name
+756|Alert "{name}" set at {threshold}%
+757|All environments
+758|All open actions
+759|Anomaly:
+760|Apply remediation
+761|Applying…
+762|Assigned · {team}
+763|Assigned to {team} team
+764|Budget alert
+765|Budget (USD)
+766|CLI preview
+767|Cloud cost normalized by business volume.
+768|Confirm remediation
+769|Cost anomalies
+770|Cost distribution
+771|Cost distribution {view}
+772|Create budget alert
+773|Critical
+774|Custom range: Sep 4 – Oct 3, 2026
+775|Demo telemetry
+776|Detected spend deviations from the 30-day baseline.
+777|Executing all open actions saves
+778|Get notified when spend crosses a threshold.
+779|Idle resource waste
+780|{idleCount} idle resources
+781|Impact · since {since}
+782|{kind} report exported
+783|Kubernetes cluster
+784|Kubernetes cluster details
+785|Last 3 days vs the prior 14-day baseline.
+786|Live automation
+787|Month-to-date spend across selected clouds.
+788|More filters
+789|Multi-Cloud
+790|No resources match the savings rules for the selected team and filters.
+791|None
+792|now
+793|Optimization recommendations
+794|per active user
+795|Realized
+796|{region} · {version} · {nodes} nodes
+797|Remediate waste
+798|Remediated
+799|Remediation applied
+800|Resources costing money without doing work.
+801|Restore
+802|Save alert
+803|Terraform preview
+804|This action
+805|Total monthly spend
+806|Unexpected +{change}% spike in {title}
+807|{value}{mom}% vs prev.
+808|Warn at
+809|PLURAL {"one": "{count} action to review", "other": "{count} actions to review"}
+810|Affected resources ({count})
+811|All {label}
+812|Assigned to {team} (demo)
+813|Category
+814|, confidence
+815|{confidence}% confidence
+816|Couldn't copy
+817|PLURAL {"one": "{count} resource", "other": "{count} resources"}
+818|Demo — no changes are applied to your cloud accounts.
+819|Done this session
+820|e.g. Capacity reserved for Black Friday
+821|Each resource counts in one category only, in the order above, so savings are never double counted. All figures are estimates.
+822|Effort
+823|Effort · Risk · Confidence
+824|Estimated saving
+825|How savings are calculated
+826|Ignore recommendation
+827|Ignored (demo)
+828|Marked done (demo)
+829|Marked in progress (demo)
+830|Monthly target
+831|No recommendations have the status and filters selected in this tab.
+832|No savings found for the selected global filters.
+833|Open on Resources
+834|Open savings
+835|Open savings opportunity
+836|Potential
+837|Prioritized actions with clear effort, risk and estimated monthly impact.
+838|Progress toward target
+839|Realized (demo)
+840|Realized (seeded demo) vs potential, last 6 months
+841|Reason
+842|Review
+843|Risk
+844|, risk
+845|Savings: high to low
+846|Savings: low to high
+847|Savings per month
+848|Savings summary
+849|Snooze
+850|Snooze {value} days
+851|Snoozed until {date} · Demo
+852|Snoozed until {date} (demo)
+853|Target = {value}% of total potential ({amount}/mo). Statuses are demo-only and reset when you reload.
+854|Terraform / CLI
+855|View savings tracker
+856|We couldn't load recommendations. Check your connection and try again.
+857|Build a shareable cost, savings or compliance report from the same filtered figures as the dashboard.
+858|Building report…
+859|Built from the same numbers as Overview, Cost Explorer, Recommendations and Security, using the active provider, environment and team filters.
+860|Built from the same numbers as Overview, Cost Explorer, Recommendations and Security, using the active filters.
+861|Cadence
+862|Choose a template
+863|{count} templates available
+864|Create schedule
+865|Delete schedule
+866|Delete this
+867|Delete {title}
+868|Deleted
+869|Demo only — no email is sent.
+870|{message} (demo role).
+871|Download {title}
+872|Format
+873|Generate a report
+874|Generate executive summary
+875|Generate report
+876|Generated this session only.
+877|Invalid email: {emails}
+878|name@company.com, other@company.com
+879|New schedule
+880|New scheduled report
+881|No report schedules have been created in this session.
+882|No reports have been generated in this session.
+883|Nothing is actually sent.
+884|On
+885|Opens a print-friendly view; choose "Save as PDF".
+886|Past reports
+887|Range
+888|Recipients
+889|Report
+890|Reports generated this session
+891|Schedule created (demo, nothing is sent)
+892|Scheduled reports
+893|Template
+894|This removes it from this demo session.
+895|{title} generated ({format})
+896|Toggle schedule
+897|Weekly
+898|{action}. CPU avg {cpuAvg}%.
+899|All services
+900|All statuses
+901|{amount} monthly cost
+902|Clear search and quick filters
+903|Cloud resources
+904|Columns
+905|Comfortable
+906|Compact
+907|Confirm
+908|{count} resources assigned to {bulkValue} (demo)
+909|CPU and memory · last 90 days
+910|CPU avg
+911|Daily cost
+912|Daily cost · last 90 days
+913|Est. saving {amount}/mo
+914|Export selected
+915|Exported {count} resources
+916|Memory avg
+917|Monthly cost (last 30 days)
+918|Next page
+919|No resources match these filters or this search.
+920|Previous page
+921|Region
+922|Resource not found
+923|Resources in view
+924|Right-sizing suggestion
+925|Rows per page
+926|Search name, region, team…
+927|Search resources
+928|Search, sort and inspect every matching resource without losing the current cloud filters.
+929|Select all on page
+930|Select {name}
+931|Show all resources
+932|Show columns
+933|PLURAL {"one": "Showing {count} resource from a recommendation", "other": "Showing {count} resources from a recommendation"}
+934|{size} selected
+935|Stop requested for {count} resources (demo)
+936|Stop resources
+937|Tag
+938|Tag "{bulkValue}" queued for {count} resources (demo)
+939|Tag resources
+940|The link points to a resource that no longer exists.
+941|This applies to {count} selected resources. Demo mode — nothing is actually changed.
+942|Utilization
+943|{value}–{min} of {count}
+944|We couldn't load resources. Check your connection and try again.
+945|We couldn't load this resource.
+946|{message} (disabled)
+947|Budgets, alert rules and anomaly triage for the selected period.
+948|Budgets and alerts sections
+949|Commitments sections
+950|Breakdown cards — click one for the full detail
+951|Cost explorer
+952|Cost Explorer sections
+953|Slice spend any way you need and compare it with the previous period
+954|Spend details
+955|Integrations sections
+956|Cluster cost, health and pod status — derived from the resource dataset.
+957|Kubernetes sections
+958|Daily cost detection, forecasting and model operations
+959|Model Insights sections
+960|Anomalies, budgets, security and savings updates
+961|Notifications sections
+962|Anomaly banner
+963|Cloud & FinOps platform ·
+964|Good afternoon, Raman.
+965|Overview sections
+966|resources
+967|Top resources
+968|Recommendations sections
+969|Generate, download and schedule cost reports
+970|Reports sections
+971|Every resource across AWS, Azure and GCP with cost and utilization.
+972|Idle
+973|Idle resources
+974|Resources sections
+975|Showing only resources with status
+976|The map shows the same filtered resources as the list, grouped by provider and region.
+977|— the same set behind the Overview idle-waste figure.
+978|Go home
+979|Page not found
+980|Something went wrong on our end. You can try refreshing or head back home.
+981|The page you're looking for doesn't exist or has been moved.
+982|This page didn't load
+983|Try again
+984|Findings and compliance posture across clouds
+985|Security sections
+986|Estimated carbon footprint by region and provider — figures are estimates
+987|Sustainability sections
+988|Team showback and ownership
+989|Teams sections
+990|Cost ownership, resources and budgets
+991|Team sections
+992|A simulated posture score based on weighted open findings for the current cloud filters.
+993|Accept risk
+994| · account
+995| · account level
+996|assessed controls passing (
+997|Compliance posture · Illustrative
+998|Control
+999|— derived deterministically from the demo dataset. No real scanning takes place. Status changes last for this session only (Demo).
+1000|Description
+1001|Document why this finding is an accepted risk. Session only — nothing really changes (Demo).
+1002|{label}: all
+1003|Finding
+1004|Findings on this page are
+1005|PLURAL {"one": "{count} finding for the active filters · {breakdown}", "other": "{count} findings for the active filters · {breakdown}"}
+1006|First detected
+1007|· first detected
+1008|Illustrative: these controls are simplified examples, not an audit. A control fails when an open finding of a mapped rule exists. Click a card to inspect its controls.
+1009|Impact
+1010|Mark in progress
+1011|100 − weighted open findings (Critical 8 · High 4 · Medium 1.5 · Low 0.5), clamped at 0.
+1012|6-month trend · history is seeded demo data (Demo); the current month is the computed score.
+1013|{name} controls
+1014|Newest first
+1015|No findings match the current filters. Try widening the filters or resetting the search.
+1016|not assessed)
+1017|Not assessed
+1018|of
+1019|Oldest first
+1020|Open findings behind a failure
+1021|Reason, e.g. 'legacy batch host, decommissioned in Q1'
+1022|Remediation
+1023|Resolve
+1024|Result
+1025|Search findings…
+1026|Search findings
+1027|Security findings
+1028|Security score trend, last 6 months
+1029|(session only · Demo)
+1030|Severity (Critical first)
+1031|Severity (Low first)
+1032|simulated
+1033|Title A–Z
+1034|{value}{delta} vs previous month
+1035|View resource on Resources
+1036|Add mapping
+1037|Applies to every data table in the app.
+1038|Changes are kept for this session only.
+1039|Copied fake key
+1040|Copy key
+1041|{count} workspace members
+1042|Create
+1043|Create API key
+1044|Create key
+1045|Delete mapping
+1046|Demo — no invitation email is sent.
+1047|Demo only. The key below is fake and works nowhere. Never store real secrets in this app.
+1048|Demo rates — all figures are computed in USD and converted for display. Saved in the page link.
+1049|Display currency
+1050|Edit mapping
+1051|Email
+1052|Event
+1053|Invite member
+1054|Invite recorded for {email} (demo, not sent)
+1055|Invited
+1056|Key
+1057|Last active
+1058|Last used
+1059|Light is the default. Your choice lasts for this session only.
+1060|Map a resource tag to a team.
+1061|{name} is now {value} (demo, this session only)
+1062|Name is required.
+1063|Never
+1064|No allocation tag rules have been added to this workspace.
+1065|No team members have been added to this workspace.
+1066|Profile completeness
+1067|Reduce motion
+1068|Revoke {name}
+1069|Role
+1070|Role for {name}
+1071|Send invite
+1072|Settings sections
+1073|Shown once — it will be masked after you close this dialog.
+1074|Table density
+1075|Tag key
+1076|Tag mapping
+1077|Tag value
+1078|Theme
+1079|{theme} theme enabled (demo, this session only)
+1080|Turns off counters, draw-ins, staggers and page transitions — content simply fades in. Also follows your system setting.
+1081|{value} via {value2}
+1082|We couldn't load settings.
+1083|Your personal details and workspace preferences, kept together in one calm place.
+1084|Back to previous page ·
+1085|Breadcrumb
+1086|Close menu
+1087|Close menu overlay
+1088|Collapse
+1089|Collapse sidebar
+1090|Currency · demo rates
+1091|Data source:
+1092|Demo data
+1093|Demo data — all figures are simulated
+1094|Demo data as of 12 Oct 2026
+1095|Demo role set to {value} · recorded in the audit log
+1096|Demo role · this session only
+1097|Expand sidebar
+1098|Live
+1099|Live data
+1100|Main
+1101|Notifications, {count} unread
+1102|Open menu
+1103|Pin current page
+1104|Pin page
+1105|Pin tab ·
+1106|previous page
+1107|{role} · Demo role
+1108|Run scan
+1109|Scan complete — 1,872 resources checked
+1110|Scanning…
+1111|Sign out
+1112|Signed out (demo)
+1113|Switched to {value} (demo)
+1114|Unpin {label}
+1115|User menu
+1116|Workspaces
+1117|Close dialog or drawer
+1118|Command palette
+1119|Go to Cost Explorer
+1120|Go to Kubernetes
+1121|Go to Model Insights
+1122|Go to Overview
+1123|Go to Resources
+1124|Go to Security
+1125|Everything here also works with mouse and touch.
+1126|Back to Overview
+1127|{label} failed to render. Try again.
+1128|No resources match these filters.
+1129|Show all {total} rows
+1130|This page is being built. In the meantime, everything you need is on Overview.
+1131|View as chart
+1132|View as table
+1133|{what} is coming soon
+1134|A/B-rated spend
+1135|A directional emissions estimate for the selected cloud spend, regions and providers.
+1136|All carbon, energy and regional cost figures are directional estimates, not audited emissions data.
+1137|CO₂e by provider
+1138|CO₂e by service
+1139|CO₂e per 1,000 USD spend
+1140|CO₂e trend
+1141|Daily estimated carbon emissions
+1142|Estimated CO₂e
+1143|Estimated CO₂e = cloud cost × 2.2 kWh per USD × regional grid intensity (gCO₂/kWh), converted to tonnes.
+1144|Estimated CO₂e · cost {value}{costChangePct}%
+1145|Estimated emissions across the selected period
+1146|Greener moves
+1147|Greener region suggestions
+1148|Highest estimated emissions first
+1149|No sustainability data matches these filters.
+1150|Prioritized workloads
+1151|Region ranking
+1152|Region suggestions stay within the same provider, choose a strictly lower-intensity region, and estimate cost change using deterministic regional cost indices.
+1153|Share of estimated CO₂e
+1154|Share of selected spend
+1155|{value}{changePct}% vs previous period
+1156|We couldn't load sustainability estimates.
+1157|Budget usage (forecast)
+1158|Default = 105% of filtered Q3 spend ÷ 3. Forecast uses the same end-of-month calculation as Overview.
+1159|End-of-month forecast
+1160|Export showback CSV
+1161|forecast budget usage
+1162|No team resources match this team and the active filters.
+1163|Open {team} team
+1164|Selected-period spend reconciles exactly to Cost Explorer grouped by team.
+1165|{team} budget
+1166|{team} resources
+1167|{team} spend
+1168|{team} trend
+1169|Top resources · monthly cost
+1170|% vs previous period ·
+1171|We couldn't load team showback.
+1172|Across 42 nodes
+1173|Actual spend by provider
+1174|{amount} ready
+1175|By service
+1176|Cloud spend
+1177|Cluster status
+1178|Cost velocity
+1179|Couldn't load resources
+1180|CPU utilization
+1181|Deployment activity
+1182|Deployment log opened
+1183|Kubernetes health
+1184|Live ·
+1185|Live infrastructure
+1186|Low CPU over 30 days
+1187|Mark complete
+1188|Memory
+1189|Memory utilization
+1190|1.2 TB idle storage
+1191|9.8 TB allocated
+1192|Nodes
+1193|Pause outside office hours
+1194|Pending
+1195|Release unattached volumes
+1196|Reset workflow
+1197|Resource
+1198|Resource inventory
+1199|Right-size 4 RDS instances
+1200|Savings workflow
+1201|Schedule dev clusters
+1202|this month
+1203|{title} marked complete
+1204|Top 10 resources by cost
+1205|View all
+1206|View all resources

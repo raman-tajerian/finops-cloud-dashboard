@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/i18n/head";
 import { t } from "@/lib/i18n";
 import { createFileRoute } from "@tanstack/react-router";
 import { fallback, zodValidator } from "@tanstack/zod-adapter";
@@ -9,16 +10,7 @@ const schema = z.object({ tab: fallback(z.string(), "profile").default("profile"
 
 export const Route = createFileRoute("/settings")({
   validateSearch: zodValidator(schema),
-  head: () => ({
-    meta: [
-      { title: "Settings · Fern" },
-      { name: "description", content: "Fern — Multi-cloud cost and sustainability dashboard. Workspace, team and preferences." },
-      { property: "og:title", content: "Settings · Fern" },
-      { property: "og:description", content: "Fern — Multi-cloud cost and sustainability dashboard. Workspace, team and preferences." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: ({ match }) => pageHead(match.search, "common.settings", "head.settings.description", "summary"),
   component: SettingsPage,
 });
 

@@ -76,7 +76,7 @@ export function CostTrendCard() {
   return (
     <article className="organic-card h-full p-7">
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div><Label>{t("overview.costTrendByProvider")}</Label><p className="mt-1 text-[13px] text-muted-foreground">{t("overview.dailySpendDashedForecastWith", { count: markers.length, value: markers.length === 1 ? "" : "s" })}</p></div>
+        <div><Label>{t("overview.costTrendByProvider")}</Label><p className="mt-1 text-[13px] text-muted-foreground">{t("overview.dailySpendDashedForecastWith", { count: markers.length })}</p></div>
         <div className="flex items-center gap-1"><TableToggle on={asTable} onChange={setAsTable} /><DrillLink to="/cost-explorer" tab="explore">{t("common.explore")}</DrillLink></div>
       </div>
       <div className="mt-4 h-72">

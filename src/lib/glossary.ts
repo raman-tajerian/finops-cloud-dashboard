@@ -18,5 +18,5 @@ export const GLOSSARY: GlossaryTerm[] = [
 ];
 export function metricTerm(label: string) {
   const s = label.toLowerCase();
-  return GLOSSARY.find((t) => t.name.toLowerCase() === s) ?? (s.includes("cost per") ? GLOSSARY.find((t) => t.id === "unit") : s.includes("idle waste") ? GLOSSARY.find((t) => t.id === "idle") : s.includes("co₂") || s.includes("co2") ? GLOSSARY.find((t) => t.id === "co2e") : undefined);
+  return GLOSSARY.find((t) => t.name.toLowerCase() === s) ?? ((s.includes("cost per") || s.includes("kostnad per")) ? GLOSSARY.find((t) => t.id === "unit") : (s.includes("idle waste") || s.includes("outnyttjade resurser")) ? GLOSSARY.find((t) => t.id === "idle") : s.includes("co₂") || s.includes("co2") ? GLOSSARY.find((t) => t.id === "co2e") : undefined);
 }

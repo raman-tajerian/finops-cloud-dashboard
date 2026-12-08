@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/i18n/head";
 import { t } from "@/lib/i18n";
 import { createFileRoute } from "@tanstack/react-router";
 import { CardBoundary, PageHeader } from "@/components/finops/States";
@@ -7,16 +8,7 @@ import { PAGE_TABS, PageTabs, TabContent, usePageTab } from "@/components/finops
 const TABS = PAGE_TABS["/integrations"].tabs;
 
 export const Route = createFileRoute("/integrations")({
-  head: () => ({
-    meta: [
-      { title: "Integrations · Fern" },
-      { name: "description", content: "Fern — Multi-cloud cost and sustainability dashboard. Cloud accounts and tool connections." },
-      { property: "og:title", content: "Integrations · Fern" },
-      { property: "og:description", content: "Fern — Multi-cloud cost and sustainability dashboard. Cloud accounts and tool connections." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: ({ match }) => pageHead(match.search, "common.integrations", "head.integrations.description", "summary"),
   component: IntegrationsPage,
 });
 

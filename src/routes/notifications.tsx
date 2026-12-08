@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/i18n/head";
 import { t } from "@/lib/i18n";
 import { createFileRoute } from "@tanstack/react-router";
 import { GlobalFilters } from "@/components/finops/GlobalFilters";
@@ -6,7 +7,7 @@ import { NotificationsWorkspace } from "@/components/finops/Notifications";
 import { PAGE_TABS, PageTabs, TabContent, usePageTab } from "@/components/finops/PageTabs";
 
 export const Route = createFileRoute("/notifications")({
-  head: () => ({ meta: [{ title: "Notifications · Fern" }, { name: "description", content: "Fern — Anomalies, budgets, security and savings updates." }, { property: "og:title", content: "Notifications · Fern" }, { property: "og:description", content: "Fern — Anomalies, budgets, security and savings updates." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: ({ match }) => pageHead(match.search, "common.notifications", "head.notifications.description", "summary"),
   component: WorkspacePage,
 });
 function WorkspacePage() {

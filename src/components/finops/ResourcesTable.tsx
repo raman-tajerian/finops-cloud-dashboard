@@ -1,4 +1,4 @@
-import { t } from "@/lib/i18n";
+import { t, tLabel } from "@/lib/i18n";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Area, AreaChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { ArrowDown, ArrowUp, Ban, ChevronLeft, ChevronRight, Columns3, Download, Lightbulb, Rows3, Search, Server, Tag, Users } from "lucide-react";
@@ -119,7 +119,7 @@ export function ResourcesWorkspace({ search, setSearch, presetStatus }: { search
           {!presetStatus && (
             <Select value={s.status} onValueChange={(v) => setSearch({ status: v, page: 1 })}>
               <SelectTrigger className="h-10 w-[130px] rounded-xl" aria-label={t("common.status")}><SelectValue /></SelectTrigger>
-              <SelectContent>{["All", "Running", "Warning", "Idle"].map((x) => <SelectItem key={x} value={x}>{x === "All" ? t("resourcesTable.allStatuses") : x}</SelectItem>)}</SelectContent>
+              <SelectContent>{["All", "Running", "Warning", "Idle"].map((x) => <SelectItem key={x} value={x}>{x === "All" ? t("resourcesTable.allStatuses") : tLabel(x)}</SelectItem>)}</SelectContent>
             </Select>
           )}
           <Select value={s.service} onValueChange={(v) => setSearch({ service: v, page: 1 })}>
@@ -142,7 +142,7 @@ export function ResourcesWorkspace({ search, setSearch, presetStatus }: { search
 
         {s.ids.length > 0 && (
           <div className="flex flex-wrap items-center gap-2 border-y border-border bg-secondary px-4 py-2 text-sm">
-            <span>{t("resourcesTable.showingCountResourceValueFrom", { count: s.ids.length, value: s.ids.length > 1 ? "s" : "" })}</span>
+            <span>{t("resourcesTable.showingCountResourceValueFrom", { count: s.ids.length })}</span>
             <Button size="sm" variant="ghost" className="ml-auto h-10" onClick={() => setSearch({ ids: "", page: 1 })}>{t("resourcesTable.showAllResources")}</Button>
           </div>
         )}

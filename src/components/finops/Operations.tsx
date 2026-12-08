@@ -1,4 +1,4 @@
-import { t } from "@/lib/i18n";
+import { t, tLabel } from "@/lib/i18n";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { ArrowDown, ArrowUp, Boxes, Calculator, ChevronDown } from "lucide-react";
@@ -52,7 +52,7 @@ function Clusters({ clusters, tab }: { clusters: K8sClusterDto[]; tab: string })
   );
   return (
     <div className="space-y-8">
-      {tab === "clusters" && <PageHero label={t("operations.nameMonthlyCost", { name: c.name })} value={<AnimatedNumber value={c.monthlyCost} format={fmtMoney} />} change={`${c.podsHealthy}/${c.podsTotal} pods healthy`} description={`${c.provider} ${c.service} in ${c.region}, with ${c.nodes} nodes and resource-derived cluster health.`} />}
+      {tab === "clusters" && <PageHero label={t("operations.nameMonthlyCost", { name: c.name })} value={<AnimatedNumber value={c.monthlyCost} format={fmtMoney} />} change={t("operations.podsHealthy", { healthy: c.podsHealthy, total: c.podsTotal })} description={t("operations.clusterHero", { provider: c.provider, service: c.service, region: c.region, nodes: c.nodes })} />}
       <section className="organic-card grid gap-4 p-7 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
         <Title sub={`${c.provider} ${c.service} · ${c.region} · ${c.environment}`}>{t("operations.cluster")}</Title>
         <Select value={c.id} onValueChange={setId}>
@@ -62,7 +62,7 @@ function Clusters({ clusters, tab }: { clusters: K8sClusterDto[]; tab: string })
       </section>
       {tab === "clusters" && (
       <section aria-label={t("operations.clusterMetrics")} className="grid gap-4 sm:grid-cols-3">
-        {[[t("label.monthlyCost"), fmtMoney(c.monthlyCost), t("label.last30Days")], [t("widgets.nodes"), String(c.nodes), `max(3, cost / ${fmtMoney(350)})`], [t("label.podHealth"), `${c.podsHealthy}/${c.podsTotal}`, `${c.podsFailed} failed or pending`]].map(([l, v, n]) => (
+        {[[t("label.monthlyCost"), fmtMoney(c.monthlyCost), t("label.last30Days")], [t("widgets.nodes"), String(c.nodes), `max(3, cost / ${fmtMoney(350)})`], [t("label.podHealth"), `${c.podsHealthy}/${c.podsTotal}`, t("operations.failedOrPending", { count: c.podsFailed })]].map(([l, v, n]) => (
           <div key={l} className="organic-card p-7"><p className="text-[13px] text-muted-foreground">{l}</p><p className="mt-2 metric-numbers text-[32px] leading-none">{v}</p><p className="mt-3 text-xs text-muted-foreground">{n}</p></div>
         ))}
       </section>
@@ -99,7 +99,7 @@ function Clusters({ clusters, tab }: { clusters: K8sClusterDto[]; tab: string })
       {tab === "pods" && (
       <article className="organic-card p-7">
         <div className="flex flex-wrap items-start justify-between gap-3"><Title sub={t("operations.eachSquareIsOnePod")}>{t("operations.podStatus")}</Title>
-          <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground"><TableToggle on={podTable} onChange={setPodTable} />{(["Running", "Pending", "Failed"] as const).map((s) => <span key={s} className="inline-flex items-center gap-1.5"><span className="size-2.5 rounded-[3px]" style={{ background: podColor[s] }} />{s}</span>)}</div></div>
+          <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground"><TableToggle on={podTable} onChange={setPodTable} />{(["Running", "Pending", "Failed"] as const).map((s) => <span key={s} className="inline-flex items-center gap-1.5"><span className="size-2.5 rounded-[3px]" style={{ background: podColor[s] }} />{tLabel(s)}</span>)}</div></div>
         {podTable ? <div className="mt-5 h-72"><DataTableView caption={t("common.pods")} columns={[t("label.pod"), t("label.namespace"), t("common.status"), t("label.restarts")]} rows={c.pods.map((p) => [p.name, p.namespace, p.status, p.restarts])} /></div> : <div className="mt-5 flex flex-wrap gap-1" role="list" aria-label={t("common.pods")}>
           {c.pods.map((p) => <Button key={p.name} variant="ghost" role="listitem" title={t("operations.nameStatusRestartsRestarts", { name: p.name, status: p.status, restarts: p.restarts })} aria-label={t("operations.nameStatusRestartsRestarts2", { name: p.name, status: p.status, restarts: p.restarts })} onClick={() => setPod(p)} className="pod-target size-10 shrink-0 p-0 lg:size-3.5"><span className="size-3.5 rounded-[3px]" style={{ background: podColor[p.status], opacity: p.status === "Running" ? 0.55 : 1 }} /></Button>)}
         </div>}

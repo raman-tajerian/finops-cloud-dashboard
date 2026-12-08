@@ -18,6 +18,7 @@ export const filterSearchSchema = z.object({
   team: fallback(z.string(), "All").default("All"),
   cur: fallback(z.string(), "USD").default("USD"),
   tab: fallback(z.string(), "").default(""),
+  lang: fallback(z.string(), "en").default("en"),
 });
 
 export function normalizeFilters(s: { range?: string; providers?: string[]; env?: string; team?: string }): Filters {

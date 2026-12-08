@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/i18n/head";
 import { t } from "@/lib/i18n";
 import { createFileRoute, stripSearchParams, useNavigate, type SearchSchemaInput } from "@tanstack/react-router";
 import { z } from "zod";
@@ -18,16 +19,7 @@ const defaults = { q: "", sort: "monthlyCost", dir: "desc", page: 1, size: 25, i
 export const Route = createFileRoute("/resources")({
   validateSearch: (search: Partial<z.infer<typeof schema>> & SearchSchemaInput) => schema.parse(search),
   search: { middlewares: [stripSearchParams(defaults)] },
-  head: () => ({
-    meta: [
-      { title: "Resources · Fern" },
-      { name: "description", content: "Every cloud resource with cost, utilization and status." },
-      { property: "og:title", content: "Resources · Fern" },
-      { property: "og:description", content: "Every cloud resource with cost, utilization and status." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: ({ match }) => pageHead(match.search, "common.resources", "head.resources.description", "summary_large_image"),
   component: ResourcesPage,
 });
 

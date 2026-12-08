@@ -1,0 +1,306 @@
+0|AI-analys av avvikelser
+1|Analysera avvikelse
+2|Analyserar…
+3|Inga aktiva avvikelser för de valda leverantörerna.
+4|Valfri kontext, t.ex. ”ny CDN-lansering 1 okt”
+5|Välj en avvikelse – AI granskar kostnads- och resursdata och föreslår troliga orsaker och nästa steg.
+6|Läser kostnads- och resursdata…
+7|Aktiva avvikelser ·
+8|Faktiskt (3 dagar)
+9|Lägg till en kommentar
+10|Lägg till en anteckning till teamet
+11|Lägg till kommentar
+12|Ålder
+13|{ageDays} dagar gammal
+14|{count} avvikelser uppdaterade: {what}
+15|Kommentar tillagd på {title}
+16|{title}: status ändrad till {status}
+17|Avvikelser med allvarlighetsgrad, påverkan, ålder, status och ansvarig
+18|Tilldela {count} avvikelser till {value}?
+19|Tilldela markerade
+20|Tilldelad {name} (demo)
+21|Ansvarig
+22|Tilldelning borttagen (demo)
+23|{author} · {date}{at} UTC
+24|Ändra {count} avvikelser till {value}?
+25|Ändra status
+26|Ändra status för markerade
+27|Avmarkera alla
+28|Rensa tabellfilter
+29|Kommentar tillagd (demo)
+30|Kommentar: {text}
+31|Kommentarer
+32|Kommentarer ·
+33|{count} av {count2} avvikelser uppdaterade till {what} (demo)
+34|{count} markerade
+35|Dagligt utfall mot förväntat intervall
+36|{date} · +{change} % · påverkan {amount}/mån
+37|{date} UTC · {actor}
+38|Demo – ändringen gäller bara den här sessionen och sparas i granskningsloggen. Inget skickas.
+39|Avvikelse
+40|Förväntat (3 dagar)
+41|Förväntat intervall mot utfall
+42|Förväntat intervall mot utfall (21 dagar)
+43|Påverkan/mån
+44|Utredning
+45|Inga avvikelser matchar tabellfiltren.
+46|Inga kommentarer än. Anteckningar finns bara kvar under den här sessionen.
+47|Inga kostnadsökningar uppfyller avvikelseregeln för de valda filtren.
+48|av {count} upptäckta
+49|i Resurser
+50|Öppna resursen {resourceId} i Resurser
+51|Trolig orsak:
+52|Samma avvikelser som i Översikt: de senaste 3 dagarna jämfört med de föregående 14 dagarnas baslinje. Aktiv betyder Ny eller Utreds. Status, ansvarig och kommentarer gäller bara den här sessionen.
+53|Sök avvikelser
+54|Visa modellens detektering
+55|Markera alla avvikelser
+56|Markera {title}
+57|Allvarlighetsgrad: {severity}
+58|Status för {title}
+59|Status satt till {status} (demo)
+60|Tidslinje
+61|Ej tilldelad
+62|Vi kunde inte läsa in avvikelserna. Kontrollera anslutningen och försök igen.
+63|Åtgärdstyp
+64|Användare
+65|Alla åtgärder
+66|Alla användare
+67|Granskningshändelser, nyast först
+68|Granskningslogg ·
+69|Demohistorik
+70|Exporterade {count} granskningshändelser
+71|Inga granskningshändelser matchar filtren.
+72|Sök i granskningsloggen
+73|Visa fler · {value} kvar
+74|Vi kunde inte läsa in granskningsloggen. Kontrollera anslutningen och försök igen.
+75|Vem som ändrade vad i arbetsytan. Äldre rader är förinlagd demohistorik; nya rader sparas bara för den här sessionen och inget skickas.
+76|Introduktion till Fjord Labs
+77|Hoppa över intro
+78|Baseras på de filtrerade summorna och företagets standardbudget; demoåtgärder under sessionen ändrar inte bedömningen. Outnyttjade resurser räknas per månad; kostnaden gäller den valda perioden.
+79|Budget
+80|Fern-poäng = round(0,35 × slöseri + 0,25 × säkerhet + 0,20 × budget + 0,20 × avvikelser). Varje delpoäng begränsas till 0–100.
+81|Fern-poängen är inte tillgänglig
+82|Förbättra
+83|Inga matchande resurser att bedöma.
+84|Inget kräver din uppmärksamhet
+85|Visa {type}
+86|Slöseri
+87|Slöseri, säkerhet, budget och avvikelser.
+88|Vi kunde inte läsa in din dagliga genomgång.
+89|Vi kunde inte läsa in din Fern-poäng.
+90|Vikt {weight} %
+91|Vad påverkar din poäng
+92|Larmtrösklar
+93|Alla larmregler har tagits bort från den här sessionen.
+94|Belopp (USD)
+95|Budget/mån
+96|Budgeten ”{name}” skapad (demo)
+97|Budgeten ”{name}” borttagen (demo)
+98|Kanal
+99|Välj en omfattning
+100|Företagets molnprognos
+101|Ta bort larmregeln?
+102|Ta bort budgeten?
+103|Ta bort budgeten {name}
+104|Demo – ”
+105|Demo – budgetar sparas bara för den här sessionen.
+106|Demo – ändringar gäller bara den här sessionen.
+107|Demo – inget skickas.
+108|Redigera larmregel
+109|Redigera {name}
+110|Aktivera {name}
+111|Aktiverad
+112|{leadPct} % av månadsbudgeten {amount}
+113|(simulerad)
+114|{name}: prognos mot budget
+115|{name} {value} (demo)
+116|Inga budgetar har skapats för de här omfattningarna.
+117|Aviseringskanaler
+118|Period
+119|Prognostiserad kostnad vid månadsslut, följt av budgetarna och deras aktuella prognosläge.
+120|Kvartalsvis
+121|Återställ standard
+122|Regel
+123|Regel borttagen (demo)
+124|Regel uppdaterad (demo)
+125|Omfattning
+126|Förbrukat
+127|Förbrukat använder samma summor som Översikt för den valda perioden; prognosen är Översiktens prognos för månadsslut per omfattning.
+128|Vi kunde inte läsa in budgetar och larm. Kontrollera anslutningen och försök igen.
+129|” tas bort för den här sessionen och borttagningen sparas i granskningsloggen.
+130|” tas bort för den här sessionen.
+131|Aktiv
+132|Månatligt åtagande {amount} · täckning {coveragePct} %
+133|{amount} av {amount2} i kvalificerad kostnad täcks under den valda perioden.
+134|Antagen förskottsbetalning
+135|Återbetalningstid
+136|{breakEvenMonths} månader
+137|Täckning av beräkningsåtaganden
+138|Täckning per leverantör
+139|Kvalificerat: EC2, Azure VM, GCP Compute, EKS, AKS och GKE. Täckningen utgår från 35 % med en förinlagd variation per leverantör på ±5 procentenheter; nyttjandet är förinlagt till 75–100 %. Löper snart ut betyder inom 30 dagar från demodatumet. Stabil månadsbaslinje är den lägsta dagskostnaden de senaste 30 dagarna × 30, högst månadskostnaden och utan outnyttjade resurser. Ny besparing = otäckt stabil baslinje × 30 %. Antagen förskottsbetalning = en månads otäckta baslinje × 70 %; återbetalningstid = förskott ÷ månatlig besparing. Endast uppskattningar, skilda från de befintliga rekommendationssummorna.
+140|uppskattad månatlig besparing
+141|Löper snart ut
+142|Inga kvalificerade beräkningsresurser matchar filtren.
+143|Det finns ingen otäckt stabil beräkningsbaslinje.
+144|Åtagandetäckning per leverantör
+145|Täckning {provider}
+146|Otäckt stabil baslinje
+147|{utilizationPct} % nyttjat · löper ut {expires} · {daysRemaining} dagar kvar
+148|Vi kunde inte läsa in åtagandena.
+149|Åtgärder
+150|Aktiva avvikelser
+151|Larmregler
+152|Alla team
+153|Avvikelser
+154|Avvikelse
+155|Tilldela
+156|Tilldela team
+157|Granskningslogg
+158|Budgetprognos
+159|Budgetar
+160|Budgetar och larm
+161|Massåtgärder
+162|Avbryt
+163|Koldioxidintensitet
+164|Rensa
+165|Rensa filter
+166|Rensa sökning
+167|Molnkonton och verktygsanslutningar
+168|Kluster
+169|Åtaganden
+170|Jämför perioder
+171|Efterlevnadskontroll
+172|Bekräfta · Demo
+173|Kopierat
+174|Kopiera
+175|Kostnadsfördelning
+176|Kostnadsutforskaren
+177|Kostnad/mån
+178|Kostnad per aktiv användare
+179|Kostnad per API-anrop
+180|Skapa budget
+181|Skapad
+182|Daglig genomgång
+183|Daglig förbrukning
+184|Datumintervall
+185|Ta bort
+186|Ta bort {name}
+187|Demo
+188|{deniedMessage} · Demoroll
+189|Klar
+190|Miljö
+191|Utforska
+192|Exportera
+193|Exportera CSV
+194|Underkänd
+195|Fern-poäng
+196|Fynd
+197|Prognos
+198|Prognos för månadsslut
+199|Skapa
+200|Frisk
+201|Hjälp
+202|Hjälp och kortkommandon
+203|Så beräknas det
+204|Så beräknas detta
+205|Ignorera
+206|Pågår
+207|Integrationer
+208|Kortkommandon
+209|Modellinsikter
+210|Månadsvis
+211|Månadsbudget
+212|Namn
+213|Namespaces
+214|Aviseringar
+215|Öppen
+216|Öppna {title}
+217|Översikt
+218|Godkänd
+219|Pods
+220|Profil
+221|Leverantör
+222|Läst
+223|Rekommendationer
+224|Öppna igen
+225|Rapporter
+226|Återställ filter
+227|Resurser
+228|Försök igen
+229|Spara
+230|Sparade vyer
+231|Besparingsåtgärder rangordnade efter effekt
+232|Besparingspotential
+233|Sparplaner och reservationer
+234|Besparingsuppföljning
+235|Scenariosimulator
+236|Sök
+237|Säkerhet
+238|Säkerhet och efterlevnad
+239|Säkerhetspoäng
+240|Tjänst
+241|Inställningar
+242|Allvarlighetsgrad
+243|Sortera
+244|Kostnad under vald period
+245|Status
+246|Stoppa
+247|Hållbarhet
+248|Synkhistorik
+249|Team
+250|Showback per team
+251|Team
+252|Mallar
+253|Total kostnad
+254|Enhetsekonomi
+255|Oläst
+256|{value}{change} % mot föregående period
+257|mot föreg.
+258|Vi kunde inte läsa in datan. Kontrollera anslutningen och försök igen.
+259|Arbetsyta, team och inställningar
+260|Använd
+261|Sparar grupperingen, diagramtypen och de aktiva globala filtren.
+262|Diagramtyp
+263|Kostnad per {group}
+264|Daglig kostnad per {group}
+265|t.ex. Prod per team
+266|Utforska totalen per {value} och växla mellan diagram och tabell.
+267|Exporterade {kind}
+268|Gruppera efter
+269|Namnge aktuell vy
+270|Inga vyer har sparats i den här länken än.
+271|Öppnade ”{name}”
+272|Jämförelsen med föregående period är alltid på i den här vyn.
+273|Spara aktuell vy
+274|Spara den aktuella vyn
+275|Sparas i sidans adress så att vyn finns kvar vid omladdning och kan delas.
+276|Sparade vyn ”{name}”
+277|Kostnad per {value}
+278|Totalt
+279|Trend
+280|Trend för raden {value}
+281|Vynamn
+282|mot {amount} föregående period
+283|Vi kunde inte läsa in kostnadsdata. Försök igen.
+284|Aktiva filter
+285|Gäller alla sidor och sparas i länken.
+286|Filter
+287|Ta bort filtret {label}
+288|Återställ alla
+289|Team: {team}
+290|En rabatt i utbyte mot att du binder dig till en viss beräkningsanvändning. I simulatorn får bara den andel som flyttas till ett åtagande rabatten.
+291|En uppskattning av den slutliga månadskostnaden baserad på demons kostnadshistorik. Det är ingen garanti.
+292|Genomsnittlig molnkostnad per dag under den valda perioden.
+293|Koldioxidekvivalenter: ett vanligt mått på klimatpåverkan. Fern uppskattar det utifrån molnkostnad, energi per dollar och regionens utsläpp från elproduktion.
+294|Att välja en mindre resurs när den har mer kapacitet än vad som behövs. Fern uppskattar bara besparingar för kvalificerade underutnyttjade resurser.
+295|Kostnaden för en enhet av aktivitet. Kostnad per aktiv användare delar periodens kostnad med genomsnittligt antal dagligen aktiva användare; kostnad per anrop delar den med totalt antal API-anrop.
+296|Uppskattade månatliga besparingar från rekommendationerna. Det är möjligheter, inte redan uppnådda besparingar.
+297|Prognosintervall
+298|Outnyttjade resurser
+299|Pengar som läggs på resurser markerade som Outnyttjad. De kostar fortfarande även när de inte gör någon nytta.
+300|En kontroll i en standard som CIS eller SOC 2. Godkänd betyder att inget kopplat öppet fynd finns; en kontroll utan kopplad regel är inte bedömd, inte godkänd.
+301|Reserverad kapacitet
+302|Storleksanpassning
+303|Börjar på 100 och drar av 8 per öppet kritiskt fynd, 4 per högt, 1,5 per medel och 0,5 per lågt. Den går aldrig under noll.
+304|Mängden växthusgaser som släpps ut per enhet el i en region. Ett lägre tal betyder renare el, inte nödvändigtvis en billigare tjänst.
+305|Molnkostnaderna summerade för de valda datumen och filtren. Visningsvalutan ändrar etiketten, inte de underliggande kostnaderna i USD.

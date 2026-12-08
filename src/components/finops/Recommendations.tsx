@@ -1,4 +1,4 @@
-import { t } from "@/lib/i18n";
+import { t, tLabel } from "@/lib/i18n";
 import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
@@ -104,7 +104,7 @@ function Workspace({ d, search, setSearch, tab }: { d: SavingsDto; search: RecSe
                       <div className="flex flex-wrap items-center gap-2"><motion.p layoutId={`recommendation-${i.id}`} className="text-sm font-medium">{i.title}</motion.p><Pill c={statusTone[s]}>{s}</Pill>{s === "Snoozed" && recs[i.id]?.snoozedUntil && <Pill c="bg-secondary text-muted-foreground">{t("recommendations.snoozedUntilDateDemo", { date: fmtDemoDate(recs[i.id]!.snoozedUntil!) })}</Pill>}{recs[i.id]?.team && <Pill c="bg-secondary text-muted-foreground">{recs[i.id]!.team}</Pill>}</div>
                       <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
                         <span>{i.category}</span>
-                        <Link to="/resources" search={(prev: Record<string, unknown>) => ({ ...prev, ids: i.resourceIds.join(","), tab: "list" }) as never} className="underline-offset-2 hover:underline">{t("recommendations.countResourceValue", { count: i.resourceIds.length, value: i.resourceIds.length > 1 ? "s" : "" })}</Link>
+                        <Link to="/resources" search={(prev: Record<string, unknown>) => ({ ...prev, ids: i.resourceIds.join(","), tab: "list" }) as never} className="underline-offset-2 hover:underline">{t("recommendations.countResourceValue", { count: i.resourceIds.length })}</Link>
                         <span>{t("recommendations.effort")}{" "}<Pill c={levelTone[i.effort]}>{i.effort}</Pill></span>
                         <span>{t("recommendations.risk")}{" "}<Pill c={levelTone[i.risk]}>{i.risk}</Pill></span>
                         <span className="tabular-nums">{t("recommendations.confidenceConfidence", { confidence: i.confidence })}</span>
@@ -134,7 +134,7 @@ function Workspace({ d, search, setSearch, tab }: { d: SavingsDto; search: RecSe
 
   return (
     <div className="grid gap-8">
-      {tab === "open" && <PageHero label={t("recommendations.openSavingsOpportunity")} value={<><AnimatedNumber value={open} format={fmtMoney} /><span className="text-xl text-muted-foreground">/mo</span></>} change={`${d.items.filter((i) => st(i.id) === "Open" || st(i.id) === "In progress").length} actions to review`} description={t("recommendations.prioritizedActionsWithClearEffor")} />}
+      {tab === "open" && <PageHero label={t("recommendations.openSavingsOpportunity")} value={<><AnimatedNumber value={open} format={fmtMoney} /><span className="text-xl text-muted-foreground">/mo</span></>} change={t("recommendations.actionsToReview", { count: d.items.filter((i) => st(i.id) === "Open" || st(i.id) === "In progress").length })} description={t("recommendations.prioritizedActionsWithClearEffor")} />}
       {summary}
       {tab === "tracker" ? (
         <div className="grid gap-7 xl:grid-cols-2">
@@ -156,7 +156,7 @@ function FilterSelect({ label, value, options, onChange }: { label: string; valu
   return (
     <Select value={value} onValueChange={onChange}>
       <SelectTrigger className="h-10 w-auto min-w-32 rounded-xl" aria-label={label}><SelectValue /></SelectTrigger>
-      <SelectContent><SelectItem value="All">{t("recommendations.allLabel", { label: label.toLowerCase() })}</SelectItem>{options.map((o) => <SelectItem key={o} value={o}>{o}</SelectItem>)}</SelectContent>
+      <SelectContent><SelectItem value="All">{t("recommendations.allLabel", { label: label.toLowerCase() })}</SelectItem>{options.map((o) => <SelectItem key={o} value={o}>{tLabel(o)}</SelectItem>)}</SelectContent>
     </Select>
   );
 }

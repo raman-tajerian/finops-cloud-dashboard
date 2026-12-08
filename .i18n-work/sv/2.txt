@@ -1,0 +1,454 @@
+306|Det skuggade området kring en prognos visar möjliga lägre och högre utfall. Demon använder ett uppskattat 95 %-intervall, inget löfte.
+307|Oväntade kostnadsökningar som upptäckts i den valda datan. Jämför förväntad och faktisk kostnad innan du avgör om ökningen kräver åtgärd.
+308|Budgetar, larmregler, avvikelser och kostnadsprognoser.
+309|Fern – sparplaner och reservationer.
+310|Gruppera kostnaden per tjänst, leverantör, region, team, miljö eller tagg och jämför med föregående period.
+311|Fern – översikt över kostnader och hållbarhet i flera moln. Molnkonton och verktygsanslutningar.
+312|Klusterhälsa, namespaces och podstatus i EKS, AKS och GKE.
+313|Kubernetes
+314|Fern – demo av kostnadsdetektering, prognoser, syntetisk modellutvärdering och planerad MLOps.
+315|Fern – uppdateringar om avvikelser, budgetar, säkerhet och besparingar.
+316|Översikt över kostnader och hållbarhet i flera moln
+317|Fern – översikt över kostnader och hållbarhet i flera moln. Besparingsåtgärder rangordnade efter effekt.
+318|Fern – översikt över kostnader och hållbarhet i flera moln. Skapa, ladda ned och schemalägg kostnadsrapporter.
+319|Alla molnresurser med kostnad, nyttjande och status.
+320|Översikt över kostnader och hållbarhet i flera moln
+321|Fern – översikt över kostnader och hållbarhet i flera moln. Fynd och efterlevnadsläge i alla moln.
+322|Fern – översikt över kostnader och hållbarhet i flera moln. Arbetsyta, team och inställningar.
+323|Fern – översikt över kostnader och hållbarhet i flera moln. Uppskattat koldioxidavtryck per region och leverantör – siffrorna är uppskattningar.
+324|Fern – kostnader, resurser och budgetuppföljning för teamet {team}.
+325|Teamet {team}
+326|Fern – showback och ägarskap per team.
+327|Om {label}
+328|Ordlista och kortkommandon
+329|Så beräknas det · {name}
+330|Inga termer i ordlistan matchar sökningen.
+331|Sök i ordlistan
+332|Sök termer…
+333|Företagets molnbudget beräknas överskridas med {figure} den här månaden.
+334|Budgeten för {scope} beräknas överskridas med {figure} den här månaden.
+335|Om du flyttar {workload} till {region} kan du undvika {figure} under den valda perioden.
+336|{name} står för den största kostnadsförändringen, ned {figure} jämfört med föregående period.
+337|{name} står för den största kostnadsförändringen, upp {figure} jämfört med föregående period.
+338|{title} är den största öppna möjligheten, värd {figure} per månad.
+339|PLURAL {"one": "{figure} kritiskt säkerhetsfynd kräver åtgärd.", "other": "{figure} kritiska säkerhetsfynd kräver åtgärd."}
+340|Avvikelsedetektering · kostnadsprognos
+341|snitt gCO₂/kWh
+342|Koldioxidavtryck · GreenOps
+343|Koldioxidintensitet per region
+344|Topp på +{change} % i {title}
+345|Molntopologi
+346|Noder i molntopologin
+347|CO₂e under perioden (uppsk.)
+348|Daglig kostnad mot 90 % konfidensintervall
+349|Daglig kostnad mot prognos
+350|Dra för att rotera vyn
+351|frisk
+352|Inga aktiva avvikelser
+353|Överdimensionerad
+354|Regioner, VPC:er och kluster · förenklad 2D-karta
+355|Alla tillgängliga integrationer är redan anslutna.
+356|Alla integrationer är simulerade. Inga nätverksanrop görs och inga inloggningsuppgifter sparas.
+357|Bläddra bland integrationer
+358|Molnkonton och verktyg som är anslutna till den här demoarbetsytan, med konfigurationen nära till hands.
+359|Konfigurera
+360|Anslut
+361|Anslutna integrationer
+362|Endast formatkontroll – det här är en identifierare, ingen hemlighet.
+363|ARN för IAM-roll
+364|Senaste synk {date}
+365|{name} ansluten (demo)
+366|PLURAL {"one": "{count} behöver åtgärdas", "other": "{count} behöver åtgärdas"}
+367|Aldrig synkad
+368|Inga integrationer tillgängliga.
+369|Inga integrationer har anslutits i den här arbetsytan.
+370|Projekt-ID
+371|Läsbehörigheter som krävs
+372|Förinlagda demokörningar.
+373|ID för tjänstens huvudnamn (program)
+374|Simulerat. Fern behöver bara läsbehörighet. Klistra aldrig in hemligheter eller nycklar här.
+375|Testa anslutningen
+376|Visa anslutna
+377|Vi kunde inte läsa in integrationerna.
+378|Accepterad risk
+379|aktiva avvikelser
+380|Aktiva användare
+381|Aktiva användare (30 d)
+382|Utfall
+383|Ange en kort anledning (minst 3 tecken).
+384|Lägg till minst en mottagare.
+385|Alla ansvariga
+386|Alla leverantörer
+387|Alla allvarlighetsgrader
+388|All kostnad
+389|Avvikelsepoäng
+390|Arkiverad
+391|Yta
+392|Filter för ansvarig
+393|tilldelning borttagen
+394|Intervall
+395|Intervall högt
+396|Intervall lågt
+397|Bara baslinjen
+398|Blockerad
+399|Båda detektorerna
+400|Kvar av budget
+401|Kandidat
+402|Förändring
+403|Konfidens
+404|Anslut moln
+405|Kostnad
+406|Kostnad per aktiv session
+407|Kostnad per driftsättning
+408|Valuta
+409|Aktuell
+410|Dagligen
+411|Daglig förbrukning
+412|Daglig trend
+413|Mörkt
+414|Datum
+415|Dag
+416|Demonyckel skapad
+417|Upptäckt
+418|Upptäckt av
+419|Inaktiverad
+420|Ring · tjänst
+421|Drift
+422|Redaktör
+423|Effektivitet
+424|Ange en giltig e-postadress.
+425|Ange en giltig e-postadress.
+426|Fel
+427|Uppsk. påverkan
+428|Uppsk. månatlig påverkan
+429|Förväntat
+430|Förväntat intervall
+431|Förväntat högt
+432|Förväntat lågt
+433|Förväntat intervall
+434|Utgången
+435|Misslyckad
+436|Underkänd
+437|Falskt larm
+438|Grindresultat och orsak
+439|gCO₂/kWh
+440|Ge nyckeln ett namn.
+441|Hälsa
+442|Heuristisk konfidens
+443|Hög
+444|Outnyttjade databaser
+445|Outnyttjade db · Överdimensionerat
+446|Outnyttjad lagring
+447|Ignorerad
+448|Utreds
+449|Bjud in kollega
+450|Nyckel återkallad
+451|Senaste 30 dagarna
+452|Snitt senaste 7 dagarna
+453|Senaste 7 dagarna
+454|Ljust
+455|Linje
+456|Låg
+457|Mappning borttagen
+458|Medel
+459|Medlem
+460|Minne %
+461|Bara modellen
+462|Månad
+463|Hittills denna månad
+464|Åtagande per månad
+465|Månadskostnad
+466|Kvalificerat per månad
+467|Månatligt slöseri
+468|Rörelser minskade (demo, bara den här sessionen)
+469|Rörelser återställda (demo, bara den här sessionen)
+470|100 − 25 per aktiv avvikelse, lägst noll.
+471|100 vid högst 90 % av företagets månadsbudget; faller linjärt till noll vid 130 %, baserat på prognosen för månadsslut.
+472|100 − (outnyttjade resurser ÷ vald kostnad) × 500; 20 % slöseri ger noll.
+473|14-dagarsprognos
+474|Kostnadsprognos 14 dagar
+475|Naiv baslinje
+476|Namnet måste ha minst 2 tecken
+477|Namespace
+478|Ny
+479|ingen ansvarig
+480|Nod
+481|inga öppna
+482|Inte ansluten
+483|öppna fynd
+484|öppna rekommendationer
+485|Överdimensionerad beräkning (CPU < 25 %)
+486|Ägare
+487|Sidor
+488|Parametrar
+489|Godkänd
+490|Godkänd
+491|Per aktiv session
+492|Per API-anrop
+493|Per driftsättning
+494|Fästa
+495|Pod
+496|Podhälsa
+497|Friska pods
+498|Väntande pods
+499|Precision
+500|Föregående
+501|Föregående period (totalt)
+502|Produktionsdemo
+503|Filter för leverantör
+504|Kvartal
+505|Betyg
+506|Recall
+507|Senaste
+508|Rekommendation
+509|Reserverat / sparplaner
+510|Löst
+511|Resurs-ID
+512|Omstarter
+513|Se tips
+514|Körs
+515|Sparat (demo, bara den här sessionen)
+516|Scenario
+517|Schemaläggning
+518|Filter för allvarlighetsgrad
+519|Andel
+520|Uppskjuten
+521|Kostnad
+522|Staplat
+523|Staplat · region
+524|Starttid
+525|Filter för status
+526|Stoppad
+527|Lagringsnivåer
+528|Lyckad
+529|Föreslagen åtgärd
+530|Flikar
+531|Tagg (app)
+532|Taggnyckel och värde krävs.
+533|Analysen misslyckades.
+534|Den befintliga viktade säkerhetspoängen.
+535|Det här kortet
+536|Personen är redan medlem.
+537|Tidszon
+538|Titel
+539|Största topp
+540|Träningsdatum · Demo
+541|Trädkarta · team
+542|Utlösare
+543|Typ
+544|Oanvända volymer och IP-adresser
+545|Version
+546|Läsare
+547|Mot föregående period
+548|Varning
+549|Vi kunde inte skapa rapporten. Försök igen.
+550|Vikt
+551|Fönster
+552|Arbetsytans namn
+553|Engelska
+554|Översätter gränssnittet. Siffror, datum och exporter är oförändrade. Sparas i sidans länk.
+555|Språk
+556|Svenska
+557|Byt språk
+558|Byt språk till {language}
+559|En förutsägelse inom ±1 dag från en injektion i samma tjänst räknas som en träff. Varje förutsägelse och injektion kan matchas en gång; dubbla larm är falska positiva. Precision = träffar / förutsägelser; recall = träffar / injektioner; F1 är deras harmoniska medelvärde. Bara dag 90–364 poängsätts. Måtten beskriver syntetisk data, inte verklig träffsäkerhet.
+560|{action} aktiv för den här sessionen · Demo
+561|Aktivera {version} som produktionsversion i demon?
+562|Utfall · mörk linje; förväntat · streckad salviagrön linje; skuggat område · förväntat intervall. Markörernas färger motsvarar jämförelsen ovan.
+563|{algorithm}. Fönster {windowDays} dagar; alfa {alpha}; känslighet k {value}.
+564|Avvikelse {day}
+565|Baslinje: precision {pct} · recall {pct2} · F1 {pct3}
+566|Baslinje: |z| > 3 över de föregående 14 dagarna. Demomodell: veckodagsjusterad median + exponentiellt viktad nivå, med intervallet ±k × 1,4826 MAD. Produktionsversionen i demon styr fönster, alfa och k. Poängen är standardiserat avstånd ×10 (0–100); konfidensen är avståndet utanför intervallet / (avstånd + spridning) ×100, inte uppmätt träffsäkerhet.
+567|Beräknad syntetisk utvärdering: {series} tjänster × {days} dagar, {injectedAnomalies} injicerade avvikelser. ”Produktion” betyder aktiv demokonfiguration, inte en driftsatt modell. Datumen är förinlagda, illustrativa träningsdatum.
+568|Daglig modelldetektering
+569|Daglig tjänstekostnad
+570|Data och utvärdering
+571|Datadrift · Demotelemetri
+572|{day} · Demomodell {modelVersion}
+573|Demomodell
+574|Demomodellens MAPE
+575|Demomodell · {modelVersion}
+576|Demomodell {modelVersion} · prognosen börjar när den valda perioden är slut.
+577|Demomodell · ingen riktig träning eller driftsättning
+578|Register över demomodeller
+579|Demomodellen återställd för den här sessionen
+580|Historik över demokörningar
+581|Demo – bara den här sessionen. Detektering, prognos och pipelinens grindjämförelser uppdateras tillsammans. Inget tränas, paketeras eller driftsätts.
+582|Jämförelse av detektorer
+583|Utvärderingens gränser
+584|Utforska dagliga kostnadsavvikelser och kortsiktiga kostnadsprognoser; stöd för mänsklig granskning, aldrig automatisk åtgärd.
+585|Filtrerad kostnadshistorik från huvuddatan för detektering och prognos. Registrets mått använder förinlagda syntetiska serier på 365 dagar med kända injicerade avvikelser; en-till-en-matchning inom ±1 dag.
+586|Flaggade avvikelser · {count}
+587|Grind: kandidatens F1 ≥ produktionens F1 − 0,02 OCH recall ≥ 70 %. Körtider och utlösare är förinlagd simulering.
+588|Backtest på 14 undanhållna dagar
+589|Så beräknas detekteringen
+590|I demoläget körs deterministisk TypeScript i webbläsaren. Endast syntetisk utvärdering. ML.NET och produktionspipelinen är planerade; ingen riktig träning eller driftsättning sker här.
+591|Granska {provider} {service} {day}
+592|Kända begränsningar
+593|De 14 senaste observationerna undanhålls före anpassningen. MAPE är medelvärdet av det absoluta procentuella felet för positiva faktiska kostnader. Prognos = EW-nivå + veckodagsjustering; intervallbredd = k × spridning × √(1 + horisont / 7). Inga källsummor ersätts.
+594|Största standardiserade medelvärdesskillnad per tjänst · tröskel {threshold}. Jämför det föregående träningsfönstret med de senaste 14 dagarna; utvärderat vid den valda periodens slut.
+595|Metod
+596|Modellkort · {version}
+597|Dagliga kostnader flaggade av modellen
+598|Modellflaggor per dag · senaste 30 dagarna
+599|Naiva baslinjens MAPE
+600|Ingen kostnadshistorik matchar filtren.
+601|Inga dagliga kostnader passerar någon av detektorernas trösklar under perioden.
+602|{notes} Konfidensintervall och avvikelsekonfidens är heuristik. Ingen hantering av helgdagar, ingen kalibrerad osäkerhet, extern träning eller driftsatt artefakt och inga påståenden om träffsäkerhet på verklig data.
+603|p95 inferenslatens (ms) · Demotelemetri
+604|Drift per tjänst
+605|Planerad pipeline
+606|Befordra till produktion · Demo
+607|Syfte och avsedd användning
+608|Omträning rekommenderas · endast planerat arbetsflöde
+609|Återställ · Demo
+610|Återställa demomodellen?
+611|Salviagrön · demoprognos; streckad skiffer · naiv baslinje. Intervallet är heuristiskt, inget kalibrerat statistiskt konfidensintervall.
+612|Visa alla {count} rader
+613|Den här vyn beskriver den planerade MLOps-pipelinen. Träning, utvärdering, versionering, paketering och driftsättning är tänkta att köras i GitHub Actions och C#-backenden. Inget tränas eller driftsätts här.
+614|{trainingWindowDays} dagar
+615|Vi kunde inte läsa in modelldetekteringen.
+616|Vi kunde inte läsa in demoprognosen.
+617|Vi kunde inte läsa in demopipelinen.
+618|Vi kunde inte läsa in modellregistret.
+619|Veckodagsjusterad kostnadsdetektering, skild från det befintliga regelbaserade nyckeltalet Aktiva avvikelser.
+620|Ringdiagram över kostnadsfördelning
+621|Admin
+622|Analysera
+623|Avvikelser, budgetar, säkerhet och besparingar
+624|Budgetar, trösklar och avvikelselarm
+625|Klusterhälsa, nyttjande och händelser i realtid
+626|Demo av detektering, prognoser, modellregister och planerad MLOps
+627|Uppskattat koldioxidavtryck per region
+628|Alla molnresurser med kostnad och status
+629|Fynd och efterlevnadsläge
+630|Skapa och schemalägg kostnadsrapporter
+631|Styra
+632|Optimera
+633|Sparplaner, reservationer och täckning
+634|Dela upp kostnaden per tjänst, region och leverantör
+635|Kostnad, prognos, besparingar och avvikelser i en blick
+636|Showback, resurser och budgetar per team
+637|Byt valuta till {value}
+638|Det gick inte att exportera rapporten. Försök igen.
+639|CSV exporterad för de aktiva filtren
+640|Esc Stäng
+641|Hitta sidor, flikar, resurser och åtgärder.
+642|↑ ↓ Navigera
+643|Inget matchar sökningen i de valda filtren.
+644|↵ Öppna
+645|Senaste sökningar
+646|Kör fullständig skanning
+647|Sök i Fern
+648|Sök sidor, resurser, termer eller åtgärder…
+649|Växla Minska rörelser
+650|Alla typer
+651|Markera alla som lästa
+652|Markera {title} som läst
+653|Inga aviseringar gäller de valda resurserna.
+654|Inga aviseringar matchar den här typen och lässtatusen.
+655|Aviseringstyp
+656|Visa alla aviseringar
+657|Olästa uppdateringar från de aktiva filtren. Lässtatus gäller bara den här sessionen.
+658|Vi kunde inte läsa in aviseringarna.
+659|Anslut ett molnkonto
+660|Stäng checklistan
+661|· {doneCount} av {count} klara
+662|Kom igång med Fern
+663|Kom igång
+664|Bjud in en kollega
+665|Gå igenom rekommendationer
+666|Sätt en budget
+667|Alla resultat är uppskattningar.
+668|Antaganden
+669|Baslinje
+670|Baslinje = total kostnad för de valda {days} dagarna
+671|Före och efter
+672|Budget och prognos
+673|). Koldioxid använder
+674|Kluster
+675|{provider} {service} i {region}, med {nodes} noder och klusterhälsa härledd från resurserna.
+676|Klustermått
+677| (≈ {co2Reduction} t CO₂e mindre)
+678|Kostnad per namespace
+679|Standard {amount} = 105 % av förra kvartalets kostnad ({amount2}) ÷ 3. Prognosen följer samma regel som Översikt.
+680|Varje ruta är en pod. Håll muspekaren över för detaljer, klicka för att öppna.
+681|Effektivitet = snitt(CPU {cpuAvg} %, minne {memAvg} %) × namespace-faktor; under 30 % är överdimensionerat
+682|Effektiv
+683|{count} misslyckade eller väntande
+684|Fasta namespace-vikter; summerar till klustrets kostnad
+685|gCO₂/kWh, samma som Hållbarhet
+686|Flytta {migrateFrom} → {migrateTo}
+687|Reglage för månadsbudget
+688|Ringskala 0–100 %
+689|{name} · månadskostnad
+690|{name} · namespace {namespace}
+691|{name} · {status} · {restarts} omstarter
+692|{name}, {status}, {restarts} omstarter
+693|Inga Kubernetes-kluster matchar de aktuella filtren.
+694|av budgeten
+695|Överdimensionerat
+696|{period} · dag {dayOfMonth} av {monthDays}
+697|Podstatus
+698|{healthy}/{total} pods friska
+699|Prognos
+700|Prognos för månadsslut
+701|Prognos, % av budget
+702|Prognostiserad andel av budgeten
+703|Regionflytt:
+704|Reserverade instanser: kostnad för beräkning + Kubernetes ({amount}) × reglage × {value} % rabatt.
+705|Storleksanpassa överdimensionerade och outnyttjade resurser
+706|Storleksanpassning: summan av rekommendationernas besparing per resurs ({amount} för perioden) × reglage.
+707|Besparingar
+708|Flytta beräkning till reserverade instanser
+709|) × reglage × (1 − kvoten mellan kostnadsindex
+710|kostnad (
+711|Kostnad hittills
+712|Scenariosimulator: tänk om
+713|Klicka på en röd markör för att utreda · störst:
+714|Kostnadstrend per leverantör
+715|Daglig kostnad per leverantör med prognos
+716|PLURAL {"one": "Daglig kostnad, streckad prognos med 95 %-intervall · {count} avvikelsemarkör", "other": "Daglig kostnad, streckad prognos med 95 %-intervall · {count} avvikelsemarkörer"}
+717|Minskningar
+718|Outnyttjade resurser · {idleCount} st
+719|Ökningar
+720|Nyckeltal
+721|Största förändringar mot föregående period
+722|Inga under perioden
+723|Föregående period: {value}
+724|Största förändringar
+725|Total molnkostnad
+726|Din valda molnkostnad i en vy, med trender och åtgärder som behöver uppmärksamhet nedanför.
+727|Alla
+728|API-nycklar
+729|Utseende
+730|Tillgängliga
+731|Koldioxid
+732|Efterlevnad
+733|Anslutna
+734|Täckning
+735|Detektering
+736|Klara och ignorerade
+737|Prognos och simulator
+738|Grönare regioner
+739|Historik
+740|Outnyttjat och slöseri
+741|Infrastruktur
+742|Lista
+743|Liveaktivitet
+744|Karta
+745|Modeller
+746|Pipeline
+747|Regioner
+748|Scheman
+749|Poäng
+750|Sammanfattning
+751|Teammedlemmar
+752|Arbetsyta
+753|Kräver rollen {role}
+754|{ago} min sedan
+755|Larmnamn
+756|Larmet ”{name}” satt till {threshold} %
+757|Alla miljöer
+758|Alla öppna åtgärder
+759|Avvikelse:

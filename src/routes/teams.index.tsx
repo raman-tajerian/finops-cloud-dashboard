@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/i18n/head";
 import { t } from "@/lib/i18n";
 import { createFileRoute } from "@tanstack/react-router";
 import { GlobalFilters } from "@/components/finops/GlobalFilters";
@@ -6,7 +7,7 @@ import { TeamsWorkspace } from "@/components/finops/Teams";
 import { PAGE_TABS, PageTabs, TabContent, usePageTab } from "@/components/finops/PageTabs";
 
 export const Route = createFileRoute("/teams/")({
-  head: () => ({ meta: [{ title: "Teams · Fern" }, { name: "description", content: "Fern — Team showback and ownership." }, { property: "og:title", content: "Teams · Fern" }, { property: "og:description", content: "Fern — Team showback and ownership." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: ({ match }) => pageHead(match.search, "common.teams", "head.teams.description", "summary"),
   component: WorkspacePage,
 });
 function WorkspacePage() {

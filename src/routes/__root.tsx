@@ -21,6 +21,9 @@ import { reducedMotionMode } from "../lib/motion";
 import { useSession } from "../lib/session-store";
 import { zodValidator } from "@tanstack/zod-adapter";
 import { defaultFilters, filterSearchSchema } from "../lib/filters";
+import { loadLanguage, normalizeLang } from "../lib/i18n";
+import { rootDescription } from "../lib/i18n/head";
+import { LanguageSync, useLanguage, useUrlLanguage } from "../lib/i18n/react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -74,16 +77,18 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   validateSearch: zodValidator(filterSearchSchema),
-  search: { middlewares: [retainSearchParams(["range", "providers", "env", "team", "cur"]), stripSearchParams({ ...defaultFilters, cur: "USD" })] },
-  head: () => ({
+  search: { middlewares: [retainSearchParams(["range", "providers", "env", "team", "cur", "lang"]), stripSearchParams({ ...defaultFilters, cur: "USD", lang: "en" })] },
+  // Loads the Swedish dictionary before head() and the first render need it.
+  beforeLoad: ({ search }) => loadLanguage(normalizeLang(search.lang)),
+  head: ({ match }) => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Fern" },
-      { name: "description", content: "Multi-cloud cost and sustainability dashboard" },
+      { name: "description", content: rootDescription(match.search) },
       { name: "author", content: "Raman Tajerian" },
       { property: "og:title", content: "Fern" },
-      { property: "og:description", content: "Multi-cloud cost and sustainability dashboard" },
+      { property: "og:description", content: rootDescription(match.search) },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -103,8 +108,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const lang = useUrlLanguage();
   return (
-    <html lang="en">
+    <html lang={lang}>
       <head>
         {/* Dev bundles can evaluate shared chunks before their refresh preamble. */}
         {import.meta.env.DEV && <script dangerouslySetInnerHTML={{ __html: "window.$RefreshReg$ ||= () => {}; window.$RefreshSig$ ||= () => type => type;" }} />}
@@ -122,6 +128,8 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const reduceMotion = useSession((s) => s.settings.reduceMotion);
   const theme = useSession((s) => s.settings.theme) ?? "light";
+  // Remount the app chrome when the language changes so every label re-reads the dictionary.
+  const { lang } = useLanguage();
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
@@ -133,7 +141,8 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <MotionConfig reducedMotion={reducedMotionMode(reduceMotion)}>
-        <Shell><PageTransition><Outlet /></PageTransition></Shell>
+        <LanguageSync />
+        <Shell key={lang}><PageTransition><Outlet /></PageTransition></Shell>
         <Toaster theme={theme} />
       </MotionConfig>
     </QueryClientProvider>

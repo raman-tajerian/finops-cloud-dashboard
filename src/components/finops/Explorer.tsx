@@ -1,4 +1,4 @@
-import { t } from "@/lib/i18n";
+import { t, withLanguage } from "@/lib/i18n";
 import { useMemo, useState, type ReactNode } from "react";
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { ArrowDown, ArrowUp, Bookmark, Download, FileJson, FileSpreadsheet, Trash2 } from "lucide-react";
@@ -38,7 +38,7 @@ function download(name: string, body: string, type: string) {
 }
 export function toCsv(rows: ExploreRow[], group: GroupBy) {
   const esc = (v: string) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
-  return [[groupLabels[group], "current_usd", "previous_usd", "change_pct", "share_pct"].join(","), ...rows.map((r) => [esc(r.name), r.current.toFixed(2), r.previous.toFixed(2), r.changePct.toFixed(2), r.share.toFixed(2)].join(","))].join("\n");
+  return [[withLanguage("en", () => groupLabels[group]), "current_usd", "previous_usd", "change_pct", "share_pct"].join(","), ...rows.map((r) => [esc(r.name), r.current.toFixed(2), r.previous.toFixed(2), r.changePct.toFixed(2), r.share.toFixed(2)].join(","))].join("\n");
 }
 
 function useExploreData(group: GroupBy) {

@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/i18n/head";
 import { t } from "@/lib/i18n";
 import { createFileRoute, stripSearchParams, useNavigate, type SearchSchemaInput } from "@tanstack/react-router";
 import { fallback } from "@tanstack/zod-adapter";
@@ -32,16 +33,7 @@ function decodeViews(raw: string): SavedView[] {
 export const Route = createFileRoute("/cost-explorer")({
   validateSearch: (search: Partial<z.infer<typeof schema>> & SearchSchemaInput) => schema.parse(search),
   search: { middlewares: [stripSearchParams(defaults)] },
-  head: () => ({
-    meta: [
-      { title: "Cost Explorer · Fern" },
-      { name: "description", content: "Group spend by service, provider, region, team, environment or tag and compare with the previous period." },
-      { property: "og:title", content: "Cost Explorer · Fern" },
-      { property: "og:description", content: "Group spend by service, provider, region, team, environment or tag and compare with the previous period." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: ({ match }) => pageHead(match.search, "common.costExplorer", "head.costexplorer.description", "summary"),
   component: CostExplorerPage,
 });
 

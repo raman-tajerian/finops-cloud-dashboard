@@ -1,4 +1,5 @@
-import { t } from "@/lib/i18n";
+import { LanguageSwitcher } from "@/lib/i18n/react";
+import { t, tLabel } from "@/lib/i18n";
 import { useState } from "react";
 import { Copy, Moon, Pencil, Plus, Sun, Trash2, Users } from "lucide-react";
 import { toast } from "sonner";
@@ -51,7 +52,7 @@ export function SettingsWorkspace({ tab, dialog, onTab, onDialog }: { tab: strin
   const profileCompleteness = Math.round((profileFields.filter((v) => v.trim()).length / Math.max(1, profileFields.length)) * 100);
   return (
     <div className="space-y-4">
-      <PageTabs tabs={SETTINGS_TABS.map(([id, label]) => ({ id, label }))} value={tab} onChange={onTab} ariaLabel={t("settings.settingsSections")} />
+      <PageTabs tabs={SETTINGS_TABS.map(([id, label]) => ({ id, label: tLabel(label) }))} value={tab} onChange={onTab} ariaLabel={t("settings.settingsSections")} />
       <p className="flex items-center gap-2 text-xs text-muted-foreground"><Demo />{" "}{t("settings.changesAreKeptForThis")}</p>
       <TabContent tab={tab}>
       {tab === "profile" && <div className="space-y-8"><PageHero label={t("settings.profileCompleteness")} value={<AnimatedNumber value={profileCompleteness} format={(n) => `${Math.round(n)}%`} />} change={t("settings.countWorkspaceMembers", { count: d.members.length })} description={t("settings.yourPersonalDetailsAndWorkspace")} /><FormCard fields={[["name", t("common.name")], ["email", t("settings.email")], ["title", t("label.title")]]} value={d.profile} validate={(v) => (isEmail(v["email"] ?? "") ? null : { email: t("label.enterAValidEmail") })} onSave={(v) => save({ profile: v as SettingsDto["profile"] })} /></div>}
@@ -67,13 +68,14 @@ export function SettingsWorkspace({ tab, dialog, onTab, onDialog }: { tab: strin
       {tab === "keys" && <Keys d={d} open={dialog === "create-key"} onOpen={(o) => onDialog(o ? "create-key" : "")} save={gate("apikeys.manage")} />}
       {tab === "appearance" && (<div className="space-y-6">
         <div className="organic-card space-y-4 p-7"><Label>{t("settings.theme")}</Label>
-          <div className="flex gap-2">{(["light", "dark"] as const).map((v) => <Button key={v} variant={ss.theme === v ? "default" : "secondary"} aria-pressed={ss.theme === v} className="capitalize" onClick={() => save({ theme: v }, `${v === "dark" ? "Dark" : "Light"} theme enabled (demo, this session only)`)}>{v === "light" ? <Sun /> : <Moon />}{v}</Button>)}</div>
+          <div className="flex gap-2">{(["light", "dark"] as const).map((v) => <Button key={v} variant={ss.theme === v ? "default" : "secondary"} aria-pressed={ss.theme === v} className="capitalize" onClick={() => save({ theme: v }, t("settings.themeEnabled", { theme: tLabel(v === "dark" ? "Dark" : "Light") }))}>{v === "light" ? <Sun /> : <Moon />}{tLabel(v === "dark" ? "Dark" : "Light")}</Button>)}</div>
           <p className="text-xs text-muted-foreground">{t("settings.lightIsTheDefaultYour")}</p>
         </div>
         <div className="organic-card space-y-4 p-7"><Label>{t("settings.tableDensity")}</Label>
           <div className="flex gap-2">{(["comfortable", "compact"] as const).map((v) => <Button key={v} variant={ss.density === v ? "default" : "secondary"} aria-pressed={ss.density === v} className="capitalize" onClick={() => save({ density: v })}>{v}</Button>)}</div>
           <p className="text-xs text-muted-foreground">{t("settings.appliesToEveryDataTable")}</p>
         </div>
+        <div className="organic-card space-y-4 p-7"><Label>{t("language.label")}</Label><div><LanguageSwitcher /></div><p className="text-xs text-muted-foreground">{t("language.help")}</p></div>
         <div className="organic-card space-y-4 p-7"><Label>{t("settings.displayCurrency")}</Label>
           <div className="flex gap-2">{CURRENCIES.map((c) => <CurrencyButton key={c} c={c} />)}</div>
           <p className="text-xs text-muted-foreground">{t("settings.demoRatesAllFiguresAre")}</p>
@@ -109,7 +111,7 @@ function Members({ d, open, onOpen, save }: { d: SettingsDto; open: boolean; onO
   const invite = () => {
     if (!isEmail(email)) return setErr(t("label.enterAValidEmailAddress"));
     if (d.members.some((m) => m.email === email.trim())) return setErr(t("label.thisPersonIsAlreadyA"));
-    if (!save({ members: [...d.members, { id: `m-${d.members.length + 1}`, name: email.split("@")[0] ?? email, email: email.trim(), role, lastActive: "Invited" }] }, `Invite recorded for ${email} (demo, not sent)`)) return;
+    if (!save({ members: [...d.members, { id: `m-${d.members.length + 1}`, name: email.split("@")[0] ?? email, email: email.trim(), role, lastActive: "Invited" }] }, t("settings.inviteRecorded", { email }))) return;
     setEmail(""); setErr(null); onOpen(false);
   };
   return (
@@ -119,7 +121,7 @@ function Members({ d, open, onOpen, save }: { d: SettingsDto; open: boolean; onO
         <div className="organic-card overflow-x-auto"><table className="density-table w-full min-w-[560px] text-sm">
           <thead className="text-left text-xs text-muted-foreground"><tr><th className="px-4 py-2 font-medium">{t("common.name")}</th><th className="px-4 py-2 font-medium">{t("settings.email")}</th><th className="px-4 py-2 font-medium">{t("settings.role")}</th><th className="px-4 py-2 font-medium">{t("settings.lastActive")}</th></tr></thead>
           <tbody>{d.members.map((m) => <tr key={m.id} className="border-t border-border"><td className="px-4 py-2 font-medium">{m.name}</td><td className="px-4 py-2">{m.email}</td>
-            <td className="px-4 py-2"><Gated action="role.change"><Select value={m.role} onValueChange={(r) => { if (changeMemberRole(m, r, d.members.map((x) => x.id === m.id ? { ...x, role: r as MemberRole } : x))) toast.success(t("settings.nameIsNowValueDemo", { name: m.name, value: r })); else if (!can("role.change")) toast.error(t("common.deniedmessageDemoRole", { deniedMessage: deniedMessage("role.change") })); }}><SelectTrigger className="h-9 w-28" aria-label={t("settings.roleForName", { name: m.name })}><SelectValue /></SelectTrigger><SelectContent>{ROLES.map((r) => <SelectItem key={r} value={r}>{r}</SelectItem>)}</SelectContent></Select></Gated></td>
+            <td className="px-4 py-2"><Gated action="role.change"><Select value={m.role} onValueChange={(r) => { if (changeMemberRole(m, r, d.members.map((x) => x.id === m.id ? { ...x, role: r as MemberRole } : x))) toast.success(t("settings.nameIsNowValueDemo", { name: m.name, value: r })); else if (!can("role.change")) toast.error(t("common.deniedmessageDemoRole", { deniedMessage: deniedMessage("role.change") })); }}><SelectTrigger className="h-9 w-28" aria-label={t("settings.roleForName", { name: m.name })}><SelectValue /></SelectTrigger><SelectContent>{ROLES.map((r) => <SelectItem key={r} value={r}>{tLabel(r)}</SelectItem>)}</SelectContent></Select></Gated></td>
             <td className="px-4 py-2">{m.lastActive === "Invited" ? t("settings.invited") : fmtDemoDate(m.lastActive)}</td></tr>)}</tbody></table></div>
       )}
       <Dialog open={open} onOpenChange={onOpen}>
@@ -127,7 +129,7 @@ function Members({ d, open, onOpen, save }: { d: SettingsDto; open: boolean; onO
           <DialogHeader><DialogTitle>{t("settings.inviteMember")}</DialogTitle><DialogDescription>{t("settings.demoNoInvitationEmailIs")}</DialogDescription></DialogHeader>
           <div className="grid gap-4">
             <div className="grid gap-1.5"><Label htmlFor="inv-email">{t("settings.email")}</Label><Input id="inv-email" type="email" value={email} aria-invalid={!!err} onChange={(e) => { setEmail(e.target.value); setErr(null); }} />{err && <p className="text-xs text-destructive">{err}</p>}</div>
-            <div className="grid gap-1.5"><Label>{t("settings.role")}</Label><Select value={role} onValueChange={(r) => setRole(r as MemberRole)}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent>{ROLES.map((r) => <SelectItem key={r} value={r}>{r}</SelectItem>)}</SelectContent></Select></div>
+            <div className="grid gap-1.5"><Label>{t("settings.role")}</Label><Select value={role} onValueChange={(r) => setRole(r as MemberRole)}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent>{ROLES.map((r) => <SelectItem key={r} value={r}>{tLabel(r)}</SelectItem>)}</SelectContent></Select></div>
           </div>
           <DialogFooter><Button variant="secondary" onClick={() => onOpen(false)}>{t("common.cancel")}</Button><Button onClick={invite}>{t("settings.sendInvite")}</Button></DialogFooter>
         </DialogContent>

@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/i18n/head";
 import { t } from "@/lib/i18n";
 import { createFileRoute } from "@tanstack/react-router";
 import { FjordLogo, HeroShapes } from "@/components/brand";
@@ -17,16 +18,7 @@ import { DailyBriefingCard, FernScoreCard } from "@/components/finops/Briefing";
 import { PAGE_TABS, PageTabs, TabContent, usePageTab } from "@/components/finops/PageTabs";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Overview · Fern" },
-      { name: "description", content: "Multi-cloud cost and sustainability dashboard" },
-      { property: "og:title", content: "Overview · Fern" },
-      { property: "og:description", content: "Multi-cloud cost and sustainability dashboard" },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: ({ match }) => pageHead(match.search, "common.overview", "head.overview.description", "summary_large_image"),
   component: Index,
 });
 

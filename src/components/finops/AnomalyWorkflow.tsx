@@ -1,4 +1,4 @@
-import { t } from "@/lib/i18n";
+import { t, tLabel } from "@/lib/i18n";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Area, CartesianGrid, ComposedChart, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
@@ -77,14 +77,14 @@ export function AnomalyInvestigation({ search, setSearch }: { search: AnomalySea
   const filtered = Object.entries(ANOMALY_SEARCH_DEFAULTS).some(([k, v]) => k !== "asort" && k !== "anomaly" && search[k as keyof AnomalySearch] !== v);
   const memberOf = (id: string) => (id === UNASSIGNED ? null : members.find((m) => m.id === id) ?? null);
   const openRow = (r: Row) => { opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null; setSearch({ anomaly: r.id }); };
-  const changeStatus = (r: Row, status: AnomalyStatus) => { if (!allowOrExplain("anomaly.status")) return; if (setAnomalyStatus(r, status)) { setAnnounce(`${r.title}: status changed to ${status}`); toast(t("anomalyWorkflow.statusSetToStatusDemo", { status })); } };
+  const changeStatus = (r: Row, status: AnomalyStatus) => { if (!allowOrExplain("anomaly.status")) return; if (setAnomalyStatus(r, status)) { setAnnounce(t("anomalyWorkflow.announceStatus", { title: r.title, status: tLabel(status) })); toast(t("anomalyWorkflow.statusSetToStatusDemo", { status })); } };
   const changeAssignee = (r: Row, id: string) => { if (!allowOrExplain("anomaly.assign")) return; const m = memberOf(id); if (assignAnomaly(r, m)) { setAnnounce(`${r.title}: ${m ? `assigned to ${m.name}` : t("label.assignmentRemoved")}`); toast(m ? t("anomalyWorkflow.assignedToNameDemo", { name: m.name }) : t("anomalyWorkflow.assignmentRemovedDemo")); } };
   const confirmBulk = () => {
     if (!pending) return;
     if (!allowOrExplain(pending.kind === "status" ? "anomaly.status" : "anomaly.assign")) { setPending(null); return; }
     const n = pending.kind === "status" ? bulkAnomalyStatus(picked, pending.value) : bulkAssignAnomalies(picked, memberOf(pending.value));
     const what = pending.kind === "status" ? `status ${pending.value}` : memberOf(pending.value) ? `assignee ${memberOf(pending.value)!.name}` : t("label.noAssignee");
-    setAnnounce(`${n} anomalies updated: ${what}`); toast.success(t("anomalyWorkflow.countOfCount2AnomaliesUpdated", { count: n, count2: picked.length, what }));
+    setAnnounce(t("anomalyWorkflow.announceBulk", { count: n, what })); toast.success(t("anomalyWorkflow.countOfCount2AnomaliesUpdated", { count: n, count2: picked.length, what }));
     setPending(null); setSelected([]);
   };
   const sortBy = (k: SortKey) => setSearch({ asort: `${k}-${key === k && dir === -1 ? "asc" : "desc"}` });
@@ -108,7 +108,7 @@ export function AnomalyInvestigation({ search, setSearch }: { search: AnomalySea
 
       <div className="mt-5 grid gap-2 sm:flex sm:flex-wrap">
         <Input value={text} onChange={(e) => setText(e.target.value)} maxLength={80} placeholder={t("anomalyWorkflow.searchAnomalies")} aria-label={t("anomalyWorkflow.searchAnomalies")} className="h-10 rounded-xl sm:w-56" />
-        {filterSelect(t("label.statusFilter"), search.astatus, (v) => setSearch({ astatus: v }), [["All", t("resourcesTable.allStatuses")], ...ANOMALY_STATUSES.map((s): [string, string] => [s, s])])}
+        {filterSelect(t("label.statusFilter"), search.astatus, (v) => setSearch({ astatus: v }), [["All", t("resourcesTable.allStatuses")], ...ANOMALY_STATUSES.map((s): [string, string] => [s, tLabel(s)])])}
         {filterSelect(t("label.severityFilter"), search.asev, (v) => setSearch({ asev: v }), [["All", t("label.allSeverities")], ["High", t("label.high")], ["Medium", t("label.medium")], ["Low", t("label.low")]])}
         {filterSelect(t("label.assigneeFilter"), search.aowner, (v) => setSearch({ aowner: v }), [["All", t("label.allAssignees")], [UNASSIGNED, t("anomalyWorkflow.unassigned")], ...members.map((m): [string, string] => [m.id, m.name])])}
         {filterSelect(t("label.providerFilter"), search.aprov, (v) => setSearch({ aprov: v }), [["All", t("label.allProviders")], ...allProviders.map((p): [string, string] => [p, p])])}
@@ -182,7 +182,7 @@ function AnomalyDrawer({ row, members, onClose, returnFocus, onStatus, onAssign,
   const [draft, setDraft] = useState("");
   const w = useSession((s) => (row ? s.anomalies[row.id] : undefined)) ?? DEFAULT_WORKFLOW;
   useEffect(() => setDraft(""), [row?.id]);
-  const addComment = () => { if (!row || !allowOrExplain("anomaly.comment")) return; if (commentAnomaly(row, draft)) { setDraft(""); announce(`Comment added to ${row.title}`); toast(t("anomalyWorkflow.commentAddedDemo")); } };
+  const addComment = () => { if (!row || !allowOrExplain("anomaly.comment")) return; if (commentAnomaly(row, draft)) { setDraft(""); announce(t("anomalyWorkflow.announceComment", { title: row.title })); toast(t("anomalyWorkflow.commentAddedDemo")); } };
   return (
     <Sheet open={!!row} onOpenChange={(o) => !o && onClose()}>
       <SheetContent className="flex w-full flex-col gap-0 overflow-hidden p-0 sm:max-w-lg" onCloseAutoFocus={(e) => { e.preventDefault(); returnFocus(); }}>

@@ -1,4 +1,4 @@
-import { t } from "@/lib/i18n";
+import { t, tLabel } from "@/lib/i18n";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { Bar, BarChart, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
@@ -180,14 +180,14 @@ function FindingsTable({ findings, search, setSearch }: { findings: SecurityFind
   const filterSelect = (label: string, value: string, onChange: (v: string) => void, options: string[]) => (
     <Select value={value} onValueChange={onChange}>
       <SelectTrigger className="h-9 w-full min-w-0 sm:w-36" aria-label={label}><SelectValue placeholder={label} /></SelectTrigger>
-      <SelectContent>{options.map((o) => <SelectItem key={o} value={o}>{o === "All" ? `${label}: all` : (RULE_LABELS[o] ?? o)}</SelectItem>)}</SelectContent>
+      <SelectContent>{options.map((o) => <SelectItem key={o} value={o}>{o === "All" ? t("security.filterAll", { label }) : (RULE_LABELS[o] ?? tLabel(o))}</SelectItem>)}</SelectContent>
     </Select>
   );
 
   return (
     <article className="organic-card p-7">
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <SectionHeading title={t("common.findings")} description={`${findings.length} findings for the active filters · ${[...counts].map(([s, n]) => `${n} ${s}`).join(" · ") || t("label.noneOpen")}`} />
+        <SectionHeading title={t("common.findings")} description={t("security.findingsSummary", { count: findings.length, breakdown: [...counts].map(([s, n]) => `${n} ${tLabel(s)}`).join(" · ") || t("label.noneOpen") })} />
         <div className="relative w-full sm:w-56">
           <Search className="pointer-events-none absolute left-2.5 top-2.5 size-4 text-muted-foreground" />
           <Input value={qInput} onChange={(e) => setQInput(e.target.value)} placeholder={t("security.searchFindings")} className="h-9 pl-8" aria-label={t("security.searchFindings2")} />

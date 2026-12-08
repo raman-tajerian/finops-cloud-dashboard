@@ -1,4 +1,4 @@
-import { t } from "@/lib/i18n";
+import { t, tLabel } from "@/lib/i18n";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AccentBand, BrandIntro, FjordAvatar, FjordLogo } from "@/components/brand";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
@@ -20,6 +20,7 @@ import { navigationCounts } from "@/lib/findability";
 import { CreateBudgetDialog } from "./BudgetsAlerts";
 import { PAGE_TABS } from "@/components/finops/PageTabs";
 import { useDashboard, useSecurity, useAlerts, useNotifications } from "@/lib/queries";
+import { LanguageSwitcher } from "@/lib/i18n/react";
 import { CURRENCIES, CurrencySync, useCurrency, useSetCurrency } from "@/lib/money";
 import { useTableDensity } from "@/lib/density";
 import { recordVisit, setSession, targetKey, togglePin, useSession, type NavTarget } from "@/lib/session-store";
@@ -119,7 +120,7 @@ export function Shell({ children }: { children: ReactNode }) {
         <Button variant="ghost" size="icon" className="absolute right-2 top-4 lg:hidden" onClick={() => setOpen(false)} aria-label={t("shell.closeMenu")}><X /></Button>
 
         <nav className="mt-4 flex-1 space-y-4 overflow-y-auto" aria-label={t("shell.main")}>
-          {!collapsed && ["Pinned", "Recent"].map((label) => { const targets = label === "Pinned" ? navigation.pinned : navigation.recent; return <section key={label} aria-label={label}><p className="px-3 pb-1 text-[11px] font-medium uppercase text-muted-foreground">{label}</p>{targets.map((target) => <div key={targetKey(target)} className="flex min-w-0 items-center"><div className="min-w-0 flex-1">{targetLink(target)}</div>{label === "Pinned" && <Button variant="ghost" size="icon" className="size-10 shrink-0" aria-label={t("shell.unpinLabel", { label: target.label })} onClick={() => pin(target)}><Pin className="size-3 text-primary" /></Button>}</div>)}{!targets.length && <Button variant="ghost" size="sm" className="h-10 w-full justify-start text-xs text-muted-foreground" onClick={() => pin(pageTarget)}>{t("shell.pinCurrentPage")}</Button>}</section>; })}
+          {!collapsed && ["Pinned", "Recent"].map((label) => { const targets = label === "Pinned" ? navigation.pinned : navigation.recent; return <section key={label} aria-label={tLabel(label)}><p className="px-3 pb-1 text-[11px] font-medium uppercase text-muted-foreground">{tLabel(label)}</p>{targets.map((target) => <div key={targetKey(target)} className="flex min-w-0 items-center"><div className="min-w-0 flex-1">{targetLink(target)}</div>{label === "Pinned" && <Button variant="ghost" size="icon" className="size-10 shrink-0" aria-label={t("shell.unpinLabel", { label: target.label })} onClick={() => pin(target)}><Pin className="size-3 text-primary" /></Button>}</div>)}{!targets.length && <Button variant="ghost" size="sm" className="h-10 w-full justify-start text-xs text-muted-foreground" onClick={() => pin(pageTarget)}>{t("shell.pinCurrentPage")}</Button>}</section>; })}
           {navGroups.map((g) => (
             <div key={g.label}>
               {!collapsed && <Button variant="ghost" className="h-10 w-full justify-between px-3 text-[11px] font-medium uppercase text-muted-foreground" aria-expanded={!navigation.collapsed[g.label]} onClick={() => setSession((s) => ({ ...s, navigation: { ...s.navigation, collapsed: { ...s.navigation.collapsed, [g.label]: !s.navigation.collapsed[g.label] } } }))}>{g.label}<ChevronDown className={`size-3 ${navigation.collapsed[g.label] ? "-rotate-90" : ""}`} /></Button>}
@@ -167,8 +168,11 @@ export function Shell({ children }: { children: ReactNode }) {
                 <DropdownMenuSeparator />
                 <DropdownMenuLabel>{t("shell.demoRoleThisSessionOnly")}</DropdownMenuLabel>
                 <DropdownMenuRadioGroup value={role} onValueChange={(r) => { if (setDemoRole(r as DemoRole)) toast(t("shell.demoRoleSetToValue", { value: r })); }}>
-                  {DEMO_ROLES.map((r) => <DropdownMenuRadioItem key={r} value={r}>{r}</DropdownMenuRadioItem>)}
+                  {DEMO_ROLES.map((r) => <DropdownMenuRadioItem key={r} value={r}>{tLabel(r)}</DropdownMenuRadioItem>)}
                 </DropdownMenuRadioGroup>
+                <DropdownMenuSeparator />
+                <DropdownMenuLabel>{t("language.label")}</DropdownMenuLabel>
+                <div className="px-2 pb-1.5"><LanguageSwitcher /></div>
                 <DropdownMenuSeparator />
                 <DropdownMenuLabel>{t("shell.currencyDemoRates")}</DropdownMenuLabel>
                 {CURRENCIES.map((c) => <DropdownMenuItem key={c} aria-pressed={currency === c} onSelect={() => setCurrency(c)}><span className={currency === c ? "font-semibold" : "text-muted-foreground"}>{c}</span>{currency === c && <span className="ml-auto text-primary">✓</span>}</DropdownMenuItem>)}

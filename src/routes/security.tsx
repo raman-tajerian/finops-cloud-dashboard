@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/i18n/head";
 import { t } from "@/lib/i18n";
 import { createFileRoute, stripSearchParams, useNavigate, type SearchSchemaInput } from "@tanstack/react-router";
 import { fallback } from "@tanstack/zod-adapter";
@@ -23,16 +24,7 @@ const schema = z.object({
 export const Route = createFileRoute("/security")({
   validateSearch: (search: Partial<z.infer<typeof schema>> & SearchSchemaInput) => schema.parse(search),
   search: { middlewares: [stripSearchParams(defaults)] },
-  head: () => ({
-    meta: [
-      { title: "Security & Compliance · Fern" },
-      { name: "description", content: "Fern — Multi-cloud cost and sustainability dashboard. Findings and compliance posture across clouds." },
-      { property: "og:title", content: "Security & Compliance · Fern" },
-      { property: "og:description", content: "Fern — Multi-cloud cost and sustainability dashboard. Findings and compliance posture across clouds." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: ({ match }) => pageHead(match.search, "common.securityCompliance", "head.security.description", "summary"),
   component: SecurityPage,
 });
 

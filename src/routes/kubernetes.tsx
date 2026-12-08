@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/i18n/head";
 import { t } from "@/lib/i18n";
 import { createFileRoute } from "@tanstack/react-router";
 import { KubernetesWorkspace } from "@/components/finops/Operations";
@@ -11,16 +12,7 @@ import { useState } from "react";
 import { DetailDrawer, type Detail } from "@/components/finops/Platform";
 
 export const Route = createFileRoute("/kubernetes")({
-  head: () => ({
-    meta: [
-      { title: "Kubernetes · Fern" },
-      { name: "description", content: "Cluster health, namespaces and pod status across EKS, AKS and GKE." },
-      { property: "og:title", content: "Kubernetes · Fern" },
-      { property: "og:description", content: "Cluster health, namespaces and pod status across EKS, AKS and GKE." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: ({ match }) => pageHead(match.search, "head.kubernetes.title", "head.kubernetes.description", "summary_large_image"),
   component: KubernetesPage,
 });
 

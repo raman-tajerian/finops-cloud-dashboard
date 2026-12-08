@@ -1,4 +1,4 @@
-import { t } from "@/lib/i18n";
+import { t, tLabel } from "@/lib/i18n";
 import { Link } from "@tanstack/react-router";
 import { Component, useRef, useState, type ReactNode } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -58,7 +58,7 @@ const tones: Record<Tone, { c: string; icon: LucideIcon }> = {
 };
 export function StatusBadge({ tone, children }: { tone: Tone; children: ReactNode }) {
   const { c, icon: I } = tones[tone];
-  return <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ${c}`}><I className="size-3" aria-hidden />{children}</span>;
+  return <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ${c}`}><I className="size-3" aria-hidden />{typeof children === "string" ? tLabel(children) : children}</span>;
 }
 
 export function EmptyState({ title, action, onAction }: { icon: LucideIcon; title: string; action: string; onAction: () => void }) {
@@ -144,7 +144,7 @@ export class CardBoundary extends Component<{ children: ReactNode; onReset?: () 
   override componentDidCatch(error: Error) { console.error(`[${this.props.label ?? "card"}]`, error); }
   reset = () => { this.props.onReset?.(); this.setState({ error: null }); };
   override render() {
-    if (this.state.error) return <ErrorState message={`${this.props.label ?? t("label.thisCard")} failed to render. Try again.`} onRetry={this.reset} />;
+    if (this.state.error) return <ErrorState message={t("states.cardFailed", { label: this.props.label ?? t("label.thisCard") })} onRetry={this.reset} />;
     return this.props.children;
   }
 }

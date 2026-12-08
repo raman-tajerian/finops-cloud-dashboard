@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/i18n/head";
 import { t } from "@/lib/i18n";
 import { createFileRoute, stripSearchParams, useNavigate, type SearchSchemaInput } from "@tanstack/react-router";
 import { fallback } from "@tanstack/zod-adapter";
@@ -25,16 +26,7 @@ const schema = z.object({
 export const Route = createFileRoute("/budgets")({
   validateSearch: (search: Partial<z.infer<typeof schema>> & SearchSchemaInput) => schema.parse(search),
   search: { middlewares: [stripSearchParams(ANOMALY_SEARCH_DEFAULTS)] },
-  head: () => ({
-    meta: [
-      { title: "Budgets & Alerts · Fern" },
-      { name: "description", content: "Budgets, alert rules, anomalies and spend forecasts." },
-      { property: "og:title", content: "Budgets & Alerts · Fern" },
-      { property: "og:description", content: "Budgets, alert rules, anomalies and spend forecasts." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: ({ match }) => pageHead(match.search, "common.budgetsAlerts", "head.budgets.description", "summary_large_image"),
   component: BudgetsPage,
 });
 

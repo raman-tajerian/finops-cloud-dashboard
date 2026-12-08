@@ -1,4 +1,4 @@
-import { t, t as tr } from "@/lib/i18n";
+import { t, t as tr, tLabel } from "@/lib/i18n";
 import { useState } from "react";
 import { Download, FileText, Loader2, Trash2 } from "lucide-react";
 import { toast } from "sonner";
@@ -76,7 +76,7 @@ export function ReportsWorkspace({ tab = "generate", onTab }: { tab?: string; on
         <section className="organic-card max-w-2xl space-y-4 p-7" aria-label={t("reports.generateReport")}>
           <SectionHeading title={t("reports.generateAReport")} description={t("reports.builtFromTheSameNumbers")} />
           <div className="grid gap-1.5"><Label>{t("reports.template")}</Label><Select value={gen ?? ""} onValueChange={(v) => { setGen(v as ReportTemplateId); setErr(null); }}><SelectTrigger aria-label={t("reports.template")}><SelectValue placeholder={t("reports.chooseATemplate")} /></SelectTrigger><SelectContent>{REPORT_TEMPLATES.map((t) => <SelectItem key={t.id} value={t.id}>{t.name}</SelectItem>)}</SelectContent></Select></div>
-          <div className="grid gap-1.5"><Label>{t("common.dateRange")}</Label><Select value={range} onValueChange={setRange}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent>{RANGES.map(([v, l]) => <SelectItem key={v} value={v}>{l}</SelectItem>)}</SelectContent></Select></div>
+          <div className="grid gap-1.5"><Label>{t("common.dateRange")}</Label><Select value={range} onValueChange={setRange}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent>{RANGES.map(([v, l]) => <SelectItem key={v} value={v}>{tLabel(l)}</SelectItem>)}</SelectContent></Select></div>
           <div className="grid gap-1.5"><Label>{t("reports.format")}</Label><div className="flex gap-2">{FORMATS.map((f) => <Button key={f} type="button" variant={format === f ? "default" : "secondary"} aria-pressed={format === f} onClick={() => setFormat(f)}>{f}</Button>)}</div>{format === "PDF" && <p className="text-xs text-muted-foreground">{t("reports.opensAPrintFriendlyView")}</p>}</div>
           {err && <p role="alert" className="text-sm text-destructive">{err}</p>}
           <div><Button disabled={busy || !gen} onClick={generate}>{busy ? <><Loader2 className="size-4" />{t("reports.buildingReport")}</> : t("common.generate")}</Button></div>
@@ -151,8 +151,8 @@ function ScheduleDialog({ open, onClose }: { open: boolean; onClose: () => void 
     const list = parseEmails(recipients);
     const bad = list.filter((e) => !isEmail(e));
     if (!list.length) return setError(t("label.addAtLeastOneRecipient"));
-    if (bad.length) return setError(`Invalid email: ${bad.join(", ")}`);
-    if (!can("report.schedule")) return setError(`${deniedMessage("report.schedule")} (demo role).`);
+    if (bad.length) return setError(t("reports.invalidEmail", { emails: bad.join(", ") }));
+    if (!can("report.schedule")) return setError(t("reports.deniedDemoRole", { message: deniedMessage("report.schedule") }));
     setSession((s) => ({ ...s, schedules: [...s.schedules, { id: `sch-${DEMO_TODAY.getTime()}-${s.schedules.length + 1}`, template, cadence, recipients: list, format, enabled: true }] }));
     toast.success(t("reports.scheduleCreatedDemoNothingIs"));
     setRecipients(""); setError(null); onClose();

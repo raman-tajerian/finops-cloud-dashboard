@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/i18n/head";
 import { t } from "@/lib/i18n";
 import { createFileRoute } from "@tanstack/react-router";
 import { GlobalFilters } from "@/components/finops/GlobalFilters";
@@ -6,7 +7,7 @@ import { CommitmentsWorkspace } from "@/components/finops/Commitments";
 import { PAGE_TABS, PageTabs, TabContent, usePageTab } from "@/components/finops/PageTabs";
 
 export const Route = createFileRoute("/commitments")({
-  head: () => ({ meta: [{ title: "Commitments · Fern" }, { name: "description", content: "Fern — Savings plans and reservations." }, { property: "og:title", content: "Commitments · Fern" }, { property: "og:description", content: "Fern — Savings plans and reservations." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: ({ match }) => pageHead(match.search, "common.commitments", "head.commitments.description", "summary"),
   component: WorkspacePage,
 });
 function WorkspacePage() {

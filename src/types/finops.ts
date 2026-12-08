@@ -153,10 +153,13 @@ export interface FernScoreDto {
   inputs: { spend: number; idleWaste: number; securityScore: number; budgetForecast: number; budgetAmount: number; activeAnomalies: number };
 }
 export type InsightType = "cost-mover" | "saving" | "budget" | "security" | "greener-region";
+export type InsightMessageId = "moverUp" | "moverDown" | "saving" | "budgetCompany" | "budgetScope" | "security" | "greener";
 export interface DailyInsightDto {
   id: string; type: InsightType;
   /** Sentence template; the display formatter replaces {figure} exactly once. */
   sentence: string;
+  /** Translation template for the same sentence; the UI renders this in the selected language. */
+  message: { id: InsightMessageId; params: Record<string, string> };
   figure: { value: number; unit: "USD" | "count" | "tCO2e" };
   link: InsightLink;
 }
