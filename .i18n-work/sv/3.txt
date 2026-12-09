@@ -1,0 +1,447 @@
+760|Genomför åtgärd
+761|Genomför…
+762|Tilldelad · {team}
+763|Tilldelad teamet {team}
+764|Budgetlarm
+765|Budget (USD)
+766|CLI-förhandsvisning
+767|Molnkostnad normaliserad mot affärsvolym.
+768|Bekräfta åtgärd
+769|Kostnadsavvikelser
+770|Kostnadsfördelning
+771|Kostnadsfördelning {view}
+772|Skapa budgetlarm
+773|Kritisk
+774|Anpassat intervall: 4 sep – 3 okt 2026
+775|Demotelemetri
+776|Upptäckta kostnadsavvikelser mot 30-dagarsbaslinjen.
+777|Om du genomför alla öppna åtgärder sparar du
+778|Få en avisering när kostnaden passerar en tröskel.
+779|Slöseri på outnyttjade resurser
+780|{idleCount} outnyttjade resurser
+781|Påverkan · sedan {since}
+782|{kind}-rapport exporterad
+783|Kubernetes-kluster
+784|Detaljer om Kubernetes-klustret
+785|De senaste 3 dagarna mot de föregående 14 dagarnas baslinje.
+786|Liveautomatisering
+787|Kostnad hittills denna månad i de valda molnen.
+788|Fler filter
+789|Flera moln
+790|Inga resurser matchar besparingsreglerna för det valda teamet och filtren.
+791|Inga
+792|nu
+793|Optimeringsrekommendationer
+794|per aktiv användare
+795|Realiserat
+796|{region} · {version} · {nodes} noder
+797|Åtgärda slöseri
+798|Åtgärdad
+799|Åtgärd genomförd
+800|Resurser som kostar pengar utan att göra nytta.
+801|Återställ
+802|Spara larm
+803|Terraform-förhandsvisning
+804|Den här åtgärden
+805|Total månadskostnad
+806|Oväntad topp på +{change} % i {title}
+807|{value}{mom} % mot föreg.
+808|Varna vid
+809|PLURAL {"one": "{count} åtgärd att gå igenom", "other": "{count} åtgärder att gå igenom"}
+810|Berörda resurser ({count})
+811|Alla: {label}
+812|Tilldelad {team} (demo)
+813|Kategori
+814|, konfidens
+815|Konfidens {confidence} %
+816|Det gick inte att kopiera
+817|PLURAL {"one": "{count} resurs", "other": "{count} resurser"}
+818|Demo – inga ändringar görs i dina molnkonton.
+819|Klart den här sessionen
+820|t.ex. Kapacitet reserverad för Black Friday
+821|Varje resurs räknas bara i en kategori, i ordningen ovan, så besparingar räknas aldrig dubbelt. Alla siffror är uppskattningar.
+822|Insats
+823|Insats · Risk · Konfidens
+824|Uppskattad besparing
+825|Så beräknas besparingarna
+826|Ignorera rekommendationen
+827|Ignorerad (demo)
+828|Markerad som klar (demo)
+829|Markerad som pågående (demo)
+830|Månadsmål
+831|Inga rekommendationer har den status och de filter som valts i den här fliken.
+832|Inga besparingar hittades för de valda globala filtren.
+833|Öppna i Resurser
+834|Öppna besparingar
+835|Öppen besparingspotential
+836|Potential
+837|Prioriterade åtgärder med tydlig insats, risk och uppskattad månatlig effekt.
+838|Framsteg mot målet
+839|Realiserat (demo)
+840|Realiserat (förinlagd demo) mot potential, senaste 6 månaderna
+841|Anledning
+842|Granska
+843|Risk
+844|, risk
+845|Besparing: högst först
+846|Besparing: lägst först
+847|Besparingar per månad
+848|Sammanfattning av besparingar
+849|Skjut upp
+850|Skjut upp {value} dagar
+851|Uppskjuten till {date} · Demo
+852|Uppskjuten till {date} (demo)
+853|Mål = {value} % av den totala potentialen ({amount}/mån). Statusar gäller bara i demon och återställs när du laddar om.
+854|Terraform / CLI
+855|Visa besparingsuppföljning
+856|Vi kunde inte läsa in rekommendationerna. Kontrollera anslutningen och försök igen.
+857|Skapa en delbar rapport om kostnader, besparingar eller efterlevnad utifrån samma filtrerade siffror som i översikten.
+858|Skapar rapport…
+859|Bygger på samma siffror som Översikt, Kostnadsutforskaren, Rekommendationer och Säkerhet, med de aktiva filtren för leverantör, miljö och team.
+860|Bygger på samma siffror som Översikt, Kostnadsutforskaren, Rekommendationer och Säkerhet, med de aktiva filtren.
+861|Frekvens
+862|Välj en mall
+863|{count} mallar tillgängliga
+864|Skapa schema
+865|Ta bort schema
+866|Ta bort
+867|Ta bort {title}
+868|Borttagen
+869|Endast demo – ingen e-post skickas.
+870|{message} (demoroll).
+871|Ladda ned {title}
+872|Format
+873|Skapa en rapport
+874|Skapa ledningssammanfattning
+875|Skapa rapport
+876|Skapade bara under den här sessionen.
+877|Ogiltig e-postadress: {emails}
+878|namn@foretag.se, annan@foretag.se
+879|Nytt schema
+880|Ny schemalagd rapport
+881|Inga rapportscheman har skapats under den här sessionen.
+882|Inga rapporter har skapats under den här sessionen.
+883|Inget skickas på riktigt.
+884|På
+885|Öppnar en utskriftsvänlig vy; välj ”Spara som PDF”.
+886|Tidigare rapporter
+887|Intervall
+888|Mottagare
+889|Rapport
+890|Rapporter skapade den här sessionen
+891|Schema skapat (demo, inget skickas)
+892|Schemalagda rapporter
+893|Mall
+894|Det tas bort från den här demosessionen.
+895|{title} skapad ({format})
+896|Slå på eller av schemat
+897|Veckovis
+898|{action}. CPU-snitt {cpuAvg} %.
+899|Alla tjänster
+900|Alla statusar
+901|{amount} i månadskostnad
+902|Rensa sökning och snabbfilter
+903|Molnresurser
+904|Kolumner
+905|Luftig
+906|Kompakt
+907|Bekräfta
+908|{count} resurser tilldelade {bulkValue} (demo)
+909|CPU och minne · senaste 90 dagarna
+910|CPU-snitt
+911|Daglig kostnad
+912|Daglig kostnad · senaste 90 dagarna
+913|Uppsk. besparing {amount}/mån
+914|Exportera markerade
+915|Exporterade {count} resurser
+916|Minnessnitt
+917|Månadskostnad (senaste 30 dagarna)
+918|Nästa sida
+919|Inga resurser matchar filtren eller sökningen.
+920|Föregående sida
+921|Region
+922|Resursen hittades inte
+923|Resurser i vyn
+924|Förslag på storleksanpassning
+925|Rader per sida
+926|Sök namn, region, team…
+927|Sök resurser
+928|Sök, sortera och granska alla matchande resurser utan att tappa de aktuella molnfiltren.
+929|Markera alla på sidan
+930|Markera {name}
+931|Visa alla resurser
+932|Visa kolumner
+933|PLURAL {"one": "Visar {count} resurs från en rekommendation", "other": "Visar {count} resurser från en rekommendation"}
+934|{size} markerade
+935|Stopp begärt för {count} resurser (demo)
+936|Stoppa resurser
+937|Tagga
+938|Taggen ”{bulkValue}” köad för {count} resurser (demo)
+939|Tagga resurser
+940|Länken pekar på en resurs som inte längre finns.
+941|Detta gäller {count} markerade resurser. Demoläge – inget ändras på riktigt.
+942|Nyttjande
+943|{value}–{min} av {count}
+944|Vi kunde inte läsa in resurserna. Kontrollera anslutningen och försök igen.
+945|Vi kunde inte läsa in resursen.
+946|{message} (inaktiverad)
+947|Budgetar, larmregler och hantering av avvikelser för den valda perioden.
+948|Avsnitt i Budgetar och larm
+949|Avsnitt i Åtaganden
+950|Fördelningskort – klicka på ett för alla detaljer
+951|Kostnadsutforskaren
+952|Avsnitt i Kostnadsutforskaren
+953|Dela upp kostnaden precis som du vill och jämför med föregående period
+954|Kostnadsdetaljer
+955|Avsnitt i Integrationer
+956|Klusterkostnad, hälsa och podstatus – härlett från resursdatan.
+957|Avsnitt i Kubernetes
+958|Daglig kostnadsdetektering, prognoser och modelldrift
+959|Avsnitt i Modellinsikter
+960|Uppdateringar om avvikelser, budgetar, säkerhet och besparingar
+961|Avsnitt i Aviseringar
+962|Avvikelsebanner
+963|Plattform för moln och FinOps ·
+964|God eftermiddag, Raman.
+965|Avsnitt i Översikt
+966|resurser
+967|Största resurser
+968|Avsnitt i Rekommendationer
+969|Skapa, ladda ned och schemalägg kostnadsrapporter
+970|Avsnitt i Rapporter
+971|Alla resurser i AWS, Azure och GCP med kostnad och nyttjande.
+972|Outnyttjad
+973|Outnyttjade resurser
+974|Avsnitt i Resurser
+975|Visar bara resurser med status
+976|Kartan visar samma filtrerade resurser som listan, grupperade efter leverantör och region.
+977|– samma urval som ligger bakom Översiktens siffra för outnyttjade resurser.
+978|Till startsidan
+979|Sidan hittades inte
+980|Något gick fel hos oss. Prova att ladda om eller gå tillbaka till startsidan.
+981|Sidan du letar efter finns inte eller har flyttats.
+982|Sidan kunde inte läsas in
+983|Försök igen
+984|Fynd och efterlevnadsläge i alla moln
+985|Avsnitt i Säkerhet
+986|Uppskattat koldioxidavtryck per region och leverantör – siffrorna är uppskattningar
+987|Avsnitt i Hållbarhet
+988|Showback och ägarskap per team
+989|Avsnitt i Team
+990|Kostnadsansvar, resurser och budgetar
+991|Teamets avsnitt
+992|En simulerad säkerhetspoäng baserad på viktade öppna fynd för de aktuella molnfiltren.
+993|Acceptera risk
+994| · konto
+995| · kontonivå
+996|bedömda kontroller godkända (
+997|Efterlevnadsläge · Illustrativt
+998|Kontroll
+999|– härledda deterministiskt från demodatan. Ingen riktig skanning sker. Statusändringar gäller bara den här sessionen (Demo).
+1000|Beskrivning
+1001|Dokumentera varför fyndet är en accepterad risk. Bara den här sessionen – inget ändras på riktigt (Demo).
+1002|{label}: alla
+1003|Fynd
+1004|Fynden på den här sidan är
+1005|PLURAL {"one": "{count} fynd för de aktiva filtren · {breakdown}", "other": "{count} fynd för de aktiva filtren · {breakdown}"}
+1006|Först upptäckt
+1007|· först upptäckt
+1008|Illustrativt: kontrollerna är förenklade exempel, ingen revision. En kontroll underkänns när det finns ett öppet fynd för en kopplad regel. Klicka på ett kort för att se kontrollerna.
+1009|Påverkan
+1010|Markera som pågående
+1011|100 − viktade öppna fynd (Kritisk 8 · Hög 4 · Medel 1,5 · Låg 0,5), lägst 0.
+1012|6-månaderstrend · historiken är förinlagd demodata (Demo); den aktuella månaden är den beräknade poängen.
+1013|Kontroller i {name}
+1014|Nyast först
+1015|Inga fynd matchar de aktuella filtren. Prova att bredda filtren eller återställa sökningen.
+1016|inte bedömda)
+1017|Inte bedömd
+1018|av
+1019|Äldst först
+1020|Öppna fynd bakom en underkänd kontroll
+1021|Anledning, t.ex. ”äldre batchvärd, avvecklas under Q1”
+1022|Åtgärd
+1023|Lös
+1024|Resultat
+1025|Sök fynd…
+1026|Sök fynd
+1027|Säkerhetsfynd
+1028|Säkerhetspoängens trend, senaste 6 månaderna
+1029|(bara den här sessionen · Demo)
+1030|Allvarlighetsgrad (kritisk först)
+1031|Allvarlighetsgrad (låg först)
+1032|simulerade
+1033|Titel A–Ö
+1034|{value}{delta} mot föregående månad
+1035|Visa resursen i Resurser
+1036|Lägg till mappning
+1037|Gäller alla datatabeller i appen.
+1038|Ändringar sparas bara för den här sessionen.
+1039|Kopierade den påhittade nyckeln
+1040|Kopiera nyckel
+1041|{count} medlemmar i arbetsytan
+1042|Skapa
+1043|Skapa API-nyckel
+1044|Skapa nyckel
+1045|Ta bort mappning
+1046|Demo – ingen inbjudan skickas via e-post.
+1047|Endast demo. Nyckeln nedan är påhittad och fungerar ingenstans. Spara aldrig riktiga hemligheter i den här appen.
+1048|Demokurser – alla siffror beräknas i USD och räknas om för visning. Sparas i sidans länk.
+1049|Visningsvaluta
+1050|Redigera mappning
+1051|E-post
+1052|Händelse
+1053|Bjud in medlem
+1054|Inbjudan registrerad för {email} (demo, inte skickad)
+1055|Inbjuden
+1056|Nyckel
+1057|Senast aktiv
+1058|Senast använd
+1059|Ljust är standard. Ditt val gäller bara den här sessionen.
+1060|Koppla en resurstagg till ett team.
+1061|{name} är nu {value} (demo, bara den här sessionen)
+1062|Namn krävs.
+1063|Aldrig
+1064|Inga regler för fördelningstaggar har lagts till i den här arbetsytan.
+1065|Inga teammedlemmar har lagts till i den här arbetsytan.
+1066|Profilens fullständighet
+1067|Minska rörelser
+1068|Återkalla {name}
+1069|Roll
+1070|Roll för {name}
+1071|Skicka inbjudan
+1072|Avsnitt i Inställningar
+1073|Visas en gång – den döljs när du stänger dialogrutan.
+1074|Tabelltäthet
+1075|Taggnyckel
+1076|Taggmappning
+1077|Taggvärde
+1078|Tema
+1079|{theme} tema aktiverat (demo, bara den här sessionen)
+1080|Stänger av räknare, uppritningar, förskjutna animationer och sidövergångar – innehållet tonas bara in. Följer också din systeminställning.
+1081|{value} via {value2}
+1082|Vi kunde inte läsa in inställningarna.
+1083|Dina personuppgifter och arbetsytans inställningar, samlade på ett lugnt ställe.
+1084|Tillbaka till föregående sida ·
+1085|Brödsmulor
+1086|Stäng menyn
+1087|Stäng menyöverlägget
+1088|Fäll ihop
+1089|Fäll ihop sidofältet
+1090|Valuta · demokurser
+1091|Datakälla:
+1092|Demodata
+1093|Demodata – alla siffror är simulerade
+1094|Demodata per 12 Oct 2026
+1095|Demorollen satt till {value} · sparat i granskningsloggen
+1096|Demoroll · bara den här sessionen
+1097|Fäll ut sidofältet
+1098|Live
+1099|Livedata
+1100|Huvudmeny
+1101|Aviseringar, {count} olästa
+1102|Öppna menyn
+1103|Fäst aktuell sida
+1104|Fäst sida
+1105|Fäst flik ·
+1106|föregående sida
+1107|{role} · Demoroll
+1108|Kör skanning
+1109|Skanning klar – 1,872 resurser kontrollerade
+1110|Skannar…
+1111|Logga ut
+1112|Utloggad (demo)
+1113|Bytte till {value} (demo)
+1114|Lossa {label}
+1115|Användarmeny
+1116|Arbetsytor
+1117|Stäng dialogruta eller sidopanel
+1118|Kommandopalett
+1119|Gå till Kostnadsutforskaren
+1120|Gå till Kubernetes
+1121|Gå till Modellinsikter
+1122|Gå till Översikt
+1123|Gå till Resurser
+1124|Gå till Säkerhet
+1125|Allt här fungerar också med mus och pekskärm.
+1126|Tillbaka till Översikt
+1127|{label} kunde inte visas. Försök igen.
+1128|Inga resurser matchar filtren.
+1129|Visa alla {total} rader
+1130|Den här sidan håller på att byggas. Under tiden finns allt du behöver i Översikt.
+1131|Visa som diagram
+1132|Visa som tabell
+1133|{what} kommer snart
+1134|Kostnad med betyg A/B
+1135|En riktningsgivande utsläppsuppskattning för den valda molnkostnaden, regionerna och leverantörerna.
+1136|Alla siffror för koldioxid, energi och regional kostnad är riktningsgivande uppskattningar, inte reviderade utsläppsdata.
+1137|CO₂e per leverantör
+1138|CO₂e per tjänst
+1139|CO₂e per 1,000 USD i kostnad
+1140|CO₂e-trend
+1141|Dagliga uppskattade koldioxidutsläpp
+1142|Uppskattad CO₂e
+1143|Uppskattad CO₂e = molnkostnad × 2,2 kWh per USD × regionens elnätsintensitet (gCO₂/kWh), omräknat till ton.
+1144|Uppskattad CO₂e · kostnad {value}{costChangePct} %
+1145|Uppskattade utsläpp under den valda perioden
+1146|Grönare flyttar
+1147|Förslag på grönare regioner
+1148|Högst uppskattade utsläpp först
+1149|Ingen hållbarhetsdata matchar filtren.
+1150|Prioriterade arbetslaster
+1151|Regionrankning
+1152|Regionförslagen håller sig inom samma leverantör, väljer en region med strikt lägre intensitet och uppskattar kostnadsförändringen med deterministiska regionala kostnadsindex.
+1153|Andel av uppskattad CO₂e
+1154|Andel av vald kostnad
+1155|{value}{changePct} % mot föregående period
+1156|Vi kunde inte läsa in hållbarhetsuppskattningarna.
+1157|Budgetutnyttjande (prognos)
+1158|Standard = 105 % av filtrerad Q3-kostnad ÷ 3. Prognosen använder samma beräkning för månadsslut som Översikt.
+1159|Prognos för månadsslut
+1160|Exportera showback som CSV
+1161|prognostiserat budgetutnyttjande
+1162|Inga teamresurser matchar teamet och de aktiva filtren.
+1163|Öppna teamet {team}
+1164|Kostnaden för den valda perioden stämmer exakt med Kostnadsutforskaren grupperad per team.
+1165|Budget för {team}
+1166|Resurser för {team}
+1167|Kostnad för {team}
+1168|Trend för {team}
+1169|Största resurser · månadskostnad
+1170|% mot föregående period ·
+1171|Vi kunde inte läsa in showback per team.
+1172|Över 42 noder
+1173|Faktisk kostnad per leverantör
+1174|{amount} redo
+1175|Per tjänst
+1176|Molnkostnad
+1177|Klusterstatus
+1178|Kostnadstakt
+1179|Det gick inte att läsa in resurserna
+1180|CPU-nyttjande
+1181|Driftsättningsaktivitet
+1182|Driftsättningsloggen öppnad
+1183|Kubernetes-hälsa
+1184|Live ·
+1185|Liveinfrastruktur
+1186|Låg CPU under 30 dagar
+1187|Markera som klar
+1188|Minne
+1189|Minnesnyttjande
+1190|1.2 TB outnyttjad lagring
+1191|9.8 TB allokerat
+1192|Noder
+1193|Pausa utanför kontorstid
+1194|Väntande
+1195|Frigör volymer som inte är anslutna
+1196|Återställ arbetsflödet
+1197|Resurs
+1198|Resursinventering
+1199|Storleksanpassa 4 RDS-instanser
+1200|Minska kluster för utveckling enligt schema
+1201|Schemalägg utvecklingskluster
+1202|den här månaden
+1203|{title} markerad som klar
+1204|De 10 dyraste resurserna
+1205|Visa alla
+1206|Visa alla resurser

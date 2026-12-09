@@ -78,7 +78,7 @@ export function AnomalyInvestigation({ search, setSearch }: { search: AnomalySea
   const memberOf = (id: string) => (id === UNASSIGNED ? null : members.find((m) => m.id === id) ?? null);
   const openRow = (r: Row) => { opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null; setSearch({ anomaly: r.id }); };
   const changeStatus = (r: Row, status: AnomalyStatus) => { if (!allowOrExplain("anomaly.status")) return; if (setAnomalyStatus(r, status)) { setAnnounce(t("anomalyWorkflow.announceStatus", { title: r.title, status: tLabel(status) })); toast(t("anomalyWorkflow.statusSetToStatusDemo", { status })); } };
-  const changeAssignee = (r: Row, id: string) => { if (!allowOrExplain("anomaly.assign")) return; const m = memberOf(id); if (assignAnomaly(r, m)) { setAnnounce(`${r.title}: ${m ? `assigned to ${m.name}` : t("label.assignmentRemoved")}`); toast(m ? t("anomalyWorkflow.assignedToNameDemo", { name: m.name }) : t("anomalyWorkflow.assignmentRemovedDemo")); } };
+  const changeAssignee = (r: Row, id: string) => { if (!allowOrExplain("anomaly.assign")) return; const m = memberOf(id); if (assignAnomaly(r, m)) { setAnnounce(`${r.title}: ${m ? t("anomalyWorkflow.announceAssigned", { name: m.name }) : t("label.assignmentRemoved")}`); toast(m ? t("anomalyWorkflow.assignedToNameDemo", { name: m.name }) : t("anomalyWorkflow.assignmentRemovedDemo")); } };
   const confirmBulk = () => {
     if (!pending) return;
     if (!allowOrExplain(pending.kind === "status" ? "anomaly.status" : "anomaly.assign")) { setPending(null); return; }

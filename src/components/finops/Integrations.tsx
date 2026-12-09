@@ -83,7 +83,7 @@ type Key = keyof Pick<SyncRunDto, "integration" | "started" | "status" | "durati
 function SyncHistory({ rows }: { rows: SyncRunDto[] }) {
   const [sort, setSort] = useState<{ k: Key; asc: boolean }>({ k: "started", asc: false });
   const sorted = useMemo(() => [...rows].sort((a, b) => { const x = a[sort.k], y = b[sort.k]; return (x < y ? -1 : x > y ? 1 : 0) * (sort.asc ? 1 : -1); }), [rows, sort]);
-  const cols: [Key, string][] = [["integration", "Integration"], ["started", "Started"], ["status", "Status"], ["durationSec", "Duration"], ["records", "Records"]];
+  const cols: [Key, string][] = [["integration", t("label.integration")], ["started", t("label.started")], ["status", t("common.status")], ["durationSec", t("label.duration")], ["records", t("label.records")]];
   return (
     <section className="space-y-4">
       <div className="flex items-center gap-2"><SectionHeading title={t("common.syncHistory")} description={t("integrations.seededDemoRuns")} /><Demo /></div>

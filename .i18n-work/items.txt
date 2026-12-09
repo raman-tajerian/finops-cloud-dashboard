@@ -1,518 +1,240 @@
-0|AnomalyAnalyst:27|F|j.error ?? "The analysis failed."
-1|AnomalyWorkflow:28|M|astatus: "All"
-2|AnomalyWorkflow:28|M|asev: "All"
-3|AnomalyWorkflow:28|M|aowner: "All"
-4|AnomalyWorkflow:28|M|aprov: "All"
-5|AnomalyWorkflow:60|F| m.id === w.assignee)?.name ?? w.assignee : "Unassigned"
-6|AnomalyWorkflow:80|FT|setAnnounce(`${r.title}: status changed to ${status}`)
-7|AnomalyWorkflow:81|FT|m ? `assigned to ${m.name}` : "assignment removed"
-8|AnomalyWorkflow:81|F|m ? `assigned to ${m.name}` : "assignment removed"
-9|AnomalyWorkflow:86|F|ssignee ${memberOf(pending.value)!.name}` : "no assignee"
-10|AnomalyWorkflow:87|FT|setAnnounce(`${n} anomalies updated: ${what}`)
-11|AnomalyWorkflow:111|F|filterSelect("Status filter", search.astatus, (v) => setS
-12|AnomalyWorkflow:111|F|["All", "All statuses"]
-13|AnomalyWorkflow:111|F|["All", "All statuses"]
-14|AnomalyWorkflow:112|F|filterSelect("Severity filter", search.asev, (v) => setSear
-15|AnomalyWorkflow:112|F|["All", "All severities"]
-16|AnomalyWorkflow:112|F|["All", "All severities"]
-17|AnomalyWorkflow:112|F|["High", "High"]
-18|AnomalyWorkflow:112|F|["High", "High"]
-19|AnomalyWorkflow:112|F|["Medium", "Medium"]
-20|AnomalyWorkflow:112|F|["Medium", "Medium"]
-21|AnomalyWorkflow:112|F|["Low", "Low"]
-22|AnomalyWorkflow:112|F|["Low", "Low"]
-23|AnomalyWorkflow:113|F|filterSelect("Assignee filter", search.aowner, (v) => setSe
-24|AnomalyWorkflow:113|F|["All", "All assignees"]
-25|AnomalyWorkflow:113|F|["All", "All assignees"]
-26|AnomalyWorkflow:113|F|[UNASSIGNED, "Unassigned"]
-27|AnomalyWorkflow:114|F|filterSelect("Provider filter", search.aprov, (v) => setSea
-28|AnomalyWorkflow:114|F|["All", "All providers"]
-29|AnomalyWorkflow:114|F|["All", "All providers"]
-30|AnomalyWorkflow:115|F|astatus: "All"
-31|AnomalyWorkflow:115|F|asev: "All"
-32|AnomalyWorkflow:115|F|aowner: "All"
-33|AnomalyWorkflow:115|F|aprov: "All"
-34|AnomalyWorkflow:128|F|astatus: "All"
-35|AnomalyWorkflow:128|F|asev: "All"
-36|AnomalyWorkflow:128|F|aowner: "All"
-37|AnomalyWorkflow:128|F|aprov: "All"
-38|AnomalyWorkflow:185|FT|announce(`Comment added to ${row.title}`)
-39|AnomalyWorkflow:208|F|["Day", "Actual", "Expected low", "
-40|AnomalyWorkflow:208|F|["Day", "Actual", "Expected low", "Expected h
-41|AnomalyWorkflow:208|F|["Day", "Actual", "Expected low", "Expected high"]
-42|AnomalyWorkflow:208|F|["Day", "Actual", "Expected low", "Expected high"]
-43|AnomalyWorkflow:215|F|name="Expected band"
-44|AnomalyWorkflow:216|F|name="Actual"
-45|AuditLog:17|F|children = "Demo"
-46|AuditLog:23|F|useState("All")
-47|AuditLog:23|F|useState("All")
-48|AuditLog:32|F|setAction("All")
-49|AuditLog:32|F|setActor("All")
-50|AuditLog:49|F|value="All"
-51|AuditLog:50|F|value="All"
-52|Briefing:15|M|rule: "100 − (idle waste ÷ selected spend) × 500; 20% waste gives zero."
-53|Briefing:16|M|rule: "The existing weighted security score."
-54|Briefing:17|M|rule: "100 at or below 90% of the company monthly budget; falls linearly to zero at 130%, using the end-of-month forecast."
-55|Briefing:18|M|rule: "100 − 25 per active anomaly, minimum zero."
-56|BudgetsAlerts:28|F|s.kind === "All" ? "All spend" : `${s.kind}: ${s.value}`
-57|BudgetsAlerts:32|M|key: "All:All"
-58|BudgetsAlerts:33|M|key: "Provider:AWS"
-59|BudgetsAlerts:34|M|key: "Provider:Azure"
-60|BudgetsAlerts:35|M|key: "Team:Platform"
-61|BudgetsAlerts:36|M|key: "Environment:Production"
-62|BudgetsAlerts:101|M|["Email", "Slack", "Teams"]
-63|BudgetsAlerts:101|M|["Email", "Slack", "Teams"]
-64|BudgetsAlerts:101|M|["Email", "Slack", "Teams"]
-65|BudgetsAlerts:103|F|["Email"]
-66|BudgetsAlerts:187|F|setErr("Name must be at least 2 characters")
-67|Commitments:18|F|["Provider", "Coverage", "Monthly eligib
-68|Commitments:18|F|["Provider", "Coverage", "Monthly eligible", "Monthl
-69|Commitments:18|F|["Provider", "Coverage", "Monthly eligible", "Monthly committed"]
-70|Commitments:18|F|"Provider", "Coverage", "Monthly eligible", "Monthly committed"]
-71|Explorer:20|M|service: "Service"
-72|Explorer:20|M|provider: "Provider"
-73|Explorer:20|M|region: "Region"
-74|Explorer:20|M|team: "Team"
-75|Explorer:20|M|environment: "Environment"
-76|Explorer:20|M|tag: "Tag (app)"
-77|Explorer:68|F|["area", "Area"]
-78|Explorer:68|F|["bar", "Stacked bar"]
-79|Explorer:68|F|["line", "Line"]
-80|Explorer:138|F|document.querySelector<HTMLInputElement>('[aria-label="View name"]')
-81|Explorer:165|F|name="Previous period (total)"
-82|Explorer:175|F|["Day", ...d.keys, "Total", ...(sta
-83|Explorer:175|F|["Day", ...d.keys, "Total", ...(state.compare ? ["Previ
-84|Explorer:175|F|["Previous"]
-85|Explorer:206|F|th("current", "Current")
-86|Explorer:206|F|th("previous", "Previous")
-87|Explorer:206|F|th("changePct", "Change")
-88|Explorer:206|F|th("share", "Share")
-89|GlobalFilters:22|F|env: "All"
-90|GlobalFilters:23|F|team: "All"
-91|Insights:68|F|["Node", "Type", "Health", "Cost / m
-92|Insights:68|F|["Node", "Type", "Health", "Cost / mo"]
-93|Insights:68|F|["Node", "Type", "Health", "Cost / mo"]
-94|Insights:68|F|["Node", "Type", "Health", "Cost / mo"]
-95|Insights:68|F|n.health === "ok" ? "Healthy" : n.health
-96|Insights:120|F|["Region", "Provider", "gCO₂/kWh", "Ra
-97|Insights:120|F|["Region", "Provider", "gCO₂/kWh", "Rating", "t CO
-98|Insights:120|F|["Region", "Provider", "gCO₂/kWh", "Rating", "t CO₂e"]
-99|Insights:120|F|["Region", "Provider", "gCO₂/kWh", "Rating", "t CO₂e"]
-100|Insights:153|F|["Day", "Actual", "Forecast", "Band
-101|Insights:153|F|["Day", "Actual", "Forecast", "Band low", "Ba
-102|Insights:153|F|["Day", "Actual", "Forecast", "Band low", "Band high"]
-103|Insights:153|F|["Day", "Actual", "Forecast", "Band low", "Band high"]
-104|Insights:153|F|["Day", "Actual", "Forecast", "Band low", "Band high"]
-105|Insights:160|F|name="Confidence"
-106|Insights:161|F|name="Forecast"
-107|Insights:162|F|name="Actual"
-108|Integrations:20|M|placeholder: "arn:aws:iam::123456789012:role/FernReadOnly"
-109|Integrations:39|FT|{`${list.filter((i) => i.status === "Error").length} need attention`}
-110|Integrations:75|F|[item.id]: "Connected"
-111|Integrations:86|F|["integration", "Integration"]
-112|Integrations:86|F|["started", "Started"]
-113|Integrations:86|F|["status", "Status"]
-114|Integrations:86|F|["durationSec", "Duration"]
-115|Integrations:86|F|["records", "Records"]
-116|ModelInsights:35|F|name="Expected band"
-117|ModelInsights:35|F|name="Expected"
-118|ModelInsights:35|F|name="Actual"
-119|ModelInsights:53|F|['Both detectors', d.counts.both, 'bg-destruct
-120|ModelInsights:53|F|['Model only', d.counts.modelOnly, 'bg-cha
-121|ModelInsights:53|F|['Baseline only', d.counts.baselineOnly, 'bg-
-122|ModelInsights:54|F|['Day', 'Actual', 'Expected', 'Band
-123|ModelInsights:54|F|['Day', 'Actual', 'Expected', 'Band', 'Detect
-124|ModelInsights:54|F|['Day', 'Actual', 'Expected', 'Band', 'Detected by']
-125|ModelInsights:54|F|['Day', 'Actual', 'Expected', 'Band', 'Detected by']
-126|ModelInsights:54|F|['Day', 'Actual', 'Expected', 'Band', 'Detected by']
-127|ModelInsights:55|F|['day', 'Date']
-128|ModelInsights:55|F|['service', 'Service']
-129|ModelInsights:55|F|['provider', 'Provider']
-130|ModelInsights:55|F|['actual', 'Actual']
-131|ModelInsights:55|F|['expectedLow', 'Expected range']
-132|ModelInsights:55|F|['score', 'Score']
-133|ModelInsights:55|F|['confidence', 'Confidence']
-134|ModelInsights:55|F|['severity', 'Severity']
-135|ModelInsights:55|F|['detectedBy', 'Detected by']
-136|ModelInsights:55|F|['modelVersion', 'Version']
-137|ModelInsights:57|F|['Actual', fmt(detail.actual)]
-138|ModelInsights:57|F|['Expected range', `${fmt(detail.expectedLow)}
-139|ModelInsights:57|F|['Anomaly score', detail.score.toFixed(1)]
-140|ModelInsights:57|F|['Heuristic confidence', `${detail.confidence.toFixe
-141|ModelInsights:57|F|['Severity', detail.severity]
-142|ModelInsights:57|F|['Detected by', detail.detectedBy]
-143|ModelInsights:64|F|title="14-day spend forecast"
-144|ModelInsights:64|F|caption="14-day forecast"
-145|ModelInsights:64|F|['Day', 'Forecast', 'Low', 'High', 
-146|ModelInsights:64|F|['Day', 'Forecast', 'Low', 'High', 'Naive basel
-147|ModelInsights:64|F|['Day', 'Forecast', 'Low', 'High', 'Naive baseline']
-148|ModelInsights:64|F|['Day', 'Forecast', 'Low', 'High', 'Naive baseline']
-149|ModelInsights:64|F|['Day', 'Forecast', 'Low', 'High', 'Naive baseline']
-150|ModelInsights:64|F|name="Expected band"
-151|ModelInsights:64|F|name="Demo model"
-152|ModelInsights:64|F|name="Last 7-day average"
-153|ModelInsights:70|F|['Version', 'Status', 'Trained date · D
-154|ModelInsights:70|F|['Version', 'Status', 'Trained date · Demo', 'Win
-155|ModelInsights:70|F|['Version', 'Status', 'Trained date · Demo', 'Window', 'Parameters', 'Pr
-156|ModelInsights:70|F|'Version', 'Status', 'Trained date · Demo', 'Window', 'Parameters', 'Precision', 
-157|ModelInsights:70|F| 'Status', 'Trained date · Demo', 'Window', 'Parameters', 'Precision', 'Recall', 'F1'
-158|ModelInsights:70|F|ained date · Demo', 'Window', 'Parameters', 'Precision', 'Recall', 'F1', '']
-159|ModelInsights:70|F|Demo', 'Window', 'Parameters', 'Precision', 'Recall', 'F1', '']
-160|ModelInsights:72|FT|k' ? t("modelInsights.rollBackDemoModel") : `Activate ${confirmation} as the production demo version?`
-161|ModelInsights:77|F|['Day', label]
-162|ModelInsights:84|F|['Start time', 'Trigger', 'Version', ...d.
-163|ModelInsights:84|F|['Start time', 'Trigger', 'Version', ...d.stages, 'Ga
-164|ModelInsights:84|F|['Start time', 'Trigger', 'Version', ...d.stages, 'Gate result a
-165|ModelInsights:84|F|t time', 'Trigger', 'Version', ...d.stages, 'Gate result and reason']
-166|ModelInsights:85|F|['Service', 'Drift']
-167|ModelInsights:85|F|['Service', 'Drift']
-168|NavigationPalette:31|F|recs[rec.id]?.status ?? "Open"
-169|NavigationPalette:31|F|rec ? recs[rec.id]?.status ?? "Open" : "Open"
-170|NavigationPalette:32|F|effort: "All"
-171|NavigationPalette:32|F|risk: "All"
-172|NavigationPalette:32|F|status: "All"
-173|NavigationPalette:52|F|["Pages", "Tabs", "Resources", "Recom
-174|NavigationPalette:52|F|["Pages", "Tabs", "Resources", "Recommendatio
-175|NavigationPalette:52|F|["Pages", "Tabs", "Resources", "Recommendations", "Finding
-176|NavigationPalette:52|F|["Pages", "Tabs", "Resources", "Recommendations", "Findings", "Settings"]
-177|NavigationPalette:52|F|s", "Tabs", "Resources", "Recommendations", "Findings", "Settings"]
-178|NavigationPalette:52|F|"Resources", "Recommendations", "Findings", "Settings"]
-179|Onboarding:23|F|Object.values(s.integrations).includes("Connected")
-180|Onboarding:28|F|short: "Connect cloud"
-181|Onboarding:29|F|short: "Set a budget"
-182|Onboarding:30|F|short: "Review tips"
-183|Onboarding:31|F|short: "Invite teammate"
-184|Operations:55|FT|{`${c.podsHealthy}/${c.podsTotal} pods healthy`}
-185|Operations:55|FT|{`${c.provider} ${c.service} in ${c.region}, with ${c.nodes} nodes and resource-derived cluster health.`}
-186|Operations:65|F|["Monthly cost", fmtMoney(c.monthlyCost), "L
-187|Operations:65|F|["Monthly cost", fmtMoney(c.monthlyCost), "Last 30 days"]
-188|Operations:65|F|["Nodes", String(c.nodes), `max(3, co
-189|Operations:65|F|["Pod health", `${c.podsHealthy}/${c.podsT
-190|Operations:65|FT|health", `${c.podsHealthy}/${c.podsTotal}`, `${c.podsFailed} failed or pending`]
-191|Operations:75|F|["Namespace", "Weight", "Cost"]
-192|Operations:75|F|["Namespace", "Weight", "Cost"]
-193|Operations:75|F|["Namespace", "Weight", "Cost"]
-194|Operations:92|F|th("name", "Namespace")
-195|Operations:92|F|th("cost", "Cost", true)
-196|Operations:92|F|th("efficiency", "Efficiency", true)
-197|Operations:102|F|["Running", "Pending", "Failed"]
-198|Operations:102|F|["Running", "Pending", "Failed"]
-199|Operations:102|F|["Running", "Pending", "Failed"]
-200|Operations:103|F|["Pod", "Namespace", "Status", "Res
-201|Operations:103|F|["Pod", "Namespace", "Status", "Restarts"]
-202|Operations:103|F|["Pod", "Namespace", "Status", "Restarts"]
-203|Operations:103|F|["Pod", "Namespace", "Status", "Restarts"]
-204|Operations:111|F|["Status", pod.status]
-205|Operations:111|F|["Restarts", String(pod.restarts)]
-206|Operations:111|F|["Namespace", pod.namespace]
-207|Operations:111|F|["Cluster", c.name]
-208|Operations:111|F|["Region", c.region]
-209|Operations:184|F|["Scenario", "Cost"]
-210|Operations:184|F|["Scenario", "Cost"]
-211|Overview:19|F|children = "Open"
-212|Overview:83|F|["Day", ...providers, "Forecast", "
-213|Overview:83|F|["Day", ...providers, "Forecast", "Band", "Anomaly"]
-214|Overview:83|F|["Day", ...providers, "Forecast", "Band", "Anomaly"]
-215|Overview:83|F|["Day", ...providers, "Forecast", "Band", "Anomaly"]
-216|Overview:92|F|name="Forecast"
-217|Platform:69|F|["All", "Production", "Staging", "D
-218|Platform:77|F|["All", ...teams]
-219|Platform:99|F|useState("Q4 production budget")
-220|Platform:154|F|["Daily burn", `${s(k.spend.burn)}/day`]
-221|Platform:155|F|["Vs previous period", `${k.spend.mom > 0 ? "+" : 
-222|Platform:155|F|["Daily burn rate", s(k.spend.burn)]
-223|Platform:155|F|["Projected end of month", s(k.spend.projected)]
-224|Platform:155|F|["Budget remaining", s(defaultBudget - k.spend.p
-225|Platform:157|F|["Idle storage", `${k.waste.ebs}`]
-226|Platform:157|F|["Idle DBs · Oversized", `${k.waste.rds} · ${k.waste
-227|Platform:158|F|["Idle resources", `${o.idleCount}`]
-228|Platform:158|F|["Idle storage", `${k.waste.ebs}`]
-229|Platform:158|F|["Idle databases", `${k.waste.rds}`]
-230|Platform:158|F|["Oversized compute (CPU < 25%)", `${k.waste.ec2}`]
-231|Platform:158|F|["Monthly waste", s(k.waste.total)]
-232|Platform:160|F|["Top spike", top ? `+${top.change}% ${to
-233|Platform:160|F|["Est. impact", s(k.anomalies.reduce((a, b)
-234|Platform:161|FT|[`Impact · since ${a.since}`, fmtMoney(a.impact)]
-235|Platform:163|F|["Per API request", fmtMoney(k.unit.perRequest,
-236|Platform:163|F|["Per deployment", fmtMoney(unitExtra.perDeplo
-237|Platform:163|F|["Per active session", fmtMoney(unitExtra.perSessi
-238|Platform:163|F|["Active users", (k.unit.activeUsers / 1e6).
-239|Platform:164|F|["Cost per active user", fmtMoney(k.unit.perUser, { 
-240|Platform:164|F|["Cost per API request", fmtMoney(k.unit.perRequest,
-241|Platform:164|F|["Cost per deployment", fmtMoney(unitExtra.perDeplo
-242|Platform:164|F|["Cost per active session", fmtMoney(unitExtra.perSessi
-243|Platform:164|F|["Active users (30d)", k.unit.activeUsers.toLocale
-244|Platform:193|F|["Service", "Cost", "Share"]
-245|Platform:193|F|["Service", "Cost", "Share"]
-246|Platform:193|F|["Service", "Cost", "Share"]
-247|Platform:193|F|["Region", ...providers]
-248|Platform:193|F|["Team", "Cost", "Share"]
-249|Platform:193|F|["Team", "Cost", "Share"]
-250|Platform:193|F|["Team", "Cost", "Share"]
-251|Platform:193|F|["Day", "Spend"]
-252|Platform:193|F|["Day", "Spend"]
-253|Platform:199|F|["service", "Donut · service"]
-254|Platform:199|F|["region", "Stacked · region"]
-255|Platform:199|F|["team", "Treemap · team"]
-256|Platform:199|F|["daily", "Daily trend"]
-257|Platform:225|F|{fmtMoney(Number(v))} · ${pct(Number(v))}`, "Cost"]
-258|Platform:232|F|[fmtMoney(Number(v)), "Spend"]
-259|Platform:300|FT|{`$ fern remediate --id ${confirm.id} \\ --team ${confirm.team.toLowerCase()} --dry-run=false ✓ plan: ${confirm.detail}`}
-260|Platform:332|F|["Memory utilization", mem, "var(--chart-2)", `${m
-261|Platform:332|F|["Pod health", (cluster.podsHealthy / clus
-262|Platform:335|F|["Region", cluster.region]
-263|Platform:335|F|["Version", cluster.version]
-264|Platform:335|F|["Nodes", `${cluster.nodes}`]
-265|Platform:335|F|["Memory utilization", `${mem}%`]
-266|Platform:335|F|["Pods healthy", `${cluster.podsHealthy}/${c
-267|Platform:335|F|["Pods pending", "2 (ImagePullBackOff)"]
-268|Platform:335|F|["Pods pending", "2 (ImagePullBackOff)"]
-269|Platform:359|F|["Change", `+${a.change}%`]
-270|Platform:359|F|["Est. monthly impact", fmtMoney(a.impact)]
-271|Platform:359|F|["Detected", a.since]
-272|Platform:359|F|["Suggested action", "Enable CDN caching for med
-273|Platform:359|F|["Suggested action", "Enable CDN caching for media container"]
-274|Recommendations:28|M|["Idle resources", "Right-sizing", "Reserved /
-275|Recommendations:28|M|["Idle resources", "Right-sizing", "Reserved / Savings Plans",
-276|Recommendations:28|M|["Idle resources", "Right-sizing", "Reserved / Savings Plans", "Storage tiering", "Unused 
-277|Recommendations:28|M|"Right-sizing", "Reserved / Savings Plans", "Storage tiering", "Unused volumes and IPs", "
-278|Recommendations:28|M|served / Savings Plans", "Storage tiering", "Unused volumes and IPs", "Scheduling"]
-279|Recommendations:28|M|Storage tiering", "Unused volumes and IPs", "Scheduling"]
-280|Recommendations:29|M|["Low", "Medium", "High"]
-281|Recommendations:29|M|["Low", "Medium", "High"]
-282|Recommendations:29|M|["Low", "Medium", "High"]
-283|Recommendations:30|M|["Open", "In progress", "Done", "Ign
-284|Recommendations:30|M|["Open", "In progress", "Done", "Ignored", "Snoozed
-285|Recommendations:30|M|["Open", "In progress", "Done", "Ignored", "Snoozed"]
-286|Recommendations:30|M|["Open", "In progress", "Done", "Ignored", "Snoozed"]
-287|Recommendations:30|M|["Open", "In progress", "Done", "Ignored", "Snoozed"]
-288|Recommendations:38|M|["Open"]
-289|Recommendations:38|M|["In progress"]
-290|Recommendations:38|M|["Done", "Ignored", "Snoozed"]
-291|Recommendations:38|M|["Done", "Ignored", "Snoozed"]
-292|Recommendations:38|M|["Done", "Ignored", "Snoozed"]
-293|Recommendations:96|F|cat: "All"
-294|Recommendations:96|F|effort: "All"
-295|Recommendations:96|F|risk: "All"
-296|Recommendations:96|F|status: "All"
-297|Recommendations:117|F|setStatus(i.id, "In progress")
-298|Recommendations:118|F|setStatus(i.id, "Done")
-299|Recommendations:121|F|setStatus(i.id, "Snoozed", { snoozedUntil: until })
-300|Recommendations:124|F|setStatus(i.id, "Open")
-301|Recommendations:137|FT|{`${d.items.filter((i) => st(i.id) === "Open" || st(i.id) === "In progress").length} actions to review`}
-302|Recommendations:149|F|setStatus(ignore!.id, "Ignored", { reason })
-303|Recommendations:159|F|value="All"
-304|Recommendations:175|F|["Month", "Realized (demo)", "Potenti
-305|Recommendations:175|F|["Month", "Realized (demo)", "Potential"]
-306|Recommendations:175|F|["Month", "Realized (demo)", "Potential"]
-307|Recommendations:182|F|name="Potential"
-308|Recommendations:183|F|name="Realized (demo)"
-309|Recommendations:205|FT|return `# ${i.title} resource "fern_optimization" "${i.id}" { category = "${i.category}" owner_team = "${i.team}" resources = [${i.resourceIds.map((r)
-310|Recommendations:255|F|setErr("Add a short reason (at least 3 characters).")
-311|Reports:25|M|["7d", "Last 7 days"]
-312|Reports:25|M|["mtd", "Month to date"]
-313|Reports:25|M|["q3", "Quarter"]
-314|Reports:68|F|setErr("We couldn't build this report. Try again.")
-315|Reports:153|F|setError("Add at least one recipient.")
-316|Reports:154|FT|setError(`Invalid email: ${bad.join(", ")}`)
-317|Reports:155|FT|setError(`${deniedMessage("report.schedule")} (demo role).`)
-318|ResourcesTable:44|F|["Running", "Idle", "Warning"]
-319|ResourcesTable:44|F|["Running", "Idle", "Warning"]
-320|ResourcesTable:44|F|["Running", "Idle", "Warning"]
-321|ResourcesTable:44|F| "Warning"].includes(s.status) ? s.status : "All"
-322|ResourcesTable:45|F|s.service || "All"
-323|ResourcesTable:122|F|["All", "Running", "Warning", "Idle
-324|ResourcesTable:122|F|["All", "Running", "Warning", "Idle"]
-325|ResourcesTable:122|F|["All", "Running", "Warning", "Idle"]
-326|ResourcesTable:122|F|["All", "Running", "Warning", "Idle"]
-327|ResourcesTable:127|F|["All", ...services]
-328|ResourcesTable:161|F|status: "All"
-329|ResourcesTable:161|F|service: "All"
-330|ResourcesTable:283|F|["Status", <StatusBadge key="s" tone={
-331|ResourcesTable:283|F|["Monthly cost", fmtMoney(d.resource.monthly
-332|ResourcesTable:283|F|["Environment", d.resource.environment]
-333|ResourcesTable:283|F|["Team", d.resource.team]
-334|ResourcesTable:283|F|["Region", d.resource.region]
-335|ResourcesTable:283|F|["Memory avg", `${d.resource.memAvg}%`]
-336|ResourcesTable:283|F|["Resource ID", d.resource.id]
-337|ResourcesTable:291|F|["Day", "Cost"]
-338|ResourcesTable:291|F|["Day", "Cost"]
-339|ResourcesTable:294|F|[fmtMoney(Number(v), { decimals: 2 }), "Cost"]
-340|ResourcesTable:302|F|["Day", "CPU %", "Memory %"]
-341|ResourcesTable:302|F|["Day", "CPU %", "Memory %"]
-342|ResourcesTable:306|F|name="Memory"
-343|Security:89|F|["Month", "Score"]
-344|Security:89|F|["Month", "Score"]
-345|Security:96|F|[fmtScore(Number(v)), "Score"]
-346|Security:190|FT|{`${findings.length} findings for the active filters · ${[...counts].map(([s, n]) => `${n} ${s}`).join(" · ") || "none open"}`}
-347|Security:190|F|map(([s, n]) => `${n} ${s}`).join(" · ") || "none open"
-348|Security:197|F|filterSelect("Severity", search.sev, (v) => setSearc
-349|Security:197|F|["All", ...SEVERITY_ORDER]
-350|Security:198|F|filterSelect("Status", search.fstatus, (v) => setS
-351|Security:198|F|["All", "Open", "In progress", "Res
-352|Security:198|F|["All", "Open", "In progress", "Resolved", 
-353|Security:198|F|["All", "Open", "In progress", "Resolved", "Accepted risk"
-354|Security:198|F|["All", "Open", "In progress", "Resolved", "Accepted risk"]
-355|Security:198|F|["All", "Open", "In progress", "Resolved", "Accepted risk"]
-356|Security:199|F|filterSelect("Provider", search.prov, (v) => setSear
-357|Security:199|F|["All", "AWS", "Azure", "GCP"]
-358|Security:200|F|filterSelect("Rule", search.rule, (v) => setSear
-359|Security:200|F|["All", ...Object.keys(RULE_META)]
-360|Security:213|F|sev: "All"
-361|Security:213|F|fstatus: "All"
-362|Security:213|F|prov: "All"
-363|Security:213|F|rule: "All"
-364|Security:276|F|act("In progress")
-365|Security:277|F|act("Resolved")
-366|Security:279|F|act("Open")
-367|Security:289|F|act("Accepted risk", reason.trim())
-368|Settings:34|M|["profile", "Profile"]
-369|Settings:34|M|["workspace", "Workspace"]
-370|Settings:34|M|["members", "Team members"]
-371|Settings:34|M|["allocation", "Cost allocation"]
-372|Settings:34|M|["notifications", "Notifications"]
-373|Settings:34|M|["appearance", "Appearance"]
-374|Settings:34|M|["audit", "Audit log"]
-375|Settings:35|M|["Admin", "Editor", "Viewer"]
-376|Settings:35|M|["Admin", "Editor", "Viewer"]
-377|Settings:35|M|["Admin", "Editor", "Viewer"]
-378|Settings:45|F|msg = "Saved (demo, this session only)"
-379|Settings:57|F|["name", "Name"]
-380|Settings:57|F|["email", "Email"]
-381|Settings:57|F|["title", "Title"]
-382|Settings:57|F|email: "Enter a valid email."
-383|Settings:58|F|["name", "Workspace name"]
-384|Settings:58|F|["currency", "Currency"]
-385|Settings:58|F|["timezone", "Timezone"]
-386|Settings:70|FT|save({ theme: v }, `${v === "dark" ? "Dark" : "Light"} theme enabled (demo, this session only)`)
-387|Settings:70|F|v === "dark" ? "Dark" : "Light"
-388|Settings:70|F|v === "dark" ? "Dark" : "Light"
-389|Settings:85|F|v ? "Motion reduced (demo, this session only)" : "Motion restored (demo, th
-390|Settings:85|F|Motion reduced (demo, this session only)" : "Motion restored (demo, this session only)"
-391|Settings:108|F|useState<MemberRole>("Viewer")
-392|Settings:110|F|setErr("Enter a valid email address.")
-393|Settings:111|F|setErr("This person is already a member.")
-394|Settings:112|F|lastActive: "Invited"
-395|Settings:112|FT|l.trim(), role, lastActive: "Invited" }] }, `Invite recorded for ${email} (demo, not sent)`)
-396|Settings:143|F|setErr("Tag key and value are required.")
-397|Settings:149|F|team: "Platform"
-398|Settings:150|F|team: "Platform"
-399|Settings:154|F|pings: rows.filter((x) => x.id !== r.id) }, "Mapping deleted")
-400|Settings:175|F|setErr("Give the key a name.")
-401|Settings:177|F|-4)}`, created: today, lastUsed: null }] }, "Demo key created")
-402|Settings:187|F|eys: d.keys.filter((x) => x.id !== k.id) }, "Key revoked")
-403|Shell:38|F|ocument.querySelectorAll<HTMLButtonElement>('header button')
-404|Shell:38|F|b.textContent?.includes('Search')
-405|Shell:116|F|["Fjord Labs – Production", "Fjord Labs – Staging", "Fj
-406|Shell:116|F|["Fjord Labs – Production", "Fjord Labs – Staging", "Fjord Labs – Sandbox"]
-407|Shell:116|F|Labs – Production", "Fjord Labs – Staging", "Fjord Labs – Sandbox"]
-408|Shell:122|F|["Pinned", "Recent"]
-409|Shell:122|F|["Pinned", "Recent"]
-410|Shell:134|F|to === "/recommendations" ? "open recommendations" : to === "/security" ? "open
-411|Shell:134|F|to === "/security" ? "open findings" : "active anomalies"
-412|Shell:134|F|to === "/security" ? "open findings" : "active anomalies"
-413|States:25|F|["start start", "end start"]
-414|States:25|F|["start start", "end start"]
-415|States:147|FT|{`${this.props.label ?? "This card"} failed to render. Try again.`}
-416|States:147|F|this.props.label ?? "This card"
-417|Sustainability:24|F|["Day", "CO₂e"]
-418|Sustainability:29|F|["Name", "CO₂e", "Share"]
-419|Sustainability:29|F|["Name", "CO₂e", "Share"]
-420|Sustainability:37|F|head("region", "Region")
-421|Sustainability:37|F|head("provider", "Provider")
-422|Sustainability:37|F|head("intensity", "gCO₂/kWh")
-423|Sustainability:37|F|head("rating", "Rating")
-424|Sustainability:37|F|head("share", "Share")
-425|Teams:26|F|["Resource", "Provider", "Service", "Env
-426|Teams:26|F|["Resource", "Provider", "Service", "Environment", "
-427|Teams:26|F|["Resource", "Provider", "Service", "Environment", "Monthly cos
-428|Teams:26|F|["Resource", "Provider", "Service", "Environment", "Monthly cost"]
-429|Teams:26|F|rce", "Provider", "Service", "Environment", "Monthly cost"]
-430|Widgets:41|M|state: "Healthy"
-431|Widgets:42|M|event: "worker-pool scaled 18 → 24 pods"
-432|Widgets:42|M|state: "Scaled"
-433|Widgets:43|M|event: "payments-db readiness probe recovered"
-434|Widgets:43|M|state: "Recovered"
-435|WorkspaceCharts:11|F|["Day", "Spend"]
-436|WorkspaceCharts:11|F|["Day", "Spend"]
-437|reportPrint:14|FT|w.document.write(`<!doctype html><html><head><title>${esc(r.title)} — Fjord Labs</title><style>body{font-family:system-ui,sans-serif;margin:32px;color
-438|__root:110|F|__html: "window.$RefreshReg$ ||= () => {}; window.$RefreshSig$ ||= () => type => type;"
-439|budgets:16|M|fallback(z.string(), "All")
-440|budgets:16|M|fallback(z.string(), "All").default("All")
-441|budgets:17|M|fallback(z.string(), "All")
-442|budgets:17|M|fallback(z.string(), "All").default("All")
-443|budgets:18|M|fallback(z.string(), "All")
-444|budgets:18|M|fallback(z.string(), "All").default("All")
-445|budgets:19|M|fallback(z.string(), "All")
-446|budgets:19|M|fallback(z.string(), "All").default("All")
-447|recommendations:12|M|cat: "All"
-448|recommendations:12|M|effort: "All"
-449|recommendations:12|M|risk: "All"
-450|recommendations:12|M|status: "All"
-451|recommendations:14|M|fallback(z.string(), "All")
-452|recommendations:14|M|fallback(z.string(), "All").default("All")
-453|recommendations:15|M|fallback(z.string(), "All")
-454|recommendations:15|M|fallback(z.string(), "All").default("All")
-455|recommendations:16|M|fallback(z.string(), "All")
-456|recommendations:16|M|fallback(z.string(), "All").default("All")
-457|recommendations:17|M|fallback(z.string(), "All")
-458|recommendations:17|M|fallback(z.string(), "All").default("All")
-459|resources:16|M|status: "All"
-460|resources:16|M|service: "All"
-461|resources:40|F|s.status ?? "All"
-462|resources:40|F|s.service ?? "All"
-463|security:12|M|sev: "All"
-464|security:12|M|fstatus: "All"
-465|security:12|M|prov: "All"
-466|security:12|M|rule: "All"
-467|security:14|M|fallback(z.string(), "All")
-468|security:14|M|fallback(z.string(), "All").default("All")
-469|security:15|M|fallback(z.string(), "All")
-470|security:15|M|fallback(z.string(), "All").default("All")
-471|security:16|M|fallback(z.string(), "All")
-472|security:16|M|fallback(z.string(), "All").default("All")
-473|security:17|M|fallback(z.string(), "All")
-474|security:17|M|fallback(z.string(), "All").default("All")
-475|glossary:21|F|s.includes("cost per")
-476|glossary:21|F|s.includes("idle waste")
-477|shortcuts:15|M|keys: "Esc"
-478|findability:8|F|recs[r.id]?.status ?? "Open"
-479|findability:9|F|["Open", "In progress"]
-480|findability:9|F|["Open", "In progress"]
-481|findability:49|F|group: "Pages"
-482|findability:50|F|to === "/settings" ? "Settings" : "Tabs"
-483|findability:50|F|to === "/settings" ? "Settings" : "Tabs"
-484|findability:51|F|group: "Resources"
-485|findability:52|F|group: "Recommendations"
-486|findability:53|F|group: "Findings"
-487|permissions:5|M|["Admin", "Editor", "Viewer"]
-488|permissions:5|M|["Admin", "Editor", "Viewer"]
-489|permissions:5|M|["Admin", "Editor", "Viewer"]
-490|permissions:8|M|read: "Viewer"
-491|permissions:8|M|export: "Viewer"
-492|permissions:8|M|"report.generate": "Viewer"
-493|permissions:8|M|"preferences.change": "Viewer"
-494|permissions:9|M|"anomaly.status": "Editor"
-495|permissions:9|M|"anomaly.assign": "Editor"
-496|permissions:9|M|"anomaly.comment": "Editor"
-497|permissions:10|M|"budget.create": "Editor"
-498|permissions:10|M|"budget.delete": "Editor"
-499|permissions:10|M|"recommendation.status": "Editor"
-500|permissions:10|M|"finding.status": "Editor"
-501|permissions:11|M|"alerts.manage": "Editor"
-502|permissions:11|M|"integrations.manage": "Editor"
-503|permissions:11|M|"report.schedule": "Editor"
-504|permissions:11|M|"settings.change": "Editor"
-505|permissions:11|M|"model.promote": "Editor"
-506|permissions:12|M|"members.manage": "Admin"
-507|permissions:12|M|"apikeys.manage": "Admin"
-508|permissions:12|M|"role.change": "Admin"
-509|permissions:22|FT|(action: PermissionAction) => `Requires ${MIN_ROLE[action]} role`
-510|showback:4|F|["Team", "Spend (USD)", "Previous sp
-511|showback:4|F|["Team", "Spend (USD)", "Previous spend (USD)", "Ch
-512|showback:4|F|["Team", "Spend (USD)", "Previous spend (USD)", "Change (%)", "Monthly budg
-513|showback:4|F|am", "Spend (USD)", "Previous spend (USD)", "Change (%)", "Monthly budget (USD)", "Fo
-514|showback:4|F|SD)", "Previous spend (USD)", "Change (%)", "Monthly budget (USD)", "Forecast (USD)", "Forecast
-515|showback:4|F|SD)", "Change (%)", "Monthly budget (USD)", "Forecast (USD)", "Forecast budget usage (%)"
-516|showback:4|F|, "Monthly budget (USD)", "Forecast (USD)", "Forecast budget usage (%)", "Display spend"]
-517|showback:4|F|recast (USD)", "Forecast budget usage (%)", "Display spend"]
+0|AnomalyWorkflow:28|M|astatus: "All"
+1|AnomalyWorkflow:28|M|asev: "All"
+2|AnomalyWorkflow:28|M|aowner: "All"
+3|AnomalyWorkflow:28|M|aprov: "All"
+4|AnomalyWorkflow:81|FT|m ? `assigned to ${m.name}` : t("label.assignmentRemoved
+5|AnomalyWorkflow:111|F|["All", t("resourcesTable.allStatus
+6|AnomalyWorkflow:112|F|["All", t("label.allSeverities")]
+7|AnomalyWorkflow:112|F|["High", t("label.high")]
+8|AnomalyWorkflow:112|F|["Medium", t("label.medium")]
+9|AnomalyWorkflow:112|F|["Low", t("label.low")]
+10|AnomalyWorkflow:113|F|["All", t("label.allAssignees")]
+11|AnomalyWorkflow:114|F|["All", t("label.allProviders")]
+12|AnomalyWorkflow:115|F|astatus: "All"
+13|AnomalyWorkflow:115|F|asev: "All"
+14|AnomalyWorkflow:115|F|aowner: "All"
+15|AnomalyWorkflow:115|F|aprov: "All"
+16|AnomalyWorkflow:128|F|astatus: "All"
+17|AnomalyWorkflow:128|F|asev: "All"
+18|AnomalyWorkflow:128|F|aowner: "All"
+19|AnomalyWorkflow:128|F|aprov: "All"
+20|AuditLog:23|F|useState("All")
+21|AuditLog:23|F|useState("All")
+22|AuditLog:32|F|setAction("All")
+23|AuditLog:32|F|setActor("All")
+24|AuditLog:49|F|value="All"
+25|AuditLog:50|F|value="All"
+26|BudgetsAlerts:32|M|key: "All:All"
+27|BudgetsAlerts:33|M|key: "Provider:AWS"
+28|BudgetsAlerts:34|M|key: "Provider:Azure"
+29|BudgetsAlerts:35|M|key: "Team:Platform"
+30|BudgetsAlerts:36|M|key: "Environment:Production"
+31|BudgetsAlerts:101|M|["Email", "Slack", "Teams"]
+32|BudgetsAlerts:101|M|["Email", "Slack", "Teams"]
+33|BudgetsAlerts:101|M|["Email", "Slack", "Teams"]
+34|BudgetsAlerts:103|F|["Email"]
+35|Explorer:138|F|document.querySelector<HTMLInputElement>('[aria-label="View name"]')
+36|GlobalFilters:22|F|env: "All"
+37|GlobalFilters:23|F|team: "All"
+38|Insights:120|F|ourcesTable.region"), t("common.provider"), "gCO₂/kWh", t("label.rating"), "t CO₂e"
+39|Integrations:20|M|placeholder: "arn:aws:iam::123456789012:role/FernReadOnly"
+40|Integrations:75|F|[item.id]: "Connected"
+41|Integrations:86|F|["integration", "Integration"]
+42|Integrations:86|F|["started", "Started"]
+43|Integrations:86|F|["status", "Status"]
+44|Integrations:86|F|["durationSec", "Duration"]
+45|Integrations:86|F|["records", "Records"]
+46|NavigationPalette:33|F|recs[rec.id]?.status ?? "Open"
+47|NavigationPalette:33|F|rec ? recs[rec.id]?.status ?? "Open" : "Open"
+48|NavigationPalette:34|F|effort: "All"
+49|NavigationPalette:34|F|risk: "All"
+50|NavigationPalette:34|F|status: "All"
+51|NavigationPalette:46|F|getActiveLanguage() === "sv" ? "English" : "Svenska"
+52|NavigationPalette:46|F|getActiveLanguage() === "sv" ? "English" : "Svenska"
+53|NavigationPalette:55|F|["Pages", "Tabs", "Resources", "Recom
+54|NavigationPalette:55|F|["Pages", "Tabs", "Resources", "Recommendatio
+55|NavigationPalette:55|F|["Pages", "Tabs", "Resources", "Recommendations", "Finding
+56|NavigationPalette:55|F|["Pages", "Tabs", "Resources", "Recommendations", "Findings", "Settings"]
+57|NavigationPalette:55|F|s", "Tabs", "Resources", "Recommendations", "Findings", "Settings"]
+58|NavigationPalette:55|F|"Resources", "Recommendations", "Findings", "Settings"]
+59|Onboarding:23|F|Object.values(s.integrations).includes("Connected")
+60|Operations:102|F|["Running", "Pending", "Failed"]
+61|Operations:102|F|["Running", "Pending", "Failed"]
+62|Operations:102|F|["Running", "Pending", "Failed"]
+63|Platform:69|F|["All", "Production", "Staging", "D
+64|Platform:77|F|["All", ...teams]
+65|Platform:99|F|useState("Q4 production budget")
+66|Platform:300|FT|{`$ fern remediate --id ${confirm.id} \\ --team ${confirm.team.toLowerCase()} --dry-run=false ✓ plan: ${confirm.detail}`}
+67|Platform:335|F|[t("label.podsPending"), "2 (ImagePullBackOff)"]
+68|Platform:359|F|[t("label.suggestedAction"), "Enable CDN caching for media container"]
+69|Recommendations:28|M|["Idle resources", "Right-sizing", "Reserved /
+70|Recommendations:28|M|["Idle resources", "Right-sizing", "Reserved / Savings Plans",
+71|Recommendations:28|M|["Idle resources", "Right-sizing", "Reserved / Savings Plans", "Storage tiering", "Unused 
+72|Recommendations:28|M|"Right-sizing", "Reserved / Savings Plans", "Storage tiering", "Unused volumes and IPs", "
+73|Recommendations:28|M|served / Savings Plans", "Storage tiering", "Unused volumes and IPs", "Scheduling"]
+74|Recommendations:28|M|Storage tiering", "Unused volumes and IPs", "Scheduling"]
+75|Recommendations:29|M|["Low", "Medium", "High"]
+76|Recommendations:29|M|["Low", "Medium", "High"]
+77|Recommendations:29|M|["Low", "Medium", "High"]
+78|Recommendations:30|M|["Open", "In progress", "Done", "Ign
+79|Recommendations:30|M|["Open", "In progress", "Done", "Ignored", "Snoozed
+80|Recommendations:30|M|["Open", "In progress", "Done", "Ignored", "Snoozed"]
+81|Recommendations:30|M|["Open", "In progress", "Done", "Ignored", "Snoozed"]
+82|Recommendations:30|M|["Open", "In progress", "Done", "Ignored", "Snoozed"]
+83|Recommendations:38|M|["Open"]
+84|Recommendations:38|M|["In progress"]
+85|Recommendations:38|M|["Done", "Ignored", "Snoozed"]
+86|Recommendations:38|M|["Done", "Ignored", "Snoozed"]
+87|Recommendations:38|M|["Done", "Ignored", "Snoozed"]
+88|Recommendations:96|F|cat: "All"
+89|Recommendations:96|F|effort: "All"
+90|Recommendations:96|F|risk: "All"
+91|Recommendations:96|F|status: "All"
+92|Recommendations:117|F|setStatus(i.id, "In progress")
+93|Recommendations:118|F|setStatus(i.id, "Done")
+94|Recommendations:121|F|setStatus(i.id, "Snoozed", { snoozedUntil: until })
+95|Recommendations:124|F|setStatus(i.id, "Open")
+96|Recommendations:149|F|setStatus(ignore!.id, "Ignored", { reason })
+97|Recommendations:159|F|value="All"
+98|Recommendations:205|FT|return `# ${i.title} resource "fern_optimization" "${i.id}" { category = "${i.category}" owner_team = "${i.team}" resources = [${i.resourceIds.map((r)
+99|Reports:25|M|["7d", "Last 7 days"]
+100|Reports:25|M|["mtd", "Month to date"]
+101|Reports:25|M|["q3", "Quarter"]
+102|ResourcesTable:44|F|["Running", "Idle", "Warning"]
+103|ResourcesTable:44|F|["Running", "Idle", "Warning"]
+104|ResourcesTable:44|F|["Running", "Idle", "Warning"]
+105|ResourcesTable:44|F| "Warning"].includes(s.status) ? s.status : "All"
+106|ResourcesTable:45|F|s.service || "All"
+107|ResourcesTable:122|F|["All", "Running", "Warning", "Idle
+108|ResourcesTable:122|F|["All", "Running", "Warning", "Idle"]
+109|ResourcesTable:122|F|["All", "Running", "Warning", "Idle"]
+110|ResourcesTable:122|F|["All", "Running", "Warning", "Idle"]
+111|ResourcesTable:127|F|["All", ...services]
+112|ResourcesTable:161|F|status: "All"
+113|ResourcesTable:161|F|service: "All"
+114|Security:197|F|["All", ...SEVERITY_ORDER]
+115|Security:198|F|["All", "Open", "In progress", "Res
+116|Security:198|F|["All", "Open", "In progress", "Resolved", 
+117|Security:198|F|["All", "Open", "In progress", "Resolved", "Accepted risk"
+118|Security:198|F|["All", "Open", "In progress", "Resolved", "Accepted risk"]
+119|Security:198|F|["All", "Open", "In progress", "Resolved", "Accepted risk"]
+120|Security:199|F|["All", "AWS", "Azure", "GCP"]
+121|Security:200|F|["All", ...Object.keys(RULE_META)]
+122|Security:213|F|sev: "All"
+123|Security:213|F|fstatus: "All"
+124|Security:213|F|prov: "All"
+125|Security:213|F|rule: "All"
+126|Security:276|F|act("In progress")
+127|Security:277|F|act("Resolved")
+128|Security:279|F|act("Open")
+129|Security:289|F|act("Accepted risk", reason.trim())
+130|Settings:35|M|["profile", "Profile"]
+131|Settings:35|M|["workspace", "Workspace"]
+132|Settings:35|M|["members", "Team members"]
+133|Settings:35|M|["allocation", "Cost allocation"]
+134|Settings:35|M|["notifications", "Notifications"]
+135|Settings:35|M|["appearance", "Appearance"]
+136|Settings:35|M|["audit", "Audit log"]
+137|Settings:36|M|["Admin", "Editor", "Viewer"]
+138|Settings:36|M|["Admin", "Editor", "Viewer"]
+139|Settings:36|M|["Admin", "Editor", "Viewer"]
+140|Settings:110|F|useState<MemberRole>("Viewer")
+141|Settings:114|F|lastActive: "Invited"
+142|Settings:151|F|team: "Platform"
+143|Settings:152|F|team: "Platform"
+144|Shell:39|F|ocument.querySelectorAll<HTMLButtonElement>('header button')
+145|Shell:39|F|b.textContent?.includes('Search')
+146|Shell:117|F|["Fjord Labs – Production", "Fjord Labs – Staging", "Fj
+147|Shell:117|F|["Fjord Labs – Production", "Fjord Labs – Staging", "Fjord Labs – Sandbox"]
+148|Shell:117|F|Labs – Production", "Fjord Labs – Staging", "Fjord Labs – Sandbox"]
+149|Shell:123|F|["Pinned", "Recent"]
+150|Shell:123|F|["Pinned", "Recent"]
+151|States:25|F|["start start", "end start"]
+152|States:25|F|["start start", "end start"]
+153|Widgets:41|M|state: "Healthy"
+154|Widgets:42|M|event: "worker-pool scaled 18 → 24 pods"
+155|Widgets:42|M|state: "Scaled"
+156|Widgets:43|M|event: "payments-db readiness probe recovered"
+157|Widgets:43|M|state: "Recovered"
+158|reportPrint:14|FT|w.document.write(`<!doctype html><html><head><title>${esc(r.title)} — Fjord Labs</title><style>body{font-family:system-ui,sans-serif;margin:32px;color
+159|__root:116|F|__html: "window.$RefreshReg$ ||= () => {}; window.$RefreshSig$ ||= () => type => type;"
+160|budgets:17|M|fallback(z.string(), "All")
+161|budgets:17|M|fallback(z.string(), "All").default("All")
+162|budgets:18|M|fallback(z.string(), "All")
+163|budgets:18|M|fallback(z.string(), "All").default("All")
+164|budgets:19|M|fallback(z.string(), "All")
+165|budgets:19|M|fallback(z.string(), "All").default("All")
+166|budgets:20|M|fallback(z.string(), "All")
+167|budgets:20|M|fallback(z.string(), "All").default("All")
+168|recommendations:13|M|cat: "All"
+169|recommendations:13|M|effort: "All"
+170|recommendations:13|M|risk: "All"
+171|recommendations:13|M|status: "All"
+172|recommendations:15|M|fallback(z.string(), "All")
+173|recommendations:15|M|fallback(z.string(), "All").default("All")
+174|recommendations:16|M|fallback(z.string(), "All")
+175|recommendations:16|M|fallback(z.string(), "All").default("All")
+176|recommendations:17|M|fallback(z.string(), "All")
+177|recommendations:17|M|fallback(z.string(), "All").default("All")
+178|recommendations:18|M|fallback(z.string(), "All")
+179|recommendations:18|M|fallback(z.string(), "All").default("All")
+180|resources:17|M|status: "All"
+181|resources:17|M|service: "All"
+182|resources:32|F|s.status ?? "All"
+183|resources:32|F|s.service ?? "All"
+184|security:13|M|sev: "All"
+185|security:13|M|fstatus: "All"
+186|security:13|M|prov: "All"
+187|security:13|M|rule: "All"
+188|security:15|M|fallback(z.string(), "All")
+189|security:15|M|fallback(z.string(), "All").default("All")
+190|security:16|M|fallback(z.string(), "All")
+191|security:16|M|fallback(z.string(), "All").default("All")
+192|security:17|M|fallback(z.string(), "All")
+193|security:17|M|fallback(z.string(), "All").default("All")
+194|security:18|M|fallback(z.string(), "All")
+195|security:18|M|fallback(z.string(), "All").default("All")
+196|glossary:21|F|s.includes("cost per")
+197|glossary:21|F|s.includes("kostnad per")
+198|glossary:21|F|s.includes("idle waste")
+199|glossary:21|F|s.includes("outnyttjade resurser")
+200|shortcuts:15|M|keys: "Esc"
+201|findability:8|F|recs[r.id]?.status ?? "Open"
+202|findability:9|F|["Open", "In progress"]
+203|findability:9|F|["Open", "In progress"]
+204|findability:49|F|group: "Pages"
+205|findability:50|F|to === "/settings" ? "Settings" : "Tabs"
+206|findability:50|F|to === "/settings" ? "Settings" : "Tabs"
+207|findability:51|F|group: "Resources"
+208|findability:52|F|group: "Recommendations"
+209|findability:53|F|group: "Findings"
+210|permissions:6|M|["Admin", "Editor", "Viewer"]
+211|permissions:6|M|["Admin", "Editor", "Viewer"]
+212|permissions:6|M|["Admin", "Editor", "Viewer"]
+213|permissions:9|M|read: "Viewer"
+214|permissions:9|M|export: "Viewer"
+215|permissions:9|M|"report.generate": "Viewer"
+216|permissions:9|M|"preferences.change": "Viewer"
+217|permissions:10|M|"anomaly.status": "Editor"
+218|permissions:10|M|"anomaly.assign": "Editor"
+219|permissions:10|M|"anomaly.comment": "Editor"
+220|permissions:11|M|"budget.create": "Editor"
+221|permissions:11|M|"budget.delete": "Editor"
+222|permissions:11|M|"recommendation.status": "Editor"
+223|permissions:11|M|"finding.status": "Editor"
+224|permissions:12|M|"alerts.manage": "Editor"
+225|permissions:12|M|"integrations.manage": "Editor"
+226|permissions:12|M|"report.schedule": "Editor"
+227|permissions:12|M|"settings.change": "Editor"
+228|permissions:12|M|"model.promote": "Editor"
+229|permissions:13|M|"members.manage": "Admin"
+230|permissions:13|M|"apikeys.manage": "Admin"
+231|permissions:13|M|"role.change": "Admin"
+232|showback:4|F|["Team", "Spend (USD)", "Previous sp
+233|showback:4|F|["Team", "Spend (USD)", "Previous spend (USD)", "Ch
+234|showback:4|F|["Team", "Spend (USD)", "Previous spend (USD)", "Change (%)", "Monthly budg
+235|showback:4|F|am", "Spend (USD)", "Previous spend (USD)", "Change (%)", "Monthly budget (USD)", "Fo
+236|showback:4|F|SD)", "Previous spend (USD)", "Change (%)", "Monthly budget (USD)", "Forecast (USD)", "Forecast
+237|showback:4|F|SD)", "Change (%)", "Monthly budget (USD)", "Forecast (USD)", "Forecast budget usage (%)"
+238|showback:4|F|, "Monthly budget (USD)", "Forecast (USD)", "Forecast budget usage (%)", "Display spend"]
+239|showback:4|F|recast (USD)", "Forecast budget usage (%)", "Display spend"]

@@ -1226,5 +1226,17 @@
  "language.swedish": "Swedish",
  "language.switch": "Switch language",
  "language.switchTo": "Switch language to {language}",
- "language.help": "Translates the interface. Figures, dates and exports stay the same. Saved in the page link."
+ "language.help": "Translates the interface. Figures, dates and exports stay the same. Saved in the page link.",
+ "anomalyWorkflow.announceAssigned": "assigned to {name}",
+ "label.integration": "Integration",
+ "label.started": "Started",
+ "label.duration": "Duration",
+ "label.records": "Records",
+ "reportPrint.meta": "Fjord Labs · range {range} · demo data as of {date} · currency {currency} (demo rates)",
+ "label.executiveSummary": "Executive summary",
+ "label.costByTeam": "Cost by team",
+ "label.savingsReport": "Savings report",
+ "label.complianceReport": "Compliance report",
+ "label.teamCostAllocation": "Team cost allocation",
+ "label.securitySummary": "Security summary"
 }

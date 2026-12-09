@@ -128,14 +128,14 @@ export function SavedViewsPanel({ state, views, setViews, setState }: { state: E
         <Label>{t("explorer.saveTheCurrentView")}</Label>
         <p className="mt-1 text-[13px] text-muted-foreground">{t("explorer.capturesTheGroupingChartType")}</p>
         <form className="mt-4 flex gap-2" onSubmit={(e) => { e.preventDefault(); save(); }}>
-          <Input value={name} onChange={(e) => setName(e.target.value)} placeholder={t("explorer.eGProdByTeam")} maxLength={40} aria-label={t("explorer.viewName")} />
+          <Input value={name} onChange={(e) => setName(e.target.value)} placeholder={t("explorer.eGProdByTeam")} maxLength={40} data-view-name aria-label={t("explorer.viewName")} />
           <Button type="submit" disabled={!name.trim()}><Bookmark />{t("common.save")}</Button>
         </form>
         <p className="mt-3 text-[11px] text-muted-foreground">{t("explorer.savedInThisPageUrl")}</p>
       </section>
       <section className="organic-card p-7" aria-label={t("common.savedViews")}>
         <Label>{t("common.savedViews")}{views.length > 0 ? ` · ${views.length}` : ""}</Label>
-        {views.length === 0 ? <div className="mt-4 space-y-3 rounded-xl bg-secondary p-7 text-center"><p className="text-sm text-muted-foreground">{t("explorer.noViewsHaveBeenSaved")}</p><Button variant="secondary" onClick={() => document.querySelector<HTMLInputElement>('[aria-label="View name"]')?.focus()}>{t("explorer.nameCurrentView")}</Button></div> : (
+        {views.length === 0 ? <div className="mt-4 space-y-3 rounded-xl bg-secondary p-7 text-center"><p className="text-sm text-muted-foreground">{t("explorer.noViewsHaveBeenSaved")}</p><Button variant="secondary" onClick={() => document.querySelector<HTMLInputElement>('[data-view-name]')?.focus()}>{t("explorer.nameCurrentView")}</Button></div> : (
           <ul className="mt-4 divide-y divide-border">
             {views.map((v) => (
               <li key={v.name} className="flex items-center gap-3 py-3">
