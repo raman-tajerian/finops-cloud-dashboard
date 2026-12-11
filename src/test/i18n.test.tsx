@@ -112,7 +112,7 @@ describe.each(combos)("numbers and exports for %o", (f) => {
     const explore = buildExplore(masterResources, f, "team"), resources = buildResources(masterResources, f), report = buildReport(masterResources, f, "executive"), insights = buildInsights(masterResources, f);
     return {
       values: { dashboard: buildDashboard(masterResources, f).overview, explore: explore.rows.map((r) => [r.name, r.current, r.previous, r.changePct, r.share]), total: explore.total, sustainability: buildSustainability(masterResources, f).totalTons, score: buildFernScore(masterResources, f), figures: insights.insights.map((i) => i.figure), money: [fmtMoney(explore.total), fmtMoney(1234.5, { decimals: 2, currency: "SEK" })], insightFigures: insights.insights.map((i) => formatInsightFigure(i.figure)) },
-      exports: { explorerCsv: explorerCsv(explore.rows, "team"), resourcesCsv: resourcesCsv(resources.rows), showbackCsv: showbackCsv(buildTeams(masterResources, f).teams), reportCsv: reportToCsv(report, "USD"), reportJson: reportToJson(report, "USD") },
+      exports: { explorerCsv: explorerCsv(explore.rows, "team"), resourcesCsv: resourcesCsv(resources.items), showbackCsv: showbackCsv(buildTeams(masterResources, f).teams), reportCsv: reportToCsv(report, "USD"), reportJson: reportToJson(report, "USD") },
       sentences: insights.insights.map(formatInsightSentence),
     };
   };
