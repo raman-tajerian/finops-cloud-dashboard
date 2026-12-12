@@ -68,7 +68,7 @@ describe("language switch", () => {
   const router = () => createRouter({ routeTree, context: { queryClient: new QueryClient() }, history: createMemoryHistory({ initialEntries: ["/"] }) });
   const titleOf = (path: string, lang: Lang) => {
     const r = router();
-    const route = (r.routesByPath as Record<string, { options: { head?: (ctx: never) => { meta?: { title?: string }[] } } }>)[path]!;
+    const route = (r.routesByPath as unknown as Record<string, { options: { head?: (ctx: never) => { meta?: { title?: string }[] } } }>)[path]!;
     return route.options.head?.({ match: { search: lang === "sv" ? { lang } : {} }, params: {} } as never).meta?.find((m) => m.title)?.title;
   };
   it("covers every page", () => expect(routes.length).toBeGreaterThanOrEqual(15));
