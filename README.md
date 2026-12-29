@@ -20,6 +20,7 @@ In default demo mode, figures come from a seeded, simulated dataset of **61 fict
 - **Model Insights:** a small deterministic TypeScript demo model, synthetic evaluation metrics, simulated latency telemetry and seeded run history; no real training or deployment. Model promotion is session-only.
 - **Workflow, audit log and roles:** anomaly statuses, assignees and comments, the audit history and the Admin/Editor/Viewer role are session-only demo data. The older audit rows are seeded “Demo history”. Roles are a demonstration of permission handling, not authentication or access control; nothing is persisted or sent, and a reload resets everything.
 - **Currency:** USD is the base; EUR, SEK and GBP use fixed demo exchange rates, not live FX.
+- **Language:** the interface is available in English and Swedish. Only interface text is translated; figures, dates and exports are identical in both languages, exports keep English headers, and text that represents API content (recommendation, anomaly and finding text, report sections, activity lines) stays in English. See `docs/I18N.md`.
 - **Actions:** scans, optimization, stopping/tagging resources, resolving findings, budgets and alert rules demonstrate interactions only. Nothing is actually scanned, connected, remediated or sent to cloud accounts or report recipients.
 
 The demo connection/key workflows do not connect to providers or persist credentials. Integration fields are intended for public identifiers, and Settings generates fake keys rather than accepting a real credential. **Never paste secrets into any text field:** inputs accept arbitrary text and do not guarantee secret detection or rejection; other form values can be retained in session state. The AI analyst is a separate exception to offline simulation: when configured, it sends simulated anomaly context and your optional note to Lovable AI Gateway and streams a generated analysis. Do not put confidential data in that note; successful live AI access has not been verified by this documentation update.
@@ -76,6 +77,10 @@ The demo connection/key workflows do not connect to providers or persist credent
 ### Settings
 - Profile/workspace forms, fictional team member roles/invitations, tag mappings and notification preferences.
 - Fake API-key creation/copy/revocation; density, display currency and Reduce motion preferences.
+
+### Language
+- English (default) and Swedish, switched from the user menu, Settings › Appearance or the command palette; stored in the link as `?lang=sv` next to filters and currency, so it survives reload and sharing.
+- Page titles and the document language follow the selection; Swedish is loaded on demand. Details and the term list are in `docs/I18N.md`.
 - Audit log tab (also linked from the user menu): seeded “Demo history” plus this session's anomaly, budget, recommendation, report and role events, with action/actor filters, search, “Show more” and CSV export.
 
 ### Shared workspace

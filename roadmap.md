@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Swedish and English: typed t() layer, ?lang=sv in the URL, switcher in user menu/Settings/palette, translated titles and html lang, lazy Swedish dictionary, docs/I18N.md; 33 new tests (287 total); all 15 pages checked in both languages at 375/768/1024/1440px with no overflow or console errors.
+- [ ] First-load script grew about 23 kB gzipped (target was 5 kB) because all English text now sits in one shared dictionary; needs the English dictionary split per page.
+
 - [x] Anomaly investigation workflow on Budgets › Anomalies (status, assignee, severity, age, comments, timeline, URL filters/sort, bulk actions) through GET /anomalies; Active anomalies = New + Investigating on every page.
 - [x] Settings › Audit log (seeded demo history + session events via recordAudit, filters, Show more, CSV) through GET /audit-log; user-menu link.
 - [x] Demo roles (Admin/Editor/Viewer) with one can(action) check, gated controls with tooltips and code-level blocking; role changes audited.
