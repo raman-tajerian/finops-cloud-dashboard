@@ -37,7 +37,7 @@ const tip = { background: "var(--popover)", border: "1px solid var(--border)", b
 const Demo = () => <span className="rounded-full bg-secondary px-2 py-0.5 text-[11px] font-medium text-muted-foreground">{t("common.demo")}</span>;
 const UNASSIGNED = "none";
 /** Links to other pages carry the global filters and currency only, never this table's own URL state. */
-const globalOnly = (p: { range?: string; providers?: string[]; env?: string; team?: string; cur?: string }) => ({ range: p.range, providers: p.providers, env: p.env, team: p.team, cur: p.cur });
+const globalOnly = (p: { range?: string; providers?: string[]; env?: string; team?: string; cur?: string; lang?: string }) => ({ range: p.range, providers: p.providers, env: p.env, team: p.team, cur: p.cur, lang: p.lang });
 
 /** Anomaly investigation view: filters, sorting and bulk actions in the URL; workflow state is session-only. */
 export function AnomalyInvestigation({ search, setSearch }: { search: AnomalySearch; setSearch: (p: Partial<AnomalySearch>) => void }) {

@@ -1,7 +1,7 @@
 // React bindings for the translation layer: the language lives in the ?lang= URL param.
 import { useEffect, useSyncExternalStore } from "react";
 import { useNavigate, useRouter, useSearch } from "@tanstack/react-router";
-import { DEFAULT_LANG, LANGUAGES, getActiveLanguage, loadLanguage, normalizeLang, setActiveLanguage, subscribeLanguage, t, type Lang } from "@/lib/i18n";
+import { DEFAULT_LANG, LANGUAGES, getActiveLanguage, loadPageLanguage, normalizeLang, setActiveLanguage, subscribeLanguage, t, type Lang } from "@/lib/i18n";
 
 /** Language requested by the URL (?lang=sv; anything else is English). */
 export function useUrlLanguage(): Lang {
@@ -33,7 +33,7 @@ export function LanguageSync() {
     let cancelled = false;
     applyDocumentLanguage(lang);
     // Re-run head() once the dictionary is in memory so the document title follows the language.
-    void loadLanguage(lang).then(() => { if (cancelled) return; setActiveLanguage(lang); void router.invalidate(); });
+    void loadPageLanguage(lang, router.state.location.pathname).then(() => { if (cancelled) return; setActiveLanguage(lang); void router.invalidate(); });
     return () => { cancelled = true; };
   }, [lang, router]);
   return null;

@@ -1,6 +1,10 @@
 // English dictionary: the source of truth for translation keys (see docs/I18N.md).
 // Plural entries are objects keyed by Intl.PluralRules categories and take a `count` param.
 export const en = {
+  "language.monthToDate": "Month-to-date",
+  "language.q3Forecast": "Q3 forecast",
+  "language.customRange": "Custom range",
+
   "anomalyAnalyst.aiAnomalyAnalyst": "AI anomaly analyst",
   "anomalyAnalyst.analyzeAnomaly": "Analyze anomaly",
   "anomalyAnalyst.analyzing": "Analyzing…",

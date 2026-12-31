@@ -65,7 +65,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const pageTarget: NavTarget = { to: path, label: current.label };
   const tabTarget: NavTarget = { to: path, tab: activeTab?.id ?? "", label: `${current.label} › ${activeTab?.label ?? ""}` };
   const pin = (target: NavTarget) => setSession((s) => ({ ...s, navigation: togglePin(s.navigation, target) }));
-  const targetLink = (target: NavTarget) => <Link to={target.to} search={(p) => ({ range: p.range, providers: p.providers, env: p.env, team: p.team, cur: p.cur, tab: target.tab ?? "" })} onClick={() => setOpen(false)} className="flex min-h-10 min-w-0 items-center rounded-lg px-3 text-sm text-muted-foreground hover:bg-secondary"><span className="truncate">{target.label}</span></Link>;
+  const targetLink = (target: NavTarget) => <Link to={target.to} search={(p) => ({ range: p.range, providers: p.providers, env: p.env, team: p.team, cur: p.cur, lang: p.lang, tab: target.tab ?? "" })} onClick={() => setOpen(false)} className="flex min-h-10 min-w-0 items-center rounded-lg px-3 text-sm text-muted-foreground hover:bg-secondary"><span className="truncate">{target.label}</span></Link>;
   const currency = useCurrency();
   const setCurrency = useSetCurrency();
   const { density } = useTableDensity();

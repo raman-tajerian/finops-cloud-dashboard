@@ -25,7 +25,7 @@ const E = en as Record<string, Entry>, S = sv as Record<string, Entry>;
 const placeholders = (e: Entry) => [...new Set((typeof e === "string" ? e : Object.values(e).join(" ")).match(/\{\w+\}/g) ?? [])].sort();
 const combos: Filters[] = [defaultFilters, { ...defaultFilters, providers: ["AWS"], range: "7d" }, { ...defaultFilters, range: "q3", env: "Production" }, { ...defaultFilters, team: "Data" }];
 
-beforeAll(() => loadLanguage("sv"));
+beforeAll(() => Promise.all([loadLanguage("en"), loadLanguage("sv")]));
 afterEach(() => setActiveLanguage("en"));
 
 describe("dictionaries", () => {

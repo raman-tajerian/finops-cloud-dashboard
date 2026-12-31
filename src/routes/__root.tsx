@@ -21,7 +21,7 @@ import { reducedMotionMode } from "../lib/motion";
 import { useSession } from "../lib/session-store";
 import { zodValidator } from "@tanstack/zod-adapter";
 import { defaultFilters, filterSearchSchema } from "../lib/filters";
-import { loadLanguage, normalizeLang } from "../lib/i18n";
+import { loadPageLanguage, normalizeLang } from "../lib/i18n";
 import { rootDescription } from "../lib/i18n/head";
 import { LanguageSync, useLanguage, useUrlLanguage } from "../lib/i18n/react";
 import appCss from "../styles.css?url";
@@ -79,7 +79,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   validateSearch: zodValidator(filterSearchSchema),
   search: { middlewares: [retainSearchParams(["range", "providers", "env", "team", "cur", "lang"]), stripSearchParams({ ...defaultFilters, cur: "USD", lang: "en" })] },
   // Loads the Swedish dictionary before head() and the first render need it.
-  beforeLoad: ({ search }) => loadLanguage(normalizeLang(search.lang)),
+  beforeLoad: ({ search, location }) => loadPageLanguage(normalizeLang(search.lang), location.pathname),
   head: ({ match }) => ({
     meta: [
       { charSet: "utf-8" },

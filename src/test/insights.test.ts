@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { loadLanguage } from "@/lib/i18n";
+import { beforeAll, describe, expect, it } from "vitest";
 import { masterResources } from "@/data/resources";
 import { buildDashboard, buildSustainability } from "@/data/aggregate";
 import { buildAlerts, buildSavings } from "@/data/budgets";
@@ -7,6 +8,8 @@ import { buildSecurity, isOpenFinding } from "@/data/security";
 import { buildFernScore, buildInsights, calculateFernScore } from "@/data/insights";
 import { defaultFilters, type Filters } from "@/lib/filters";
 import { formatInsightFigure, formatInsightSentence } from "@/lib/insight-format";
+
+beforeAll(() => loadLanguage("en"));
 
 const combinations: Filters[] = [defaultFilters, { ...defaultFilters, range: "7d", providers: ["AWS"] }, { ...defaultFilters, range: "q3", env: "Production" }, { ...defaultFilters, range: "custom", providers: ["Azure", "GCP"], team: "Data" }];
 const clamp = (n: number) => Math.max(0, Math.min(100, n));

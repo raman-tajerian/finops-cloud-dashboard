@@ -2,6 +2,10 @@
 import type { Dictionary } from "@/lib/i18n";
 
 export const sv: Dictionary = {
+  "language.monthToDate": "Hittills denna månad",
+  "language.q3Forecast": "Q3-prognos",
+  "language.customRange": "Anpassat intervall",
+
   "anomalyAnalyst.aiAnomalyAnalyst": "AI-analys av avvikelser",
   "anomalyAnalyst.analyzeAnomaly": "Analysera avvikelse",
   "anomalyAnalyst.analyzing": "Analyserar…",
